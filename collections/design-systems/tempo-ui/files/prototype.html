@@ -883,6 +883,18 @@ ol {
   }
 }
 
+/* Workshop cadence: make the selected task and today's position unambiguous. */
+.tmp-h1 { letter-spacing: -.035em; text-wrap: balance; }
+.tmp-group-head { background: var(--tmp-surface-subtle); }
+.tmp-task-row[data-selected="true"] { box-shadow: inset 3px 0 var(--tmp-accent); }
+.tmp-task-select-btn:focus-visible { outline-offset: -3px; }
+.tmp-panel-head { border-block-end: 1px solid var(--tmp-border-strong); }
+.tmp-gantt-scroll { overscroll-behavior-inline: contain; scrollbar-gutter: stable; }
+.tmp-gantt-row:hover { background: var(--tmp-surface-subtle); }
+.tmp-gantt-today { box-shadow: 0 0 0 1px var(--tmp-accent); }
+.tmp-doc-prose { max-inline-size: 72ch; line-height: 1.7; }
+@media (pointer: coarse) { .tmp-btn, .tmp-tab, .tmp-task-select-btn { min-height: 44px; } }
+
 /* Tempo UI — Motion (crisp workflow cadence, zero bounce, reduced-motion compliant) */
 :root {
   --tmp-dur-fast: 110ms;

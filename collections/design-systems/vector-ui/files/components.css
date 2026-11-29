@@ -313,3 +313,14 @@ button, input, select { font: inherit; color: inherit; }
   .vx-feed { border-right: none; border-bottom: 1px solid var(--line); }
   .vx-metrics { grid-template-columns: 1fr 1fr; }
 }
+
+/* Network observatory: preserve topology and give telemetry a clear hierarchy. */
+.vx-panel h2, .vx-detail h2 { letter-spacing: -.025em; }
+.vx-panel { border-inline-start: 1px solid var(--line-strong); }
+.vx-section h3 { letter-spacing: .01em; }
+.vx-metric .v, .vx-tile .t-big { font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.vx-tile .t-head { padding-block-end: 8px; border-block-end: 1px solid var(--line); }
+.vx-rail { border-block-start: 1px solid var(--line-strong); }
+.vx-feed article[aria-selected="true"] { box-shadow: inset 3px 0 var(--accent); }
+.vx-tick:focus-visible, .vx-feed article:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (pointer: coarse) { .vx-views button, .vx-theme { min-height: 44px; } }
