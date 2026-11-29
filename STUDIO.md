@@ -15,7 +15,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Opaline | Commerce premium | Photographie de produit, asymétrie, matière | Validé (93/100, Rams 28/30, Vague 2) |
 | Tempo | Collaboration | Liste, planning, document de travail | Validé (92/100, Rams 29/30, recette Chromium & WebP) |
 | Meridian | Finance | Chiffres alignés, journal et allocation | À construire |
-| Bloom | Formation | Leçons, progression et exercices | À construire |
+| Bloom | Formation | Leçons, progression et exercices | Validé (94/100, Rams 28/30, Vague 2) |
 | Monolith | Outils développeurs | Console, inspecteur, diff | En cours (Vague 1) |
 | Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | Validé (Vague 2) |
 | Orbit | Agents IA | Graphe de tâches, traces et interventions | Validé (95/100, Rams 30/30, recette Chromium & WebP) |

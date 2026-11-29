@@ -1,0 +1,9 @@
+/* Bloom UI — Motion (calm pedagogical transitions) */
+:root { --blm-dur: 140ms; --blm-ease: cubic-bezier(0.2, 0, 0, 1); }
+.blm-btn, .blm-tab, .blm-module-btn, .blm-choice {
+  transition: background-color var(--blm-dur) var(--blm-ease), color var(--blm-dur) var(--blm-ease), border-color var(--blm-dur) var(--blm-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --blm-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
