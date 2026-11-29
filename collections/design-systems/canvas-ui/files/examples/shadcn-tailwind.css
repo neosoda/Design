@@ -1,0 +1,15 @@
+/* Canvas UI — Mapping Tailwind / shadcn/ui */
+@import "../tokens.css";
+:root {
+  --background: var(--cnv-bg);
+  --foreground: var(--cnv-fg);
+  --card: var(--cnv-surface);
+  --card-foreground: var(--cnv-fg);
+  --primary: var(--cnv-accent);
+  --primary-foreground: var(--cnv-on-accent);
+  --muted: var(--cnv-surface-subtle);
+  --muted-foreground: var(--cnv-fg-muted);
+  --border: var(--cnv-border);
+  --ring: var(--cnv-focus);
+  --radius: var(--cnv-radius);
+}

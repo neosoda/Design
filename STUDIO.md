@@ -20,7 +20,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | Validé (Vague 2) |
 | Orbit | Agents IA | Graphe de tâches, traces et interventions | Validé (95/100, Rams 30/30, recette Chromium & WebP) |
 | Habitat | Domotique | Pièces, commandes et états immédiats | Validé (95/100, Rams 29/30, Vague 3) |
-| Canvas | Création | Surface de travail, bibliothèque et inspecteur | À construire |
+| Canvas | Création | Surface de travail, bibliothèque et inspecteur | Validé (95/100, Rams 28/30, Vague 3) |
 | Atlas | Exploration | Carte, liste synchronisée et fiches | À construire |
 
 Les noms sont des noms de travail, pas des marques vérifiées juridiquement. Les ressources existantes restent intactes.
