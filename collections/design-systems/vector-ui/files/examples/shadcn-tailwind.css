@@ -1,0 +1,42 @@
+/* Vector UI — Tailwind CSS v4 & shadcn/ui Theme Adapter */
+@import "tailwindcss";
+@import "../tokens.css";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  --background: var(--vec-bg);
+  --foreground: var(--vec-fg);
+  --card: var(--vec-surface);
+  --card-foreground: var(--vec-fg);
+  --popover: var(--vec-surface-raised);
+  --popover-foreground: var(--vec-fg);
+  --primary: var(--vec-accent);
+  --primary-foreground: var(--vec-on-accent);
+  --secondary: var(--vec-surface-raised);
+  --secondary-foreground: var(--vec-fg);
+  --muted: var(--vec-surface-raised);
+  --muted-foreground: var(--vec-fg-muted);
+  --accent: var(--vec-accent-subtle);
+  --accent-foreground: var(--vec-fg);
+  --destructive: var(--vec-critical);
+  --border: var(--vec-border);
+  --input: var(--vec-border-strong);
+  --ring: var(--vec-focus);
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-sans: var(--vec-font-sans);
+  --font-mono: var(--vec-font-mono);
+  --radius-sm: var(--vec-radius-xs);
+  --radius-md: var(--vec-radius-sm);
+  --radius-lg: var(--vec-radius-sm);
+}

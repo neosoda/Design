@@ -16,7 +16,11 @@ Identités, tokens, règles. Cette collection accueille les ressources de cette 
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="nexora-ui/README.md"><img src="nexora-ui/preview.svg" alt="Aperçu : Nexora UI" width="100%"><br><strong>Nexora UI</strong></a><br>Design system ITSM : navigation configurable, tableaux à trois densités, états métier et thèmes clair/sombre.<br><sub>Référence · itsm · tokens · design-system · accessibility</sub></td>
+<td width="50%" valign="top"><a href="vector-ui/README.md"><img src="vector-ui/preview.webp" alt="Aperçu : Vector UI" width="100%"><br><strong>Vector UI</strong></a><br>Design system de supervision et cybersécurité : topologie orthogonale, corrélation SOC, traces et thèmes veille/jour.<br><sub>Réutilisable · observability · cybersecurity · topology · soc · tokens · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="velora-ui/README.md"><img src="velora-ui/preview.svg" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Charte UX/UI éditoriale : toile pêche-sauge, cartes métier colorées, transitions et surfaces givrées.<br><sub>Référence · crm · motion · tokens · prototype</sub></td>
+<td width="50%"></td>
 </tr>
 </table>
 <!-- gallery:end -->

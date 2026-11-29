@@ -1,0 +1,60 @@
+/* Vector UI — Motion (fast state feedback, zero decorative choreography, zero glow) */
+:root {
+  --vec-dur-fast: 110ms;
+  --vec-dur-base: 160ms;
+  --vec-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vec-btn,
+.vec-tab,
+.vec-node-group,
+.vec-alert-row,
+.vec-matrix-cell {
+  transition:
+    background-color var(--vec-dur-fast) var(--vec-ease-out),
+    border-color var(--vec-dur-fast) var(--vec-ease-out),
+    color var(--vec-dur-fast) var(--vec-ease-out),
+    opacity var(--vec-dur-fast) var(--vec-ease-out);
+}
+
+.vec-panel-view[data-active="true"] {
+  animation: vec-view-in var(--vec-dur-base) var(--vec-ease-out);
+}
+
+@keyframes vec-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vec-skeleton-fade {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.88; }
+}
+
+.vec-skeleton {
+  height: 14px;
+  border-radius: var(--vec-radius-xs);
+  background: var(--vec-surface-raised);
+  animation: vec-skeleton-fade 1.15s var(--vec-ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vec-dur-fast: 0ms;
+    --vec-dur-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

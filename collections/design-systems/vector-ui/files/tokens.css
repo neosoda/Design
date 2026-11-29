@@ -1,0 +1,138 @@
+/* Vector UI — Tokens (Primitive → Semantic → Component, synchronized with tokens.json) */
+:root {
+  color-scheme: dark;
+
+  /* 1. Primitives */
+  --vec-basalt-950: #0b0f14;
+  --vec-basalt-900: #111720;
+  --vec-basalt-850: #17202b;
+  --vec-basalt-800: #1e2937;
+  --vec-basalt-700: #2b3a4d;
+  --vec-basalt-600: #43566d;
+  --vec-basalt-300: #93a6bc;
+  --vec-basalt-200: #b6c5d6;
+  --vec-basalt-50: #e8eef5;
+
+  --vec-vellum-100: #eef2f6;
+  --vec-vellum-50: #f8fafc;
+  --vec-vellum-200: #e2e8f0;
+  --vec-vellum-300: #cbd5e1;
+  --vec-vellum-500: #64748b;
+  --vec-vellum-700: #334155;
+  --vec-vellum-800: #1e293b;
+  --vec-vellum-950: #0f172a;
+
+  --vec-cyan-400: #38bdf8;
+  --vec-cyan-300: #7dd3fc;
+  --vec-cyan-950: #0e293c;
+  --vec-cyan-700: #0369a1;
+  --vec-cyan-800: #075985;
+  --vec-cyan-100: #e0f2fe;
+
+  --vec-amber-400: #fbbf24;
+  --vec-amber-950: #332407;
+  --vec-amber-700: #92400e;
+  --vec-amber-100: #fef3c7;
+
+  --vec-crimson-400: #f87171;
+  --vec-crimson-950: #381417;
+  --vec-crimson-700: #b91c1c;
+  --vec-crimson-100: #fee2e2;
+
+  --vec-emerald-400: #34d399;
+  --vec-emerald-950: #0d2e22;
+  --vec-emerald-700: #065f46;
+  --vec-emerald-100: #d1fae5;
+
+  --vec-white: #ffffff;
+  --vec-scrim-dark: rgba(6, 9, 13, 0.78);
+  --vec-scrim-light: rgba(15, 23, 42, 0.54);
+
+  /* Fixed Operate-Mode Type Ramp (no fluid headings in precision instruments) */
+  --vec-font-sans: "Inter", "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vec-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --vec-text-xs: 0.75rem;     /* 12px */
+  --vec-text-sm: 0.8125rem;   /* 13px */
+  --vec-text-base: 0.875rem;  /* 14px */
+  --vec-text-md: 1rem;        /* 16px */
+  --vec-text-lg: 1.1875rem;   /* 19px */
+  --vec-text-xl: 1.4375rem;   /* 23px */
+
+  /* Spacing & Tight Technical Radii */
+  --vec-space-1: 4px;
+  --vec-space-2: 8px;
+  --vec-space-3: 12px;
+  --vec-space-4: 16px;
+  --vec-space-5: 20px;
+  --vec-space-6: 24px;
+  --vec-space-7: 32px;
+  --vec-space-8: 48px;
+  --vec-radius-xs: 2px;
+  --vec-radius-sm: 4px;
+
+  /* 2. Semantic Default (Dark — Salle de veille) */
+  --vec-bg: var(--vec-basalt-950);
+  --vec-surface: var(--vec-basalt-900);
+  --vec-surface-raised: var(--vec-basalt-850);
+  --vec-surface-active: var(--vec-basalt-800);
+  --vec-fg: var(--vec-basalt-50);
+  --vec-fg-secondary: var(--vec-basalt-200);
+  --vec-fg-muted: var(--vec-basalt-300);
+  --vec-border: var(--vec-basalt-700);
+  --vec-border-strong: var(--vec-basalt-600);
+
+  --vec-accent: var(--vec-cyan-400);
+  --vec-accent-hover: var(--vec-cyan-300);
+  --vec-accent-subtle: var(--vec-cyan-950);
+  --vec-on-accent: var(--vec-basalt-950);
+
+  --vec-critical: var(--vec-crimson-400);
+  --vec-critical-subtle: var(--vec-crimson-950);
+  --vec-warning: var(--vec-amber-400);
+  --vec-warning-subtle: var(--vec-amber-950);
+  --vec-nominal: var(--vec-emerald-400);
+  --vec-nominal-subtle: var(--vec-emerald-950);
+  --vec-focus: var(--vec-cyan-400);
+  --vec-scrim: var(--vec-scrim-dark);
+
+  /* 3. Component */
+  --vec-max-w: 1480px;
+  --vec-control-h: 38px;
+  --vec-row-py: 9px;
+  --vec-panel-pad: 16px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --vec-bg: var(--vec-vellum-100);
+  --vec-surface: var(--vec-vellum-50);
+  --vec-surface-raised: var(--vec-vellum-200);
+  --vec-surface-active: var(--vec-vellum-300);
+  --vec-fg: var(--vec-vellum-950);
+  --vec-fg-secondary: var(--vec-vellum-800);
+  --vec-fg-muted: var(--vec-vellum-700);
+  --vec-border: var(--vec-vellum-300);
+  --vec-border-strong: var(--vec-vellum-500);
+
+  --vec-accent: var(--vec-cyan-700);
+  --vec-accent-hover: var(--vec-cyan-800);
+  --vec-accent-subtle: var(--vec-cyan-100);
+  --vec-on-accent: var(--vec-white);
+
+  --vec-critical: var(--vec-crimson-700);
+  --vec-critical-subtle: var(--vec-crimson-100);
+  --vec-warning: var(--vec-amber-700);
+  --vec-warning-subtle: var(--vec-amber-100);
+  --vec-nominal: var(--vec-emerald-700);
+  --vec-nominal-subtle: var(--vec-emerald-100);
+  --vec-focus: var(--vec-cyan-700);
+  --vec-scrim: var(--vec-scrim-light);
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  :root[data-density="compact"] {
+    --vec-control-h: 32px;
+    --vec-row-py: 5px;
+    --vec-panel-pad: 12px;
+  }
+}

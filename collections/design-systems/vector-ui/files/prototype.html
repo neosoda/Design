@@ -1,0 +1,2169 @@
+<!doctype html>
+<html lang="fr" data-theme="dark" data-density="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector UI — Supervision synoptique et cybersécurité (Démonstration fictive)</title>
+  <meta name="description" content="Prototype autonome Vector UI : topologie réseau orthogonale interactive, corrélation d'alertes SOC, cascade de traces distribuées et matrice mTLS.">
+  <style id="vector-styles">
+/* VECTOR:INLINE:START */
+/* Vector UI — Tokens (Primitive → Semantic → Component, synchronized with tokens.json) */
+:root {
+  color-scheme: dark;
+
+  /* 1. Primitives */
+  --vec-basalt-950: #0b0f14;
+  --vec-basalt-900: #111720;
+  --vec-basalt-850: #17202b;
+  --vec-basalt-800: #1e2937;
+  --vec-basalt-700: #2b3a4d;
+  --vec-basalt-600: #43566d;
+  --vec-basalt-300: #93a6bc;
+  --vec-basalt-200: #b6c5d6;
+  --vec-basalt-50: #e8eef5;
+
+  --vec-vellum-100: #eef2f6;
+  --vec-vellum-50: #f8fafc;
+  --vec-vellum-200: #e2e8f0;
+  --vec-vellum-300: #cbd5e1;
+  --vec-vellum-500: #64748b;
+  --vec-vellum-700: #334155;
+  --vec-vellum-800: #1e293b;
+  --vec-vellum-950: #0f172a;
+
+  --vec-cyan-400: #38bdf8;
+  --vec-cyan-300: #7dd3fc;
+  --vec-cyan-950: #0e293c;
+  --vec-cyan-700: #0369a1;
+  --vec-cyan-800: #075985;
+  --vec-cyan-100: #e0f2fe;
+
+  --vec-amber-400: #fbbf24;
+  --vec-amber-950: #332407;
+  --vec-amber-700: #92400e;
+  --vec-amber-100: #fef3c7;
+
+  --vec-crimson-400: #f87171;
+  --vec-crimson-950: #381417;
+  --vec-crimson-700: #b91c1c;
+  --vec-crimson-100: #fee2e2;
+
+  --vec-emerald-400: #34d399;
+  --vec-emerald-950: #0d2e22;
+  --vec-emerald-700: #065f46;
+  --vec-emerald-100: #d1fae5;
+
+  --vec-white: #ffffff;
+  --vec-scrim-dark: rgba(6, 9, 13, 0.78);
+  --vec-scrim-light: rgba(15, 23, 42, 0.54);
+
+  /* Fixed Operate-Mode Type Ramp (no fluid headings in precision instruments) */
+  --vec-font-sans: "Inter", "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vec-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --vec-text-xs: 0.75rem;     /* 12px */
+  --vec-text-sm: 0.8125rem;   /* 13px */
+  --vec-text-base: 0.875rem;  /* 14px */
+  --vec-text-md: 1rem;        /* 16px */
+  --vec-text-lg: 1.1875rem;   /* 19px */
+  --vec-text-xl: 1.4375rem;   /* 23px */
+
+  /* Spacing & Tight Technical Radii */
+  --vec-space-1: 4px;
+  --vec-space-2: 8px;
+  --vec-space-3: 12px;
+  --vec-space-4: 16px;
+  --vec-space-5: 20px;
+  --vec-space-6: 24px;
+  --vec-space-7: 32px;
+  --vec-space-8: 48px;
+  --vec-radius-xs: 2px;
+  --vec-radius-sm: 4px;
+
+  /* 2. Semantic Default (Dark — Salle de veille) */
+  --vec-bg: var(--vec-basalt-950);
+  --vec-surface: var(--vec-basalt-900);
+  --vec-surface-raised: var(--vec-basalt-850);
+  --vec-surface-active: var(--vec-basalt-800);
+  --vec-fg: var(--vec-basalt-50);
+  --vec-fg-secondary: var(--vec-basalt-200);
+  --vec-fg-muted: var(--vec-basalt-300);
+  --vec-border: var(--vec-basalt-700);
+  --vec-border-strong: var(--vec-basalt-600);
+
+  --vec-accent: var(--vec-cyan-400);
+  --vec-accent-hover: var(--vec-cyan-300);
+  --vec-accent-subtle: var(--vec-cyan-950);
+  --vec-on-accent: var(--vec-basalt-950);
+
+  --vec-critical: var(--vec-crimson-400);
+  --vec-critical-subtle: var(--vec-crimson-950);
+  --vec-warning: var(--vec-amber-400);
+  --vec-warning-subtle: var(--vec-amber-950);
+  --vec-nominal: var(--vec-emerald-400);
+  --vec-nominal-subtle: var(--vec-emerald-950);
+  --vec-focus: var(--vec-cyan-400);
+  --vec-scrim: var(--vec-scrim-dark);
+
+  /* 3. Component */
+  --vec-max-w: 1480px;
+  --vec-control-h: 38px;
+  --vec-row-py: 9px;
+  --vec-panel-pad: 16px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --vec-bg: var(--vec-vellum-100);
+  --vec-surface: var(--vec-vellum-50);
+  --vec-surface-raised: var(--vec-vellum-200);
+  --vec-surface-active: var(--vec-vellum-300);
+  --vec-fg: var(--vec-vellum-950);
+  --vec-fg-secondary: var(--vec-vellum-800);
+  --vec-fg-muted: var(--vec-vellum-700);
+  --vec-border: var(--vec-vellum-300);
+  --vec-border-strong: var(--vec-vellum-500);
+
+  --vec-accent: var(--vec-cyan-700);
+  --vec-accent-hover: var(--vec-cyan-800);
+  --vec-accent-subtle: var(--vec-cyan-100);
+  --vec-on-accent: var(--vec-white);
+
+  --vec-critical: var(--vec-crimson-700);
+  --vec-critical-subtle: var(--vec-crimson-100);
+  --vec-warning: var(--vec-amber-700);
+  --vec-warning-subtle: var(--vec-amber-100);
+  --vec-nominal: var(--vec-emerald-700);
+  --vec-nominal-subtle: var(--vec-emerald-100);
+  --vec-focus: var(--vec-cyan-700);
+  --vec-scrim: var(--vec-scrim-light);
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  :root[data-density="compact"] {
+    --vec-control-h: 32px;
+    --vec-row-py: 5px;
+    --vec-panel-pad: 12px;
+  }
+}
+
+/* Vector UI — Components (Synoptic Control Room & Network Telemetry, zero neon glow, zero SaaS cards) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--vec-font-sans);
+  font-size: var(--vec-text-base);
+  line-height: 1.5;
+  background: var(--vec-bg);
+  color: var(--vec-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--vec-accent);
+  color: var(--vec-on-accent);
+}
+
+a {
+  color: var(--vec-accent);
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--vec-radius-xs);
+}
+
+button:not(:disabled):not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vec-focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+.vec-mono {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.vec-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.vec-muted {
+  color: var(--vec-fg-muted);
+}
+
+.vec-secondary {
+  color: var(--vec-fg-secondary);
+}
+
+.vec-field-error {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  font-weight: 600;
+  color: var(--vec-critical);
+}
+
+.vec-skip {
+  position: absolute;
+  inset: var(--vec-space-2) auto auto var(--vec-space-2);
+  transform: translateY(-240%);
+  background: var(--vec-accent);
+  color: var(--vec-on-accent);
+  padding: var(--vec-space-2) var(--vec-space-4);
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 60;
+}
+
+.vec-skip:focus {
+  transform: translateY(0);
+}
+
+.vec-shell {
+  max-width: var(--vec-max-w);
+  margin-inline: auto;
+  padding-inline: clamp(12px, 2.4vw, 32px);
+}
+
+/* Top Instrument Bezel */
+.vec-bezel {
+  background: var(--vec-surface);
+  border-bottom: 1px solid var(--vec-border-strong);
+}
+
+.vec-bezel-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--vec-space-4);
+  padding-block: var(--vec-space-2);
+}
+
+.vec-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vec-space-2);
+  text-decoration: none;
+  color: var(--vec-fg);
+}
+
+.vec-brand-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.vec-brand-name {
+  font-size: var(--vec-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.vec-sector-tag {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  padding: 2px 7px;
+  background: var(--vec-surface-raised);
+  border: 1px solid var(--vec-border);
+  color: var(--vec-fg-secondary);
+}
+
+.vec-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vec-space-1);
+}
+
+.vec-tab {
+  min-height: var(--vec-control-h);
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--vec-fg-secondary);
+  font-weight: 600;
+  font-size: var(--vec-text-sm);
+}
+
+.vec-tab:hover:not([aria-selected="true"]) {
+  background: var(--vec-surface-raised);
+  border-color: var(--vec-border);
+  color: var(--vec-fg);
+}
+
+.vec-tab[aria-selected="true"] {
+  background: var(--vec-accent-subtle);
+  border-color: var(--vec-accent);
+  color: var(--vec-fg);
+}
+
+.vec-bezel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vec-space-2);
+}
+
+.vec-clock {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  font-variant-numeric: tabular-nums;
+  padding: 6px 10px;
+  background: var(--vec-bg);
+  border: 1px solid var(--vec-border);
+  color: var(--vec-fg-secondary);
+}
+
+/* Buttons & Controls */
+.vec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vec-space-2);
+  min-height: var(--vec-control-h);
+  padding: 6px 12px;
+  background: var(--vec-surface-raised);
+  border: 1px solid var(--vec-border-strong);
+  color: var(--vec-fg);
+  font-weight: 600;
+  font-size: var(--vec-text-sm);
+  text-decoration: none;
+}
+
+.vec-btn:hover:not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]) {
+  background: var(--vec-surface-active);
+}
+
+.vec-btn[aria-pressed="true"] {
+  background: var(--vec-accent);
+  color: var(--vec-on-accent);
+  border-color: var(--vec-accent);
+}
+
+.vec-btn-primary {
+  background: var(--vec-accent);
+  color: var(--vec-on-accent);
+  border-color: var(--vec-accent);
+}
+
+.vec-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--vec-accent-hover);
+  border-color: var(--vec-accent-hover);
+}
+
+.vec-btn-danger {
+  background: var(--vec-critical-subtle);
+  color: var(--vec-critical);
+  border-color: var(--vec-critical);
+}
+
+.vec-btn-danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--vec-critical);
+  color: var(--vec-on-accent);
+}
+
+.vec-btn-block {
+  width: 100%;
+}
+
+.vec-btn:disabled,
+.vec-btn[aria-disabled="true"],
+.vec-input:disabled,
+.vec-select:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  background: var(--vec-surface);
+  color: var(--vec-fg-muted);
+  border-color: var(--vec-border);
+}
+
+/* Horizontal Telemetry Posture Strip (Replaces generic KPI card grids) */
+.vec-posture-strip {
+  border-bottom: 1px solid var(--vec-border);
+  background: var(--vec-bg);
+}
+
+.vec-posture-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  border-inline: 1px solid var(--vec-border);
+}
+
+.vec-posture-cell {
+  min-width: 0;
+  padding: 8px 12px;
+  border-right: 1px solid var(--vec-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vec-space-2);
+}
+
+.vec-posture-cell > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vec-posture-cell:last-child {
+  border-right: 0;
+}
+
+.vec-posture-label {
+  font-size: var(--vec-text-xs);
+  color: var(--vec-fg-muted);
+  display: block;
+}
+
+.vec-posture-val {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Severity & Status Badges (Shape + Text, never color alone) */
+.vec-sev {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--vec-radius-xs);
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  font-weight: 700;
+  border: 1px solid var(--vec-border);
+  background: var(--vec-surface-raised);
+  white-space: nowrap;
+}
+
+.vec-sev-crit {
+  background: var(--vec-critical-subtle);
+  color: var(--vec-critical);
+  border-color: var(--vec-critical);
+}
+
+.vec-sev-warn {
+  background: var(--vec-warning-subtle);
+  color: var(--vec-warning);
+  border-color: var(--vec-warning);
+}
+
+.vec-sev-nom {
+  background: var(--vec-nominal-subtle);
+  color: var(--vec-nominal);
+  border-color: var(--vec-nominal);
+}
+
+/* Main Surface Header & Toast Banner */
+.vec-main {
+  padding-block: var(--vec-space-4) var(--vec-space-7);
+}
+
+.vec-surface-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--vec-space-2);
+  margin-bottom: var(--vec-space-3);
+}
+
+.vec-h1 {
+  font-size: var(--vec-text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.vec-h2 {
+  font-size: var(--vec-text-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.vec-h3 {
+  font-size: var(--vec-text-base);
+  font-weight: 700;
+}
+
+.vec-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vec-space-3);
+  padding: 10px 14px;
+  margin-bottom: var(--vec-space-4);
+  background: var(--vec-accent-subtle);
+  border: 1px solid var(--vec-accent);
+  border-radius: var(--vec-radius-sm);
+}
+
+/* Synoptic Panels — min-width: 0 prevents grid blowout on narrow viewports */
+.vec-panel {
+  min-width: 0;
+  background: var(--vec-surface);
+  border: 1px solid var(--vec-border);
+  border-radius: var(--vec-radius-sm);
+}
+
+.vec-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vec-space-2);
+  padding: 10px var(--vec-panel-pad);
+  border-bottom: 1px solid var(--vec-border);
+  background: var(--vec-surface-raised);
+}
+
+.vec-panel-body {
+  padding: var(--vec-panel-pad);
+}
+
+/* Surface 1: Topology & Node Inspector Split (8.2fr / 3.8fr) */
+.vec-topo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8.2fr) minmax(300px, 3.8fr);
+  gap: var(--vec-space-4);
+  align-items: start;
+}
+
+.vec-diagram-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--vec-space-3);
+}
+
+.vec-topo-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.vec-node-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vec-space-1);
+  padding: 10px var(--vec-panel-pad);
+  border-top: 1px solid var(--vec-border);
+  background: var(--vec-bg);
+}
+
+.vec-node-chip {
+  min-height: 34px;
+  padding: 4px 10px;
+  background: var(--vec-surface);
+  border: 1px solid var(--vec-border);
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+}
+
+.vec-node-chip[aria-pressed="true"] {
+  background: var(--vec-accent-subtle);
+  border-color: var(--vec-accent);
+  color: var(--vec-fg);
+  font-weight: 700;
+}
+
+.vec-node-group {
+  cursor: pointer;
+}
+
+.vec-node-group[data-selected="true"] .vec-node-box {
+  stroke: var(--vec-accent);
+  stroke-width: 2.5;
+}
+
+/* Node Telemetry Inspector & Accessible SVG Gauges */
+.vec-inspector-stack {
+  display: grid;
+  align-content: start;
+  gap: var(--vec-space-4);
+}
+
+.vec-kv-list {
+  display: grid;
+  gap: 8px;
+  font-size: var(--vec-text-sm);
+}
+
+.vec-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--vec-space-3);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--vec-border);
+}
+
+.vec-kv-row dt {
+  color: var(--vec-fg-muted);
+}
+
+.vec-kv-row dd {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.vec-meter-list {
+  display: grid;
+  gap: 10px;
+}
+
+.vec-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--vec-text-xs);
+  margin-bottom: 4px;
+}
+
+.vec-meter-track {
+  height: 10px;
+  background: var(--vec-bg);
+  border: 1px solid var(--vec-border);
+  overflow: hidden;
+}
+
+.vec-meter-track svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vec-action-stack {
+  display: grid;
+  gap: var(--vec-space-2);
+}
+
+/* Surface 2: Proportional Temporal Swimlane Correlation Timeline & SOC Alert Table */
+.vec-stack-lg {
+  display: grid;
+  gap: var(--vec-space-4);
+}
+
+.vec-lanes {
+  display: grid;
+  gap: 8px;
+}
+
+.vec-time-ruler {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: var(--vec-space-3);
+  padding: 0 10px 4px;
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  color: var(--vec-fg-muted);
+}
+
+.vec-time-ticks {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--vec-border);
+  padding-bottom: 4px;
+}
+
+.vec-lane-row {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: var(--vec-space-3);
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--vec-bg);
+  border: 1px solid var(--vec-border);
+}
+
+.vec-lane-name {
+  font-size: var(--vec-text-xs);
+  font-weight: 600;
+  color: var(--vec-fg-secondary);
+}
+
+.vec-lane-track {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--vec-space-2);
+  align-items: center;
+}
+
+.vec-event-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--vec-border-strong);
+  background: var(--vec-surface);
+  font-size: var(--vec-text-xs);
+  min-width: 0;
+}
+
+.vec-slot-dmz-1 { grid-column: 1 / span 5; }
+.vec-slot-dmz-2 { grid-column: 6 / span 5; }
+.vec-slot-oidc-1 { grid-column: 4 / span 4; }
+.vec-slot-oidc-2 { grid-column: 8 / span 5; }
+.vec-slot-db-1 { grid-column: 7 / span 6; }
+
+.vec-event-crit {
+  border-color: var(--vec-critical);
+  background: var(--vec-critical-subtle);
+}
+
+.vec-event-warn {
+  border-color: var(--vec-warning);
+  background: var(--vec-warning-subtle);
+}
+
+/* Filter Toolbar & Inputs */
+.vec-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--vec-space-3);
+  margin-bottom: var(--vec-space-3);
+}
+
+.vec-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--vec-space-3);
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.vec-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vec-field-grow {
+  flex: 1 1 220px;
+}
+
+.vec-field label {
+  font-size: var(--vec-text-xs);
+  font-weight: 600;
+  color: var(--vec-fg-secondary);
+}
+
+.vec-input,
+.vec-select {
+  min-height: var(--vec-control-h);
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--vec-bg);
+  border: 1px solid var(--vec-border-strong);
+  color: var(--vec-fg);
+}
+
+.vec-input-mono {
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-sm);
+}
+
+.vec-input[aria-invalid="true"] {
+  border-color: var(--vec-critical);
+}
+
+.vec-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--vec-text-sm);
+}
+
+.vec-table th,
+.vec-table td {
+  padding: var(--vec-row-py) 10px;
+  border-bottom: 1px solid var(--vec-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.vec-table th {
+  background: var(--vec-surface-raised);
+  color: var(--vec-fg-secondary);
+  font-size: var(--vec-text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vec-alert-row:hover td {
+  background: var(--vec-surface-raised);
+}
+
+.vec-alert-row[data-ack="true"] {
+  opacity: 0.68;
+}
+
+.vec-callout {
+  padding: var(--vec-space-4);
+  border: 1px solid var(--vec-border-strong);
+  background: var(--vec-bg);
+  display: grid;
+  gap: var(--vec-space-2);
+}
+
+.vec-callout-error {
+  border-color: var(--vec-critical);
+  background: var(--vec-critical-subtle);
+}
+
+.vec-skeleton-stack {
+  display: grid;
+  gap: 10px;
+  padding: var(--vec-space-4) 0;
+}
+
+.vec-w-45 { width: 45%; }
+.vec-w-90 { width: 90%; }
+.vec-w-80 { width: 80%; }
+
+/* Surface 3: Distributed Trace Waterfall & mTLS Matrix */
+.vec-trace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--vec-space-4);
+  align-items: start;
+}
+
+.vec-span-list {
+  display: grid;
+  gap: 8px;
+}
+
+.vec-span-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 74px;
+  gap: var(--vec-space-3);
+  align-items: center;
+  padding: 6px 8px;
+  background: var(--vec-bg);
+  border: 1px solid var(--vec-border);
+}
+
+.vec-span-bar-track {
+  position: relative;
+  height: 12px;
+  background: var(--vec-surface-raised);
+}
+
+.vec-span-bar {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  background: var(--vec-accent);
+}
+
+.vec-span-bar-warn { background: var(--vec-warning); }
+.vec-span-bar-crit { background: var(--vec-critical); }
+
+.vec-span-1 { left: 0%; width: 100%; }
+.vec-span-2 { left: 4%; width: 92%; }
+.vec-span-3 { left: 8%; width: 22%; }
+.vec-span-4 { left: 31%; width: 63%; }
+.vec-span-5 { left: 36%; width: 54%; }
+.vec-span-6 { left: 88%; width: 10%; }
+
+.vec-matrix-section-title {
+  margin-top: var(--vec-space-4);
+}
+
+.vec-matrix-cell {
+  min-height: 36px;
+  width: 100%;
+  padding: 4px 8px;
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  font-weight: 600;
+  border: 1px solid var(--vec-border);
+  background: var(--vec-nominal-subtle);
+  color: var(--vec-nominal);
+}
+
+.vec-matrix-cell[data-policy="deny"] {
+  background: var(--vec-critical-subtle);
+  color: var(--vec-critical);
+  border-color: var(--vec-critical);
+}
+
+.vec-audit-log {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  margin-top: var(--vec-space-2);
+  font-family: var(--vec-font-mono);
+  font-size: var(--vec-text-xs);
+  color: var(--vec-fg-secondary);
+}
+
+.vec-audit-log li {
+  padding: 6px 8px;
+  background: var(--vec-bg);
+  border: 1px solid var(--vec-border);
+}
+
+/* Modal Dialog (Playbook) */
+.vec-dialog {
+  max-width: 600px;
+  width: calc(100% - 28px);
+  background: var(--vec-surface);
+  color: var(--vec-fg);
+  border: 1px solid var(--vec-border-strong);
+  border-radius: var(--vec-radius-sm);
+  padding: var(--vec-space-5);
+}
+
+.vec-dialog::backdrop {
+  background: var(--vec-scrim);
+}
+
+.vec-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--vec-space-3);
+  padding-bottom: var(--vec-space-3);
+  margin-bottom: var(--vec-space-3);
+  border-bottom: 1px solid var(--vec-border);
+}
+
+.vec-dialog-stack {
+  display: grid;
+  gap: var(--vec-space-3);
+}
+
+/* Footer */
+.vec-footer {
+  border-top: 1px solid var(--vec-border);
+  padding-block: var(--vec-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--vec-space-3);
+  font-size: var(--vec-text-xs);
+  color: var(--vec-fg-muted);
+}
+
+@media (max-width: 1080px) {
+  .vec-bezel-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vec-space-2);
+  }
+  .vec-posture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vec-posture-cell {
+    border-bottom: 1px solid var(--vec-border);
+  }
+  .vec-topo-grid,
+  .vec-trace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  .vec-desktop-only {
+    display: none !important;
+  }
+  .vec-btn,
+  .vec-tab,
+  .vec-node-chip,
+  .vec-matrix-cell,
+  .vec-input,
+  .vec-select {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .vec-time-ruler {
+    display: none;
+  }
+  .vec-lane-row,
+  .vec-span-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vec-lane-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vec-slot-dmz-1,
+  .vec-slot-dmz-2,
+  .vec-slot-oidc-1,
+  .vec-slot-oidc-2,
+  .vec-slot-db-1 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .vec-posture-cell .vec-sev {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .vec-sector-tag {
+    display: none;
+  }
+  .vec-posture-cell {
+    padding: 6px 8px;
+  }
+  .vec-surface-head p {
+    font-size: var(--vec-text-xs);
+  }
+}
+
+/* Vector UI — Motion (fast state feedback, zero decorative choreography, zero glow) */
+:root {
+  --vec-dur-fast: 110ms;
+  --vec-dur-base: 160ms;
+  --vec-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vec-btn,
+.vec-tab,
+.vec-node-group,
+.vec-alert-row,
+.vec-matrix-cell {
+  transition:
+    background-color var(--vec-dur-fast) var(--vec-ease-out),
+    border-color var(--vec-dur-fast) var(--vec-ease-out),
+    color var(--vec-dur-fast) var(--vec-ease-out),
+    opacity var(--vec-dur-fast) var(--vec-ease-out);
+}
+
+.vec-panel-view[data-active="true"] {
+  animation: vec-view-in var(--vec-dur-base) var(--vec-ease-out);
+}
+
+@keyframes vec-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vec-skeleton-fade {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.88; }
+}
+
+.vec-skeleton {
+  height: 14px;
+  border-radius: var(--vec-radius-xs);
+  background: var(--vec-surface-raised);
+  animation: vec-skeleton-fade 1.15s var(--vec-ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vec-dur-fast: 0ms;
+    --vec-dur-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* VECTOR:INLINE:END */
+  </style>
+</head>
+<body>
+  <a class="vec-skip" href="#main-console">Aller à la console principale</a>
+
+  <header class="vec-bezel">
+    <div class="vec-shell vec-bezel-inner">
+      <a class="vec-brand" href="#main-console" data-goto-surface="topology">
+        <svg class="vec-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="4" fill="var(--vec-surface-raised)" stroke="var(--vec-accent)" stroke-width="2.5"/>
+          <path d="M12 18h14l8 28 8-28h10" stroke="var(--vec-fg)" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+          <circle cx="12" cy="18" r="3.5" fill="var(--vec-accent)"/>
+          <circle cx="34" cy="46" r="3.5" fill="var(--vec-warning)"/>
+          <circle cx="52" cy="18" r="3.5" fill="var(--vec-nominal)"/>
+          <path d="M10 54h44" stroke="var(--vec-border-strong)" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>
+        <span class="vec-brand-name">Vector UI</span>
+        <span class="vec-sector-tag">EU-West-3 (Fictif)</span>
+      </a>
+
+      <nav aria-label="Navigation synoptique">
+        <div class="vec-nav" role="tablist" aria-label="Surfaces de supervision">
+          <button type="button" class="vec-tab" role="tab" id="tab-topology" aria-selected="true" tabindex="0" aria-controls="panel-topology" data-surface="topology">Topologie et flux</button>
+          <button type="button" class="vec-tab" role="tab" id="tab-soc" aria-selected="false" tabindex="-1" aria-controls="panel-soc" data-surface="soc">Corrélation cyber (6)</button>
+          <button type="button" class="vec-tab" role="tab" id="tab-traces" aria-selected="false" tabindex="-1" aria-controls="panel-traces" data-surface="traces">Traces et matrice mTLS</button>
+        </div>
+      </nav>
+
+      <div class="vec-bezel-controls" role="group" aria-label="Réglages de salle de veille">
+        <span class="vec-clock" id="utc-clock" aria-label="Horloge de référence UTC">UTC 15:42:18</span>
+        <button type="button" class="vec-btn vec-desktop-only" id="toggle-density" aria-pressed="false">Densité compacte</button>
+        <button type="button" class="vec-btn" id="toggle-theme" aria-pressed="false">Mode jour NOC</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="vec-posture-strip" aria-label="Indicateurs de posture opérationnelle">
+    <div class="vec-shell">
+      <div class="vec-posture-grid">
+        <div class="vec-posture-cell">
+          <div>
+            <span class="vec-posture-label">Posture du secteur</span>
+            <span class="vec-sev vec-sev-crit" id="global-posture-badge">◆ SEV-1 Dégradation enclave</span>
+          </div>
+          <button type="button" class="vec-btn" id="jump-active-incident">Inspecter INC-9042</button>
+        </div>
+        <div class="vec-posture-cell">
+          <div>
+            <span class="vec-posture-label">Débit périphérie</span>
+            <span class="vec-posture-val">48,2&nbsp;Gbit/s</span>
+          </div>
+          <span class="vec-sev vec-sev-nom">● Nominal</span>
+        </div>
+        <div class="vec-posture-cell">
+          <div>
+            <span class="vec-posture-label">Latence maillage p99</span>
+            <span class="vec-posture-val" id="posture-p99">184,0&nbsp;ms</span>
+          </div>
+          <span class="vec-sev vec-sev-warn">▲ Seuil 50&nbsp;ms</span>
+        </div>
+        <div class="vec-posture-cell">
+          <div>
+            <span class="vec-posture-label">Baux mTLS SPIFFE</span>
+            <span class="vec-posture-val">124 / 124</span>
+          </div>
+          <span class="vec-mono vec-muted">Rotation 12&nbsp;min</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="vec-shell vec-main" id="main-console" tabindex="-1">
+    <div id="action-toast" class="vec-toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message">Action appliquée.</span>
+      <button type="button" class="vec-btn" id="toast-undo">Annuler l'action</button>
+    </div>
+
+    <!-- SURFACE 1 : TOPOLOGIE RÉSEAU & INSPECTEUR DE NŒUD -->
+    <div id="panel-topology" class="vec-panel-view" role="tabpanel" aria-labelledby="tab-topology" data-active="true">
+      <div class="vec-surface-head">
+        <div>
+          <h1 class="vec-h1">Topologie des zones de confiance et télémétrie temps réel</h1>
+          <p class="vec-secondary">Sélectionnez un nœud sur le synoptique ou via la barre clavier pour inspecter ses jauges et appliquer un confinement réseau (données fictives).</p>
+        </div>
+      </div>
+
+      <div class="vec-topo-grid">
+        <section class="vec-panel" aria-labelledby="map-panel-title">
+          <div class="vec-panel-head">
+            <h2 class="vec-h2" id="map-panel-title">Carte orthogonale des enclaves EU-West-3</h2>
+            <span class="vec-mono vec-muted">7 nœuds actifs — 0 croisement</span>
+          </div>
+
+          <div class="vec-diagram-scroll">
+            <svg class="vec-topo-svg" viewBox="0 0 820 456" role="img" aria-labelledby="vec-topo-title vec-topo-desc">
+              <title id="vec-topo-title">Topologie réseau EU-West-3 en trois zones de sécurité</title>
+              <desc id="vec-topo-desc">Flux entrants depuis la périphérie DMZ vers le maillage applicatif mTLS puis l'enclave PostgreSQL db-ledger-02 en anomalie SEV-1 et le collecteur SIEM.</desc>
+              <defs>
+                <marker id="vec-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--vec-fg-muted)"/>
+                </marker>
+                <marker id="vec-arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--vec-warning)"/>
+                </marker>
+                <marker id="vec-arrow-crit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--vec-critical)"/>
+                </marker>
+              </defs>
+
+              <!-- 1. Zone Containers -->
+              <rect x="16" y="16" width="216" height="360" rx="4" fill="var(--vec-bg)" stroke="var(--vec-border)" stroke-dasharray="4 4"/>
+              <text x="28" y="40" fill="var(--vec-fg-muted)" font-size="12" font-weight="600">Zone 1 — Périphérie DMZ</text>
+
+              <rect x="276" y="16" width="244" height="360" rx="4" fill="var(--vec-bg)" stroke="var(--vec-border)" stroke-dasharray="4 4"/>
+              <text x="288" y="40" fill="var(--vec-fg-muted)" font-size="12" font-weight="600">Zone 2 — Maillage mTLS</text>
+
+              <rect x="564" y="16" width="240" height="360" rx="4" fill="var(--vec-bg)" stroke="var(--vec-border)" stroke-dasharray="4 4"/>
+              <text x="576" y="40" fill="var(--vec-fg-muted)" font-size="12" font-weight="600">Zone 3 — Enclave données</text>
+
+              <!-- 2. Orthogonal Zero-Crossing Connectors (drawn BEFORE nodes) -->
+              <!-- waf-edge-01 (208,104) -> gw-api-core (296,104) -->
+              <line x1="208" y1="104" x2="296" y2="104" stroke="var(--vec-fg-muted)" stroke-width="1.75" marker-end="url(#vec-arrow-muted)"/>
+              <rect x="220" y="76" width="66" height="18" rx="2" fill="var(--vec-surface)"/>
+              <text x="253" y="89" text-anchor="middle" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="10">TLS 1.3</text>
+
+              <!-- dns-anycast (208,284) -> gw-api-core (296,124) with r=8 elbows -->
+              <path d="M 208 284 H 244 Q 252 284 252 276 V 132 Q 252 124 260 124 H 296" fill="none" stroke="var(--vec-fg-muted)" stroke-width="1.5" marker-end="url(#vec-arrow-muted)"/>
+
+              <!-- gw-api-core (398,140) -> svc-auth-idp (398,176) -->
+              <line x1="398" y1="140" x2="398" y2="176" stroke="var(--vec-warning)" stroke-width="2" marker-end="url(#vec-arrow-warn)"/>
+
+              <!-- gw-api-core (500,112) -> db-ledger-02 (584,112) -->
+              <line x1="500" y1="112" x2="584" y2="112" stroke="var(--vec-fg-muted)" stroke-width="1.5" marker-end="url(#vec-arrow-muted)"/>
+
+              <!-- svc-auth-idp (500,204) -> db-ledger-02 (584,148) focal critical path -->
+              <path id="edge-auth-db" d="M 500 204 H 532 Q 540 204 540 196 V 156 Q 540 148 548 148 H 584" fill="none" stroke="var(--vec-critical)" stroke-width="2.25" marker-end="url(#vec-arrow-crit)"/>
+              <rect x="526" y="122" width="54" height="18" rx="2" fill="var(--vec-surface)"/>
+              <text x="553" y="135" text-anchor="middle" fill="var(--vec-critical)" font-family="var(--vec-font-mono)" font-size="10" font-weight="700">184 ms</text>
+
+              <!-- svc-billing (500,298) -> db-ledger-02 (584,172) via x=556 (no crossing!) -->
+              <path d="M 500 298 H 548 Q 556 298 556 290 V 180 Q 556 172 564 172 H 584" fill="none" stroke="var(--vec-fg-muted)" stroke-width="1.5" marker-end="url(#vec-arrow-muted)"/>
+
+              <!-- svc-billing (500,324) -> siem-collector (584,324) async syslog below y=298 -->
+              <line x1="500" y1="324" x2="584" y2="324" stroke="var(--vec-fg-muted)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#vec-arrow-muted)"/>
+
+              <!-- db-ledger-02 (686,184) -> siem-collector (686,256) audit stream -->
+              <line x1="686" y1="184" x2="686" y2="256" stroke="var(--vec-fg-muted)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#vec-arrow-muted)"/>
+
+              <!-- 3. Nodes (7 nodes total, dynamic selection & quarantine synchronization) -->
+              <g class="vec-node-group" data-node-id="waf-edge-01" data-selected="false">
+                <rect class="vec-node-box" x="32" y="64" width="176" height="76" rx="4" fill="var(--vec-surface-raised)" stroke="var(--vec-border-strong)" stroke-width="1.5"/>
+                <text x="44" y="88" fill="var(--vec-fg)" font-size="13" font-weight="700">Passerelle WAF</text>
+                <text class="vec-node-sub" x="44" y="108" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">waf-edge-01</text>
+                <text class="vec-node-state" x="44" y="126" fill="var(--vec-nominal)" font-family="var(--vec-font-mono)" font-size="11">● 185.44.12.8:443</text>
+              </g>
+
+              <g class="vec-node-group" data-node-id="dns-anycast" data-selected="false">
+                <rect class="vec-node-box" x="32" y="244" width="176" height="76" rx="4" fill="var(--vec-surface-raised)" stroke="var(--vec-border-strong)" stroke-width="1.5"/>
+                <text x="44" y="268" fill="var(--vec-fg)" font-size="13" font-weight="700">Résolveur Anycast</text>
+                <text class="vec-node-sub" x="44" y="288" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">dns-anycast</text>
+                <text class="vec-node-state" x="44" y="306" fill="var(--vec-nominal)" font-family="var(--vec-font-mono)" font-size="11">● 185.44.12.53:53</text>
+              </g>
+
+              <g class="vec-node-group" data-node-id="gw-api-core" data-selected="false">
+                <rect class="vec-node-box" x="296" y="64" width="204" height="76" rx="4" fill="var(--vec-surface-raised)" stroke="var(--vec-border-strong)" stroke-width="1.5"/>
+                <text x="308" y="88" fill="var(--vec-fg)" font-size="13" font-weight="700">Routeur API Core</text>
+                <text class="vec-node-sub" x="308" y="108" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">gw-api-core</text>
+                <text class="vec-node-state" x="308" y="126" fill="var(--vec-nominal)" font-family="var(--vec-font-mono)" font-size="11">● 10.24.1.10:8443</text>
+              </g>
+
+              <g class="vec-node-group" data-node-id="svc-auth-idp" data-selected="false">
+                <rect class="vec-node-box" x="296" y="176" width="204" height="76" rx="4" fill="var(--vec-warning-subtle)" stroke="var(--vec-warning)" stroke-width="2"/>
+                <text x="308" y="200" fill="var(--vec-fg)" font-size="13" font-weight="700">Fédération OIDC</text>
+                <text class="vec-node-sub" x="308" y="220" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">svc-auth-idp</text>
+                <text class="vec-node-state" x="308" y="238" fill="var(--vec-warning)" font-family="var(--vec-font-mono)" font-size="11" font-weight="700">▲ SEV-2 Rafale jetons</text>
+              </g>
+
+              <g class="vec-node-group" data-node-id="svc-billing" data-selected="false">
+                <rect class="vec-node-box" x="296" y="276" width="204" height="76" rx="4" fill="var(--vec-surface-raised)" stroke="var(--vec-border-strong)" stroke-width="1.5"/>
+                <text x="308" y="300" fill="var(--vec-fg)" font-size="13" font-weight="700">Moteur de règlement</text>
+                <text class="vec-node-sub" x="308" y="320" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">svc-billing</text>
+                <text class="vec-node-state" x="308" y="338" fill="var(--vec-nominal)" font-family="var(--vec-font-mono)" font-size="11">● 10.24.4.30:8080</text>
+              </g>
+
+              <g class="vec-node-group" data-node-id="db-ledger-02" data-selected="true" id="svg-node-db">
+                <rect class="vec-node-box" id="svg-rect-db" x="584" y="92" width="204" height="92" rx="4" fill="var(--vec-critical-subtle)" stroke="var(--vec-critical)" stroke-width="2.5"/>
+                <text x="596" y="116" fill="var(--vec-fg)" font-size="13" font-weight="700">Cluster PostgreSQL</text>
+                <text class="vec-node-sub" x="596" y="136" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">db-ledger-02 [Inspecté]</text>
+                <text class="vec-node-state" id="svg-status-db" x="596" y="156" fill="var(--vec-critical)" font-family="var(--vec-font-mono)" font-size="11" font-weight="700">◆ SEV-1 Verrous &amp; exfil.</text>
+                <text x="596" y="173" fill="var(--vec-fg-muted)" font-family="var(--vec-font-mono)" font-size="10">10.24.9.12:5432</text>
+              </g>
+
+              <g class="vec-node-group" data-node-id="siem-collector" data-selected="false">
+                <rect class="vec-node-box" x="584" y="256" width="204" height="84" rx="4" fill="var(--vec-surface-raised)" stroke="var(--vec-border-strong)" stroke-width="1.5"/>
+                <text x="596" y="280" fill="var(--vec-fg)" font-size="13" font-weight="700">Collecteur SIEM</text>
+                <text class="vec-node-sub" x="596" y="300" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">siem-collector</text>
+                <text class="vec-node-state" x="596" y="320" fill="var(--vec-nominal)" font-family="var(--vec-font-mono)" font-size="11">● Syslog TLS :6514</text>
+              </g>
+
+              <!-- 4. Horizontal Bottom Legend Strip (diagram-design §9) -->
+              <rect x="16" y="394" width="788" height="46" rx="3" fill="var(--vec-bg)" stroke="var(--vec-border)"/>
+              <text x="32" y="421" fill="var(--vec-nominal)" font-family="var(--vec-font-mono)" font-size="11" font-weight="600">● Nominal mTLS</text>
+              <text x="178" y="421" fill="var(--vec-warning)" font-family="var(--vec-font-mono)" font-size="11" font-weight="600">▲ SEV-2 Dégradation</text>
+              <text x="352" y="421" fill="var(--vec-critical)" font-family="var(--vec-font-mono)" font-size="11" font-weight="600">◆ SEV-1 Critique / Confinement</text>
+              <line x1="572" y1="417" x2="612" y2="417" stroke="var(--vec-fg-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="620" y="421" fill="var(--vec-fg-secondary)" font-family="var(--vec-font-mono)" font-size="11">Journalisation asynchrone</text>
+            </svg>
+          </div>
+
+          <div class="vec-node-selector-bar" role="group" aria-label="Sélection clavier directe d'un nœud">
+            <button type="button" class="vec-node-chip" data-select-node="waf-edge-01" aria-pressed="false">waf-edge-01</button>
+            <button type="button" class="vec-node-chip" data-select-node="dns-anycast" aria-pressed="false">dns-anycast</button>
+            <button type="button" class="vec-node-chip" data-select-node="gw-api-core" aria-pressed="false">gw-api-core</button>
+            <button type="button" class="vec-node-chip" data-select-node="svc-auth-idp" aria-pressed="false">svc-auth-idp</button>
+            <button type="button" class="vec-node-chip" data-select-node="svc-billing" aria-pressed="false">svc-billing</button>
+            <button type="button" class="vec-node-chip" data-select-node="db-ledger-02" aria-pressed="true">db-ledger-02</button>
+            <button type="button" class="vec-node-chip" data-select-node="siem-collector" aria-pressed="false">siem-collector</button>
+          </div>
+        </section>
+
+        <!-- Node Telemetry & Containment Inspector -->
+        <aside class="vec-panel" aria-labelledby="inspector-title">
+          <div class="vec-panel-head">
+            <h2 class="vec-h2" id="inspector-title">Inspecteur synoptique</h2>
+            <span class="vec-sev vec-sev-crit" id="insp-badge">◆ SEV-1</span>
+          </div>
+
+          <div class="vec-panel-body vec-inspector-stack">
+            <div>
+              <h3 class="vec-h1" id="insp-name">Cluster PostgreSQL</h3>
+              <p class="vec-mono vec-secondary" id="insp-id">db-ledger-02 — 10.24.9.12:5432</p>
+            </div>
+
+            <dl class="vec-kv-list">
+              <div class="vec-kv-row"><dt>Zone de sécurité</dt><dd id="insp-zone">Zone 3 — Enclave données</dd></div>
+              <div class="vec-kv-row"><dt>Identité SPIFFE</dt><dd id="insp-spiffe">spiffe://eu-w3/ns/data/db-ledger</dd></div>
+              <div class="vec-kv-row"><dt>Débit sortant</dt><dd id="insp-egress">1,84 Gbit/s (anormal)</dd></div>
+              <div class="vec-kv-row"><dt>État d'isolement</dt><dd id="insp-isolation">Actif sur le maillage</dd></div>
+            </dl>
+
+            <div class="vec-meter-list" aria-label="Jauges de charge du nœud">
+              <div>
+                <div class="vec-meter-head">
+                  <span id="lbl-meter-cpu">Charge processeur</span>
+                  <span class="vec-mono" id="insp-cpu-val">92 %</span>
+                </div>
+                <div class="vec-meter-track" id="meter-cpu" role="meter" aria-labelledby="lbl-meter-cpu" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                  <svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                    <rect id="insp-cpu-rect" x="0" y="0" width="184" height="10" fill="var(--vec-critical)"/>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <div class="vec-meter-head">
+                  <span id="lbl-meter-conn">Saturation pool de connexions</span>
+                  <span class="vec-mono" id="insp-conn-val">88 %</span>
+                </div>
+                <div class="vec-meter-track" id="meter-conn" role="meter" aria-labelledby="lbl-meter-conn" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                  <svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                    <rect id="insp-conn-rect" x="0" y="0" width="176" height="10" fill="var(--vec-warning)"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <p class="vec-secondary" id="insp-summary">Extraction massive inhabituelle détectée depuis le compte de service OIDC compromis. Verrous sur la table des écritures.</p>
+
+            <div class="vec-action-stack">
+              <button type="button" class="vec-btn vec-btn-danger vec-btn-block" id="btn-isolate-node">Isoler le nœud en quarantaine mTLS</button>
+              <button type="button" class="vec-btn vec-btn-block" data-goto-surface="traces">Inspecter la trace 7f9a-44c1</button>
+              <button type="button" class="vec-btn vec-btn-block" disabled>Redémarrage matériel IPMI (accès restreint)</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SURFACE 2 : CORRÉLATION CYBER & FILE D'ALERTES SOC -->
+    <div id="panel-soc" class="vec-panel-view" role="tabpanel" aria-labelledby="tab-soc" hidden>
+      <div class="vec-surface-head">
+        <div>
+          <h1 class="vec-h1">Chronologie de corrélation et file de triage SOC</h1>
+          <p class="vec-secondary">Propagation latérale de l'incident fictif INC-9042 sur l'axe temporel 15:10 – 15:40 UTC et file d'alertes filtrable en syntaxe VQL.</p>
+        </div>
+      </div>
+
+      <div class="vec-stack-lg">
+        <section class="vec-panel" aria-labelledby="timeline-title">
+          <div class="vec-panel-head">
+            <h2 class="vec-h2" id="timeline-title">Chronologie multi-couches INC-9042 (15:10 – 15:40 UTC)</h2>
+            <span class="vec-mono vec-muted">Échelle calibrée 30&nbsp;min</span>
+          </div>
+          <div class="vec-panel-body vec-lanes">
+            <div class="vec-time-ruler" aria-hidden="true">
+              <span>Couche réseau</span>
+              <div class="vec-time-ticks">
+                <span>15:10</span>
+                <span>15:18</span>
+                <span>15:25</span>
+                <span>15:32</span>
+                <span>15:40 UTC</span>
+              </div>
+            </div>
+            <div class="vec-lane-row">
+              <span class="vec-lane-name">1. Périphérie DMZ</span>
+              <div class="vec-lane-track">
+                <span class="vec-event-pill vec-slot-dmz-1"><span class="vec-mono">15:12</span> Énumération ASN 203.0.113.0/24</span>
+                <span class="vec-event-pill vec-event-warn vec-slot-dmz-2"><span class="vec-mono">15:19</span> ▲ Contournement limite WAF</span>
+              </div>
+            </div>
+            <div class="vec-lane-row">
+              <span class="vec-lane-name">2. Identité OIDC</span>
+              <div class="vec-lane-track">
+                <span class="vec-event-pill vec-event-warn vec-slot-oidc-1"><span class="vec-mono">15:24</span> ▲ Rafale 420 jetons</span>
+                <span class="vec-event-pill vec-event-crit vec-slot-oidc-2"><span class="vec-mono">15:31</span> ◆ Élévation portée service</span>
+              </div>
+            </div>
+            <div class="vec-lane-row">
+              <span class="vec-lane-name">3. Enclave données</span>
+              <div class="vec-lane-track">
+                <span class="vec-event-pill vec-event-crit vec-slot-db-1"><span class="vec-mono">15:36</span> ◆ Lecture séquentielle 1,8&nbsp;Go sur db-ledger-02</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="vec-panel" aria-labelledby="alerts-title">
+          <div class="vec-panel-head">
+            <h2 class="vec-h2" id="alerts-title">File d'alertes corrélées</h2>
+            <div class="vec-bezel-controls" role="group" aria-label="Simulation des états du flux SIEM">
+              <button type="button" class="vec-btn" data-soc-state="ready" aria-pressed="true">Flux nominal</button>
+              <button type="button" class="vec-btn" data-soc-state="loading" aria-pressed="false">Chargement</button>
+              <button type="button" class="vec-btn" data-soc-state="error" aria-pressed="false">Panne collecteur</button>
+            </div>
+          </div>
+
+          <div class="vec-panel-body">
+            <form id="soc-filter-form" class="vec-toolbar" role="search" aria-label="Filtrage des alertes SOC">
+              <div class="vec-filter-group">
+                <div class="vec-field vec-field-grow">
+                  <label for="vql-input">Filtre VQL ou recherche libre</label>
+                  <input class="vec-input vec-input-mono" id="vql-input" type="search" placeholder="Ex. db-ledger, T1078, enclave">
+                </div>
+                <div class="vec-field">
+                  <label for="sev-filter">Sévérité minimale</label>
+                  <select class="vec-select" id="sev-filter">
+                    <option value="">Toutes les sévérités</option>
+                    <option value="SEV-1">SEV-1 Critique</option>
+                    <option value="SEV-2">SEV-2 Majeure</option>
+                    <option value="SEV-3">SEV-3 Mineure</option>
+                  </select>
+                </div>
+                <button type="reset" class="vec-btn">Réinitialiser le filtre</button>
+              </div>
+              <p class="vec-mono" id="soc-count" role="status" aria-live="polite">6 alertes affichées</p>
+            </form>
+
+            <div id="soc-loading" class="vec-skeleton-stack" hidden aria-live="polite">
+              <div class="vec-skeleton vec-w-45"></div>
+              <div class="vec-skeleton vec-w-90"></div>
+              <div class="vec-skeleton vec-w-80"></div>
+            </div>
+
+            <div id="soc-error" class="vec-callout vec-callout-error" role="alert" hidden>
+              <h3 class="vec-h3">Perte du flux TLS avec siem-collector:6514</h3>
+              <p>Le tampon local conserve les événements en mémoire vive. Aucun paquet d'audit n'est perdu.</p>
+              <div>
+                <button type="button" class="vec-btn" id="soc-retry">Reconnecter le collecteur</button>
+              </div>
+            </div>
+
+            <div id="soc-empty" class="vec-callout" hidden>
+              <h3 class="vec-h3">Aucune alerte ne correspond à cette requête VQL</h3>
+              <p class="vec-secondary">Élargissez le filtre de sévérité ou réinitialisez l'expression recherchée.</p>
+              <div>
+                <button type="button" class="vec-btn vec-btn-primary" id="soc-empty-reset">Afficher les 6 alertes</button>
+              </div>
+            </div>
+
+            <div class="vec-table-wrap" id="soc-table-wrap">
+              <table class="vec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Sévérité</th>
+                    <th scope="col">Horodatage</th>
+                    <th scope="col">Nœud cible</th>
+                    <th scope="col">Détection et tactique MITRE</th>
+                    <th scope="col">Source réseau</th>
+                    <th scope="col">Intervention</th>
+                  </tr>
+                </thead>
+                <tbody id="soc-tbody">
+                  <tr class="vec-alert-row" data-sev="SEV-1">
+                    <td><span class="vec-sev vec-sev-crit">◆ SEV-1</span></td>
+                    <td class="vec-mono">15:36:04</td>
+                    <td class="vec-mono">db-ledger-02</td>
+                    <td>Lecture volumétrique inhabituelle sur tables comptables (T1530)</td>
+                    <td class="vec-mono">10.24.2.18</td>
+                    <td><button type="button" class="vec-btn" data-playbook="PB-01" data-alert-title="Révoquer le bail mTLS db-ledger-02" aria-label="Exécuter playbook PB-01 sur db-ledger-02">Exécuter playbook</button></td>
+                  </tr>
+                  <tr class="vec-alert-row" data-sev="SEV-1">
+                    <td><span class="vec-sev vec-sev-crit">◆ SEV-1</span></td>
+                    <td class="vec-mono">15:31:19</td>
+                    <td class="vec-mono">svc-auth-idp</td>
+                    <td>Jeton de compte de service émis avec portée administrateur (T1078)</td>
+                    <td class="vec-mono">203.0.113.42</td>
+                    <td><button type="button" class="vec-btn" data-playbook="PB-02" data-alert-title="Purger les sessions OIDC compromises" aria-label="Exécuter playbook PB-02 sur svc-auth-idp">Exécuter playbook</button></td>
+                  </tr>
+                  <tr class="vec-alert-row" data-sev="SEV-2">
+                    <td><span class="vec-sev vec-sev-warn">▲ SEV-2</span></td>
+                    <td class="vec-mono">15:24:51</td>
+                    <td class="vec-mono">svc-auth-idp</td>
+                    <td>Dépassement du quota de signature JWT (420 req/min)</td>
+                    <td class="vec-mono">203.0.113.42</td>
+                    <td><button type="button" class="vec-btn" data-ack-row data-ack-target="svc-auth-idp 15:24:51" aria-label="Acquitter l'alerte sur svc-auth-idp à 15:24:51">Acquitter</button></td>
+                  </tr>
+                  <tr class="vec-alert-row" data-sev="SEV-2">
+                    <td><span class="vec-sev vec-sev-warn">▲ SEV-2</span></td>
+                    <td class="vec-mono">15:19:08</td>
+                    <td class="vec-mono">waf-edge-01</td>
+                    <td>Contournement de limitation de débit par rotation d'empreinte TLS</td>
+                    <td class="vec-mono">203.0.113.0/24</td>
+                    <td><button type="button" class="vec-btn" data-ack-row data-ack-target="waf-edge-01 15:19:08" aria-label="Acquitter l'alerte sur waf-edge-01 à 15:19:08">Acquitter</button></td>
+                  </tr>
+                  <tr class="vec-alert-row" data-sev="SEV-3">
+                    <td><span class="vec-sev">■ SEV-3</span></td>
+                    <td class="vec-mono">15:14:22</td>
+                    <td class="vec-mono">gw-api-core</td>
+                    <td>Hausse des rejets HTTP 429 sur la route d'authentification</td>
+                    <td class="vec-mono">198.51.100.17</td>
+                    <td><button type="button" class="vec-btn" data-ack-row data-ack-target="gw-api-core 15:14:22" aria-label="Acquitter l'alerte sur gw-api-core à 15:14:22">Acquitter</button></td>
+                  </tr>
+                  <tr class="vec-alert-row" data-sev="SEV-3">
+                    <td><span class="vec-sev">■ SEV-3</span></td>
+                    <td class="vec-mono">15:12:03</td>
+                    <td class="vec-mono">dns-anycast</td>
+                    <td>Requêtes inverses répétées sur les sous-domaines internes</td>
+                    <td class="vec-mono">203.0.113.9</td>
+                    <td><button type="button" class="vec-btn" data-ack-row data-ack-target="dns-anycast 15:12:03" aria-label="Acquitter l'alerte sur dns-anycast à 15:12:03">Acquitter</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SURFACE 3 : CASCADE DE TRACES & MATRICE ZERO-TRUST -->
+    <div id="panel-traces" class="vec-panel-view" role="tabpanel" aria-labelledby="tab-traces" hidden>
+      <div class="vec-surface-head">
+        <div>
+          <h1 class="vec-h1">Cascade de trace distribuée et matrice de politiques mTLS</h1>
+          <p class="vec-secondary">Décomposition temporelle de la trace lente 7f9a-44c1 et commutation directe des autorisations SPIFFE inter-services.</p>
+        </div>
+      </div>
+
+      <div class="vec-trace-grid">
+        <section class="vec-panel" aria-labelledby="waterfall-title">
+          <div class="vec-panel-head">
+            <h2 class="vec-h2" id="waterfall-title">Trace distribuée 7f9a-44c1 (durée totale 212,4&nbsp;ms)</h2>
+            <span class="vec-sev vec-sev-crit">◆ Goulot db-ledger-02</span>
+          </div>
+          <div class="vec-panel-body vec-span-list">
+            <div class="vec-span-row">
+              <span class="vec-mono">waf-edge-01</span>
+              <div class="vec-span-bar-track"><div class="vec-span-bar vec-span-1"></div></div>
+              <span class="vec-mono">212,4&nbsp;ms</span>
+            </div>
+            <div class="vec-span-row">
+              <span class="vec-mono">gw-api-core</span>
+              <div class="vec-span-bar-track"><div class="vec-span-bar vec-span-2"></div></div>
+              <span class="vec-mono">196,1&nbsp;ms</span>
+            </div>
+            <div class="vec-span-row">
+              <span class="vec-mono">svc-auth-idp</span>
+              <div class="vec-span-bar-track"><div class="vec-span-bar vec-span-bar-warn vec-span-3"></div></div>
+              <span class="vec-mono">46,8&nbsp;ms</span>
+            </div>
+            <div class="vec-span-row">
+              <span class="vec-mono">svc-billing</span>
+              <div class="vec-span-bar-track"><div class="vec-span-bar vec-span-4"></div></div>
+              <span class="vec-mono">134,0&nbsp;ms</span>
+            </div>
+            <div class="vec-span-row">
+              <span class="vec-mono">db-ledger-02</span>
+              <div class="vec-span-bar-track"><div class="vec-span-bar vec-span-bar-crit vec-span-5"></div></div>
+              <span class="vec-mono">184,0&nbsp;ms</span>
+            </div>
+            <div class="vec-span-row">
+              <span class="vec-mono">siem-collector</span>
+              <div class="vec-span-bar-track"><div class="vec-span-bar vec-span-6"></div></div>
+              <span class="vec-mono">18,2&nbsp;ms</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="vec-panel" aria-labelledby="matrix-title">
+          <div class="vec-panel-head">
+            <h2 class="vec-h2" id="matrix-title">Matrice d'autorisation mTLS</h2>
+            <span class="vec-mono vec-muted">Cliquer pour basculer</span>
+          </div>
+          <div class="vec-panel-body">
+            <div class="vec-table-wrap">
+              <table class="vec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Source SPIFFE</th>
+                    <th scope="col">Vers db-ledger-02</th>
+                    <th scope="col">Vers siem-collector</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="vec-mono">gw-api-core</td>
+                    <td><button type="button" class="vec-matrix-cell" data-src="gw-api-core" data-dst="db-ledger-02" data-policy="allow" aria-label="Règle mTLS gw-api-core vers db-ledger-02 : Autorisé mTLS">Autorisé mTLS</button></td>
+                    <td><button type="button" class="vec-matrix-cell" data-src="gw-api-core" data-dst="siem-collector" data-policy="allow" aria-label="Règle mTLS gw-api-core vers siem-collector : Autorisé mTLS">Autorisé mTLS</button></td>
+                  </tr>
+                  <tr>
+                    <td class="vec-mono">svc-auth-idp</td>
+                    <td><button type="button" class="vec-matrix-cell" data-src="svc-auth-idp" data-dst="db-ledger-02" data-policy="deny" aria-label="Règle mTLS svc-auth-idp vers db-ledger-02 : Bloqué (Deny)">Bloqué (Deny)</button></td>
+                    <td><button type="button" class="vec-matrix-cell" data-src="svc-auth-idp" data-dst="siem-collector" data-policy="allow" aria-label="Règle mTLS svc-auth-idp vers siem-collector : Autorisé mTLS">Autorisé mTLS</button></td>
+                  </tr>
+                  <tr>
+                    <td class="vec-mono">svc-billing</td>
+                    <td><button type="button" class="vec-matrix-cell" data-src="svc-billing" data-dst="db-ledger-02" data-policy="allow" aria-label="Règle mTLS svc-billing vers db-ledger-02 : Autorisé mTLS">Autorisé mTLS</button></td>
+                    <td><button type="button" class="vec-matrix-cell" data-src="svc-billing" data-dst="siem-collector" data-policy="allow" aria-label="Règle mTLS svc-billing vers siem-collector : Autorisé mTLS">Autorisé mTLS</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="vec-h3 vec-matrix-section-title" id="audit-heading">Journal d'audit des règles</h3>
+            <ul class="vec-audit-log" id="policy-audit-log" aria-labelledby="audit-heading">
+              <li>15:38:10 UTC — Règle initiale : svc-auth-idp vers db-ledger-02 placée en Bloqué (Deny)</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="vec-footer vec-shell">
+    <span>Vector UI — Système de design pour supervision, cybersécurité et observabilité (données fictives)</span>
+    <a href="#main-console">Retour en haut de console</a>
+  </footer>
+
+  <dialog class="vec-dialog" id="playbook-dialog" aria-labelledby="pb-dialog-title">
+    <div class="vec-dialog-head">
+      <div>
+        <p class="vec-mono vec-muted" id="pb-dialog-code">PLAYBOOK</p>
+        <h2 class="vec-h2" id="pb-dialog-title">Exécution de remédiation</h2>
+      </div>
+      <button type="button" class="vec-btn" id="pb-dialog-close">Fermer (Échap)</button>
+    </div>
+    <form id="playbook-form" class="vec-dialog-stack" novalidate>
+      <p class="vec-secondary">Cette intervention révoque immédiatement les certificats courts associés et consigne votre motif d'opérateur dans le journal SOC.</p>
+      <div class="vec-field">
+        <label for="pb-reason">Motif d'intervention de l'opérateur</label>
+        <input class="vec-input" id="pb-reason" type="text" required aria-required="true" aria-describedby="pb-error" placeholder="Ex. Confinement incident INC-9042">
+        <span class="vec-field-error" id="pb-error" hidden>◆ Saisissez un motif d'audit (au moins 4 caractères) avant d'exécuter le playbook.</span>
+      </div>
+      <div class="vec-bezel-controls">
+        <button type="submit" class="vec-btn vec-btn-primary">Confirmer et appliquer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const tabs = [...document.querySelectorAll('[role="tab"][data-surface]')];
+      const panels = {
+        topology: document.getElementById('panel-topology'),
+        soc: document.getElementById('panel-soc'),
+        traces: document.getElementById('panel-traces')
+      };
+
+      function switchSurface(target, focusMode = 'none') {
+        if (!panels[target]) return;
+        for (const tab of tabs) {
+          const active = tab.dataset.surface === target;
+          tab.setAttribute('aria-selected', String(active));
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          if (active && focusMode === 'tab') tab.focus();
+        }
+        for (const [k, panel] of Object.entries(panels)) {
+          const active = k === target;
+          panel.hidden = !active;
+          panel.setAttribute('data-active', String(active));
+        }
+        if (focusMode === 'heading') {
+          const h = panels[target].querySelector('h1');
+          if (h) {
+            h.setAttribute('tabindex', '-1');
+            h.focus();
+          }
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchSurface(tab.dataset.surface, 'none'));
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            switchSurface(tabs[next].dataset.surface, 'tab');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-goto-surface]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchSurface(el.dataset.gotoSurface, 'heading');
+        });
+      });
+
+      document.getElementById('jump-active-incident').addEventListener('click', () => {
+        switchSurface('soc', 'heading');
+      });
+
+      // Preferences: Theme (dark default / light NOC) & Density
+      const themeBtn = document.getElementById('toggle-theme');
+      const densityBtn = document.getElementById('toggle-density');
+
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        themeBtn.setAttribute('aria-pressed', String(next === 'light'));
+      });
+
+      densityBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-density') === 'compact' ? 'standard' : 'compact';
+        root.setAttribute('data-density', next);
+        densityBtn.setAttribute('aria-pressed', String(next === 'compact'));
+      });
+
+      // Toast with Undo
+      const toast = document.getElementById('action-toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastUndo = document.getElementById('toast-undo');
+      let undoCallback = null;
+
+      function showToast(msg, onUndo) {
+        toastMsg.textContent = msg;
+        undoCallback = onUndo;
+        toastUndo.hidden = !onUndo;
+        toast.hidden = false;
+      }
+
+      toastUndo.addEventListener('click', () => {
+        if (undoCallback) undoCallback();
+        undoCallback = null;
+        toast.hidden = true;
+      });
+
+      // Node Catalog & Full SVG <-> Inspector Synchronization
+      const NODES = {
+        'waf-edge-01': {
+          name: 'Passerelle WAF',
+          addr: '185.44.12.8:443',
+          svgState: '● 185.44.12.8:443',
+          zone: 'Zone 1 — Périphérie DMZ',
+          spiffe: 'spiffe://eu-w3/ns/dmz/waf-edge-01',
+          egress: '14,2 Gbit/s (nominal)',
+          sev: 'nom',
+          badge: '● Nominal',
+          cpu: 41,
+          conn: 36,
+          summary: 'Filtrage TLS 1.3 actif. Règles anti-énumération engagées sur le préfixe 203.0.113.0/24.',
+          isolated: false
+        },
+        'dns-anycast': {
+          name: 'Résolveur Anycast',
+          addr: '185.44.12.53:53',
+          svgState: '● 185.44.12.53:53',
+          zone: 'Zone 1 — Périphérie DMZ',
+          spiffe: 'spiffe://eu-w3/ns/dmz/dns-anycast',
+          egress: '1,1 Gbit/s (nominal)',
+          sev: 'nom',
+          badge: '● Nominal',
+          cpu: 24,
+          conn: 19,
+          summary: 'Validation DNSSEC nominale. Taux de réponse en cache supérieur à 98 %.',
+          isolated: false
+        },
+        'gw-api-core': {
+          name: 'Routeur API Core',
+          addr: '10.24.1.10:8443',
+          svgState: '● 10.24.1.10:8443',
+          zone: 'Zone 2 — Maillage mTLS',
+          spiffe: 'spiffe://eu-w3/ns/mesh/gw-api-core',
+          egress: '9,4 Gbit/s (nominal)',
+          sev: 'nom',
+          badge: '● Nominal',
+          cpu: 54,
+          conn: 62,
+          summary: 'Routage mTLS stable. Quotas HTTP 429 appliqués aux clients non authentifiés.',
+          isolated: false
+        },
+        'svc-auth-idp': {
+          name: 'Fédération OIDC',
+          addr: '10.24.2.18:9443',
+          svgState: '▲ SEV-2 Rafale jetons',
+          zone: 'Zone 2 — Maillage mTLS',
+          spiffe: 'spiffe://eu-w3/ns/mesh/svc-auth-idp',
+          egress: '640 Mbit/s (rafale JWT)',
+          sev: 'warn',
+          badge: '▲ SEV-2',
+          cpu: 78,
+          conn: 81,
+          summary: 'Rafale de signatures OAuth détectée à 15:24 UTC. Vérifiez les sessions du compte de service.',
+          isolated: false
+        },
+        'svc-billing': {
+          name: 'Moteur de règlement',
+          addr: '10.24.4.30:8080',
+          svgState: '● 10.24.4.30:8080',
+          zone: 'Zone 2 — Maillage mTLS',
+          spiffe: 'spiffe://eu-w3/ns/mesh/svc-billing',
+          egress: '410 Mbit/s (attente SQL)',
+          sev: 'nom',
+          badge: '● Nominal',
+          cpu: 38,
+          conn: 64,
+          summary: 'File de transactions saine mais ralentie en aval par les verrous de db-ledger-02.',
+          isolated: false
+        },
+        'db-ledger-02': {
+          name: 'Cluster PostgreSQL',
+          addr: '10.24.9.12:5432',
+          svgState: '◆ SEV-1 Verrous & exfil.',
+          zone: 'Zone 3 — Enclave données',
+          spiffe: 'spiffe://eu-w3/ns/data/db-ledger',
+          egress: '1,84 Gbit/s (anormal)',
+          sev: 'crit',
+          badge: '◆ SEV-1',
+          cpu: 92,
+          conn: 88,
+          summary: 'Extraction massive inhabituelle détectée depuis le compte de service OIDC compromis. Verrous sur la table des écritures.',
+          isolated: false
+        },
+        'siem-collector': {
+          name: 'Collecteur SIEM',
+          addr: '10.24.15.4:6514',
+          svgState: '● Syslog TLS :6514',
+          zone: 'Zone 3 — Enclave données',
+          spiffe: 'spiffe://eu-w3/ns/sec/siem-collector',
+          egress: '320 Mbit/s (indexation)',
+          sev: 'nom',
+          badge: '● Nominal',
+          cpu: 49,
+          conn: 44,
+          summary: 'Ingestion Syslog TLS intègre. Signature cryptographique des blocs horodatés active.',
+          isolated: false
+        }
+      };
+
+      let currentNodeId = 'db-ledger-02';
+      const nodeChips = [...document.querySelectorAll('[data-select-node]')];
+      const svgGroups = [...document.querySelectorAll('[data-node-id]')];
+      const isolateBtn = document.getElementById('btn-isolate-node');
+
+      function meterColor(val) {
+        if (val >= 85) return 'var(--vec-critical)';
+        if (val >= 70) return 'var(--vec-warning)';
+        return 'var(--vec-accent)';
+      }
+
+      function renderInspector() {
+        const n = NODES[currentNodeId];
+        nodeChips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.selectNode === currentNodeId)));
+
+        svgGroups.forEach(g => {
+          const id = g.dataset.nodeId;
+          const item = NODES[id];
+          const selected = id === currentNodeId;
+          g.setAttribute('data-selected', String(selected));
+          const sub = g.querySelector('.vec-node-sub');
+          if (sub) sub.textContent = selected ? `${id} [Inspecté]` : id;
+          const st = g.querySelector('.vec-node-state');
+          const box = g.querySelector('.vec-node-box');
+          if (item.isolated) {
+            if (st) {
+              st.textContent = '■ Quarantaine mTLS';
+              st.setAttribute('fill', 'var(--vec-warning)');
+            }
+            if (box) {
+              box.setAttribute('fill', 'var(--vec-warning-subtle)');
+              if (!selected) box.setAttribute('stroke', 'var(--vec-warning)');
+            }
+          } else {
+            if (st) {
+              st.textContent = item.svgState;
+              st.setAttribute('fill', item.sev === 'crit' ? 'var(--vec-critical)' : item.sev === 'warn' ? 'var(--vec-warning)' : 'var(--vec-nominal)');
+            }
+            if (box) {
+              box.setAttribute('fill', item.sev === 'crit' ? 'var(--vec-critical-subtle)' : item.sev === 'warn' ? 'var(--vec-warning-subtle)' : 'var(--vec-surface-raised)');
+              if (!selected) {
+                box.setAttribute('stroke', item.sev === 'crit' ? 'var(--vec-critical)' : item.sev === 'warn' ? 'var(--vec-warning)' : 'var(--vec-border-strong)');
+              }
+            }
+          }
+        });
+
+        document.getElementById('insp-name').textContent = n.name;
+        document.getElementById('insp-id').textContent = `${currentNodeId} — ${n.addr}`;
+        document.getElementById('insp-zone').textContent = n.zone;
+        document.getElementById('insp-spiffe').textContent = n.spiffe;
+        document.getElementById('insp-egress').textContent = n.isolated ? '0,00 Gbit/s (confiné)' : n.egress;
+        document.getElementById('insp-isolation').textContent = n.isolated ? 'Quarantaine mTLS stricte' : 'Actif sur le maillage';
+
+        const badge = document.getElementById('insp-badge');
+        badge.className = 'vec-sev ' + (n.isolated ? 'vec-sev-warn' : n.sev === 'crit' ? 'vec-sev-crit' : n.sev === 'warn' ? 'vec-sev-warn' : 'vec-sev-nom');
+        badge.textContent = n.isolated ? '■ Confiné' : n.badge;
+
+        const cpu = n.isolated ? 12 : n.cpu;
+        const conn = n.isolated ? 0 : n.conn;
+        document.getElementById('insp-cpu-val').textContent = `${cpu} %`;
+        document.getElementById('insp-conn-val').textContent = `${conn} %`;
+
+        const cpuRect = document.getElementById('insp-cpu-rect');
+        const connRect = document.getElementById('insp-conn-rect');
+        cpuRect.setAttribute('width', String(cpu * 2));
+        cpuRect.setAttribute('fill', meterColor(cpu));
+        connRect.setAttribute('width', String(conn * 2));
+        connRect.setAttribute('fill', meterColor(conn));
+
+        document.getElementById('meter-cpu').setAttribute('aria-valuenow', String(cpu));
+        document.getElementById('meter-conn').setAttribute('aria-valuenow', String(conn));
+
+        document.getElementById('insp-summary').textContent = n.isolated
+          ? `Le nœud ${currentNodeId} est placé en quarantaine mTLS. Tous les flux entrants et sortants hors console d'audit sont coupés.`
+          : n.summary;
+
+        isolateBtn.textContent = n.isolated
+          ? 'Lever la quarantaine mTLS du nœud'
+          : 'Isoler le nœud en quarantaine mTLS';
+        isolateBtn.className = n.isolated
+          ? 'vec-btn vec-btn-primary vec-btn-block'
+          : 'vec-btn vec-btn-danger vec-btn-block';
+
+        const dbIso = NODES['db-ledger-02'].isolated;
+        const edgeAuthDb = document.getElementById('edge-auth-db');
+        edgeAuthDb.setAttribute('stroke-dasharray', dbIso ? '4 4' : '');
+        document.getElementById('posture-p99').textContent = dbIso ? '24,2\u00a0ms' : '184,0\u00a0ms';
+        const gp = document.getElementById('global-posture-badge');
+        gp.textContent = dbIso ? '▲ SEV-2 Enclave confinée' : '◆ SEV-1 Dégradation enclave';
+        gp.className = dbIso ? 'vec-sev vec-sev-warn' : 'vec-sev vec-sev-crit';
+      }
+
+      svgGroups.forEach(g => {
+        g.addEventListener('click', () => {
+          currentNodeId = g.dataset.nodeId;
+          renderInspector();
+        });
+      });
+
+      nodeChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          currentNodeId = chip.dataset.selectNode;
+          renderInspector();
+        });
+      });
+
+      isolateBtn.addEventListener('click', () => {
+        const targetId = currentNodeId;
+        const prev = NODES[targetId].isolated;
+        NODES[targetId].isolated = !prev;
+        renderInspector();
+        showToast(
+          NODES[targetId].isolated
+            ? `Quarantaine mTLS activée sur ${targetId}.`
+            : `Quarantaine mTLS levée sur ${targetId}.`,
+          () => {
+            NODES[targetId].isolated = prev;
+            renderInspector();
+          }
+        );
+      });
+
+      // Surface 2: SOC Filter, States & Playbook Modal
+      const socForm = document.getElementById('soc-filter-form');
+      const vqlInput = document.getElementById('vql-input');
+      const sevSelect = document.getElementById('sev-filter');
+      const socRows = [...document.querySelectorAll('.vec-alert-row')];
+      const socCount = document.getElementById('soc-count');
+      const socLoading = document.getElementById('soc-loading');
+      const socError = document.getElementById('soc-error');
+      const socEmpty = document.getElementById('soc-empty');
+      const socTableWrap = document.getElementById('soc-table-wrap');
+      const socStateBtns = [...document.querySelectorAll('[data-soc-state]')];
+      let socState = 'ready';
+
+      function norm(s) {
+        return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      }
+
+      function renderSoc() {
+        socStateBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.socState === socState)));
+        if (socState === 'loading') {
+          socLoading.hidden = false;
+          socError.hidden = true;
+          socEmpty.hidden = true;
+          socTableWrap.hidden = true;
+          socCount.textContent = 'Synchronisation SIEM…';
+          return;
+        }
+        if (socState === 'error') {
+          socLoading.hidden = true;
+          socError.hidden = false;
+          socEmpty.hidden = true;
+          socTableWrap.hidden = true;
+          socCount.textContent = 'Collecteur hors ligne';
+          return;
+        }
+        socLoading.hidden = true;
+        socError.hidden = true;
+
+        const q = norm(vqlInput.value);
+        const sev = sevSelect.value;
+        let n = 0;
+        for (const row of socRows) {
+          const okQ = !q || norm(row.textContent).includes(q);
+          const okS = !sev || row.dataset.sev === sev;
+          const show = okQ && okS;
+          row.hidden = !show;
+          if (show) n++;
+        }
+        socCount.textContent = n === 1 ? '1 alerte affichée' : `${n} alertes affichées`;
+        socEmpty.hidden = n !== 0;
+        socTableWrap.hidden = n === 0;
+      }
+
+      vqlInput.addEventListener('input', renderSoc);
+      sevSelect.addEventListener('change', renderSoc);
+      socForm.addEventListener('submit', e => e.preventDefault());
+      socForm.addEventListener('reset', () => {
+        setTimeout(() => {
+          socState = 'ready';
+          renderSoc();
+        }, 0);
+      });
+
+      document.getElementById('soc-empty-reset').addEventListener('click', () => socForm.reset());
+      document.getElementById('soc-retry').addEventListener('click', () => {
+        socState = 'ready';
+        renderSoc();
+      });
+
+      socStateBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          socState = btn.dataset.socState;
+          renderSoc();
+        });
+      });
+
+      document.querySelectorAll('[data-ack-row]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tr = btn.closest('tr');
+          const wasAck = tr.getAttribute('data-ack') === 'true';
+          tr.setAttribute('data-ack', String(!wasAck));
+          btn.textContent = !wasAck ? 'Acquittée' : 'Acquitter';
+          btn.setAttribute('aria-label', !wasAck ? `Acquittée — rouvrir l'alerte ${btn.dataset.ackTarget}` : `Acquitter l'alerte ${btn.dataset.ackTarget}`);
+        });
+      });
+
+      // Playbook Modal
+      const pbDialog = document.getElementById('playbook-dialog');
+      const pbCode = document.getElementById('pb-dialog-code');
+      const pbTitle = document.getElementById('pb-dialog-title');
+      const pbForm = document.getElementById('playbook-form');
+      const pbReason = document.getElementById('pb-reason');
+      const pbError = document.getElementById('pb-error');
+      let pbOpener = null;
+
+      document.querySelectorAll('[data-playbook]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pbOpener = btn;
+          pbCode.textContent = `PLAYBOOK ${btn.dataset.playbook}`;
+          pbTitle.textContent = btn.dataset.alertTitle;
+          pbReason.value = '';
+          pbReason.setAttribute('aria-invalid', 'false');
+          pbError.hidden = true;
+          pbDialog.showModal();
+        });
+      });
+
+      document.getElementById('pb-dialog-close').addEventListener('click', () => pbDialog.close());
+      pbDialog.addEventListener('close', () => {
+        if (pbOpener) pbOpener.focus();
+      });
+
+      pbReason.addEventListener('input', () => {
+        pbReason.setAttribute('aria-invalid', 'false');
+        pbError.hidden = true;
+      });
+
+      pbForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const reason = pbReason.value.trim();
+        if (reason.length < 4) {
+          pbReason.setAttribute('aria-invalid', 'true');
+          pbError.hidden = false;
+          pbReason.focus();
+          return;
+        }
+        if (pbOpener) {
+          const tr = pbOpener.closest('tr');
+          tr.setAttribute('data-ack', 'true');
+          pbOpener.textContent = 'Playbook appliqué';
+          pbOpener.setAttribute('aria-label', `Playbook appliqué (${pbOpener.dataset.playbook})`);
+        }
+        pbDialog.close();
+        showToast(`Playbook exécuté (${reason}). Journal SOC mis à jour.`, null);
+      });
+
+      // Surface 3: Interactive mTLS Policy Matrix & Audit Log
+      const auditLog = document.getElementById('policy-audit-log');
+      document.querySelectorAll('.vec-matrix-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          const next = cell.dataset.policy === 'allow' ? 'deny' : 'allow';
+          cell.dataset.policy = next;
+          const label = next === 'allow' ? 'Autorisé mTLS' : 'Bloqué (Deny)';
+          cell.textContent = label;
+          cell.setAttribute('aria-label', `Règle mTLS ${cell.dataset.src} vers ${cell.dataset.dst} : ${label}`);
+          const li = document.createElement('li');
+          li.textContent = `15:42:18 UTC — ${cell.dataset.src} vers ${cell.dataset.dst} basculé sur ${label}`;
+          auditLog.prepend(li);
+        });
+      });
+
+      renderInspector();
+      renderSoc();
+    })();
+  </script>
+</body>
+</html>

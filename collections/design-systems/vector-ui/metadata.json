@@ -1,0 +1,31 @@
+{
+  "title": "Vector UI",
+  "description": "Design system de supervision et cybersécurité : topologie orthogonale, corrélation SOC, traces et thèmes veille/jour.",
+  "tags": [
+    "observability",
+    "cybersecurity",
+    "topology",
+    "soc",
+    "tokens",
+    "accessibility"
+  ],
+  "source": "Création originale — Neosoda Design Studio",
+  "license": "MIT",
+  "usage": "reusable",
+  "preview": "preview.webp",
+  "studio": {
+    "wave": 1,
+    "domain": "Supervision, cybersécurité, infrastructures et observabilité",
+    "maturity": "validated",
+    "modes": ["dark", "light"],
+    "prototype": "files/prototype.html",
+    "tokensCss": "files/tokens.css",
+    "tokensJson": "files/tokens.json",
+    "componentsCss": "files/components.css",
+    "motionCss": "files/motion.css",
+    "designDoc": "files/DESIGN.md",
+    "skillDoc": "files/SKILL.md",
+    "promptDoc": "files/PROMPT.md",
+    "qaDoc": "files/QA.md"
+  }
+}
