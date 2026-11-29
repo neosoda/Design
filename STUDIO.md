@@ -17,7 +17,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Meridian | Finance | Chiffres alignés, journal et allocation | À construire |
 | Bloom | Formation | Leçons, progression et exercices | À construire |
 | Monolith | Outils développeurs | Console, inspecteur, diff | En cours (Vague 1) |
-| Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | En cours (Vague 2) |
+| Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | Validé (Vague 2) |
 | Orbit | Agents IA | Graphe de tâches, traces et interventions | Validé (95/100, Rams 30/30, recette Chromium & WebP) |
 | Habitat | Domotique | Pièces, commandes et états immédiats | À construire |
 | Canvas | Création | Surface de travail, bibliothèque et inspecteur | À construire |
