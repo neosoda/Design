@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-density="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit UI — Orchestration d'agents IA et pipelines (Démonstration fictive)</title>
+  <meta name="description" content="Prototype autonome Orbit UI : graphe DAG d'agents IA, porte d'approbation humaine, traces d'appels d'outils et registre de pipelines.">
+  <style id="orbit-styles">
+/* ORBIT:INLINE:START */
+/* Orbit UI — Tokens (Primitive → Semantic → Component, synchronized with tokens.json) */
+:root {
+  color-scheme: light;
+
+  --orb-lab-50: #ffffff;
+  --orb-lab-100: #f4f6f9;
+  --orb-lab-200: #e7ecf2;
+  --orb-lab-300: #d2dae4;
+  --orb-lab-400: #a7b4c4;
+  --orb-obs-950: #0e1217;
+  --orb-obs-900: #151b22;
+  --orb-obs-850: #1d252f;
+  --orb-obs-800: #293442;
+  --orb-obs-600: #475569;
+  --orb-obs-300: #94a3b8;
+  --orb-obs-50: #f1f5f9;
+
+  --orb-indigo-700: #3730a3;
+  --orb-indigo-800: #312e81;
+  --orb-indigo-100: #e0e7ff;
+  --orb-indigo-300: #a5b4fc;
+  --orb-indigo-200: #c7d2fe;
+  --orb-indigo-950: #1e1b4b;
+
+  --orb-teal-700: #0f766e;
+  --orb-teal-100: #ccfbf1;
+  --orb-teal-300: #5eead4;
+  --orb-teal-950: #0d2e2b;
+
+  --orb-amber-700: #92400e;
+  --orb-amber-100: #fef3c7;
+  --orb-amber-300: #fcd34d;
+  --orb-amber-950: #332206;
+
+  --orb-rose-700: #be123c;
+  --orb-rose-100: #ffe4e6;
+  --orb-rose-300: #fda4af;
+  --orb-rose-950: #3b0d19;
+
+  --orb-scrim-light: rgba(14, 18, 23, 0.52);
+  --orb-scrim-dark: rgba(6, 9, 13, 0.76);
+
+  --orb-font-sans: "Inter", "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --orb-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --orb-text-xs: 0.75rem;
+  --orb-text-sm: 0.8125rem;
+  --orb-text-base: 0.875rem;
+  --orb-text-md: 1rem;
+  --orb-text-lg: 1.1875rem;
+  --orb-text-xl: 1.375rem;
+
+  --orb-space-1: 4px;
+  --orb-space-2: 8px;
+  --orb-space-3: 12px;
+  --orb-space-4: 16px;
+  --orb-space-5: 20px;
+  --orb-space-6: 24px;
+  --orb-space-7: 32px;
+  --orb-radius-xs: 3px;
+  --orb-radius-sm: 6px;
+  --orb-radius-md: 8px;
+
+  --orb-bg: var(--orb-lab-100);
+  --orb-surface: var(--orb-lab-50);
+  --orb-surface-subtle: var(--orb-lab-200);
+  --orb-fg: var(--orb-obs-950);
+  --orb-fg-muted: var(--orb-obs-600);
+  --orb-border: var(--orb-lab-300);
+  --orb-border-strong: var(--orb-lab-400);
+
+  --orb-accent: var(--orb-indigo-700);
+  --orb-accent-hover: var(--orb-indigo-800);
+  --orb-accent-subtle: var(--orb-indigo-100);
+  --orb-on-accent: var(--orb-lab-50);
+
+  --orb-run: var(--orb-teal-700);
+  --orb-run-subtle: var(--orb-teal-100);
+  --orb-gate: var(--orb-amber-700);
+  --orb-gate-subtle: var(--orb-amber-100);
+  --orb-fail: var(--orb-rose-700);
+  --orb-fail-subtle: var(--orb-rose-100);
+  --orb-focus: var(--orb-indigo-700);
+  --orb-scrim: var(--orb-scrim-light);
+
+  --orb-max-w: 1420px;
+  --orb-control-h: 38px;
+  --orb-row-py: 9px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --orb-bg: var(--orb-obs-950);
+  --orb-surface: var(--orb-obs-900);
+  --orb-surface-subtle: var(--orb-obs-850);
+  --orb-fg: var(--orb-obs-50);
+  --orb-fg-muted: var(--orb-obs-300);
+  --orb-border: var(--orb-obs-800);
+  --orb-border-strong: var(--orb-obs-600);
+
+  --orb-accent: var(--orb-indigo-300);
+  --orb-accent-hover: var(--orb-indigo-200);
+  --orb-accent-subtle: var(--orb-indigo-950);
+  --orb-on-accent: var(--orb-obs-950);
+
+  --orb-run: var(--orb-teal-300);
+  --orb-run-subtle: var(--orb-teal-950);
+  --orb-gate: var(--orb-amber-300);
+  --orb-gate-subtle: var(--orb-amber-950);
+  --orb-fail: var(--orb-rose-300);
+  --orb-fail-subtle: var(--orb-rose-950);
+  --orb-focus: var(--orb-indigo-300);
+  --orb-scrim: var(--orb-scrim-dark);
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  :root[data-density="compact"] {
+    --orb-control-h: 32px;
+    --orb-row-py: 5px;
+  }
+}
+
+/* Orbit UI — Components (DAG Pipeline Orchestration, Human-in-the-Loop Gates & Tool Traces) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--orb-font-sans);
+  font-size: var(--orb-text-base);
+  line-height: 1.5;
+  background: var(--orb-bg);
+  color: var(--orb-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--orb-accent);
+  color: var(--orb-on-accent);
+}
+
+a {
+  color: var(--orb-accent);
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--orb-radius-sm);
+}
+
+button:not(:disabled):not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orb-focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ul,
+ol,
+pre {
+  margin: 0;
+}
+
+.orb-mono {
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.orb-muted {
+  color: var(--orb-fg-muted);
+}
+
+.orb-field-error {
+  font-size: var(--orb-text-xs);
+  font-weight: 600;
+  color: var(--orb-fail);
+}
+
+.orb-skip {
+  position: absolute;
+  inset: var(--orb-space-2) auto auto var(--orb-space-2);
+  transform: translateY(-240%);
+  background: var(--orb-accent);
+  color: var(--orb-on-accent);
+  padding: var(--orb-space-2) var(--orb-space-4);
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 60;
+}
+
+.orb-skip:focus {
+  transform: translateY(0);
+}
+
+.orb-shell {
+  max-width: var(--orb-max-w);
+  margin-inline: auto;
+  padding-inline: clamp(14px, 2.4vw, 32px);
+}
+
+/* Header */
+.orb-header {
+  background: var(--orb-surface);
+  border-bottom: 1px solid var(--orb-border);
+}
+
+.orb-header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--orb-space-4);
+  padding-block: var(--orb-space-2);
+}
+
+.orb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--orb-space-2);
+  text-decoration: none;
+  color: var(--orb-fg);
+}
+
+.orb-brand-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.orb-brand-name {
+  font-size: var(--orb-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.orb-run-tag {
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-xs);
+  padding: 2px 8px;
+  border-radius: var(--orb-radius-xs);
+  background: var(--orb-surface-subtle);
+  border: 1px solid var(--orb-border);
+  color: var(--orb-fg-muted);
+}
+
+.orb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--orb-space-1);
+}
+
+.orb-tab {
+  min-height: var(--orb-control-h);
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--orb-fg-muted);
+  font-weight: 600;
+  font-size: var(--orb-text-sm);
+}
+
+.orb-tab:hover:not([aria-selected="true"]) {
+  background: var(--orb-surface-subtle);
+  color: var(--orb-fg);
+}
+
+.orb-tab[aria-selected="true"] {
+  background: var(--orb-accent-subtle);
+  border-color: var(--orb-accent);
+  color: var(--orb-fg);
+}
+
+.orb-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--orb-space-2);
+}
+
+/* Execution Budget Strip */
+.orb-budget-strip {
+  background: var(--orb-bg);
+  border-bottom: 1px solid var(--orb-border);
+}
+
+.orb-budget-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-inline: 1px solid var(--orb-border);
+}
+
+.orb-budget-cell {
+  min-width: 0;
+  padding: 8px 12px;
+  border-right: 1px solid var(--orb-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--orb-space-2);
+}
+
+.orb-budget-cell > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.orb-budget-cell:last-child {
+  border-right: 0;
+}
+
+.orb-budget-label {
+  display: block;
+  font-size: var(--orb-text-xs);
+  color: var(--orb-fg-muted);
+}
+
+.orb-budget-val {
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Badges */
+.orb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--orb-radius-xs);
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-xs);
+  font-weight: 700;
+  border: 1px solid var(--orb-border);
+  background: var(--orb-surface-subtle);
+  white-space: nowrap;
+}
+
+.orb-badge-run {
+  background: var(--orb-run-subtle);
+  color: var(--orb-run);
+  border-color: var(--orb-run);
+}
+
+.orb-badge-gate {
+  background: var(--orb-gate-subtle);
+  color: var(--orb-gate);
+  border-color: var(--orb-gate);
+}
+
+.orb-badge-fail {
+  background: var(--orb-fail-subtle);
+  color: var(--orb-fail);
+  border-color: var(--orb-fail);
+}
+
+/* Buttons */
+.orb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--orb-space-2);
+  min-height: var(--orb-control-h);
+  padding: 6px 12px;
+  background: var(--orb-surface);
+  border: 1px solid var(--orb-border-strong);
+  color: var(--orb-fg);
+  font-weight: 600;
+  font-size: var(--orb-text-sm);
+  text-decoration: none;
+}
+
+.orb-btn:hover:not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]) {
+  background: var(--orb-surface-subtle);
+}
+
+.orb-btn[aria-pressed="true"] {
+  background: var(--orb-fg);
+  color: var(--orb-bg);
+  border-color: var(--orb-fg);
+}
+
+.orb-btn-primary {
+  background: var(--orb-accent);
+  color: var(--orb-on-accent);
+  border-color: var(--orb-accent);
+}
+
+.orb-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--orb-accent-hover);
+  border-color: var(--orb-accent-hover);
+}
+
+.orb-btn-danger {
+  background: var(--orb-fail-subtle);
+  color: var(--orb-fail);
+  border-color: var(--orb-fail);
+}
+
+.orb-btn-block {
+  width: 100%;
+}
+
+.orb-btn:disabled,
+.orb-btn[aria-disabled="true"] {
+  opacity: 0.62;
+  cursor: not-allowed;
+  background: var(--orb-surface-subtle);
+  color: var(--orb-fg-muted);
+  border-color: var(--orb-border);
+}
+
+/* Main */
+.orb-main {
+  padding-block: var(--orb-space-5) var(--orb-space-7);
+}
+
+.orb-view-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--orb-space-3);
+  margin-bottom: var(--orb-space-4);
+}
+
+.orb-h1 {
+  font-size: var(--orb-text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.orb-h2 {
+  font-size: var(--orb-text-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.orb-h3 {
+  font-size: var(--orb-text-base);
+  font-weight: 700;
+}
+
+.orb-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--orb-space-3);
+  padding: 10px 14px;
+  margin-bottom: var(--orb-space-4);
+  background: var(--orb-accent-subtle);
+  border: 1px solid var(--orb-accent);
+  border-radius: var(--orb-radius-md);
+}
+
+/* Panels */
+.orb-panel {
+  min-width: 0;
+  background: var(--orb-surface);
+  border: 1px solid var(--orb-border);
+  border-radius: var(--orb-radius-md);
+}
+
+.orb-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--orb-space-2);
+  padding: 10px var(--orb-space-4);
+  border-bottom: 1px solid var(--orb-border);
+  background: var(--orb-surface-subtle);
+}
+
+.orb-panel-body {
+  padding: var(--orb-space-4);
+}
+
+/* Surface 1: DAG + Human Gate Inspector (7.8fr / 4.2fr) */
+.orb-dag-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7.8fr) minmax(300px, 4.2fr);
+  gap: var(--orb-space-4);
+  align-items: start;
+}
+
+.orb-dag-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--orb-space-3);
+}
+
+.orb-dag-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.orb-dag-node {
+  cursor: pointer;
+}
+
+.orb-dag-node[data-selected="true"] .orb-dag-box {
+  stroke: var(--orb-accent);
+  stroke-width: 2.5;
+}
+
+.orb-node-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--orb-space-1);
+  padding: 10px var(--orb-space-4);
+  border-top: 1px solid var(--orb-border);
+  background: var(--orb-bg);
+}
+
+.orb-node-chip {
+  min-height: 34px;
+  padding: 4px 10px;
+  background: var(--orb-surface);
+  border: 1px solid var(--orb-border);
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-xs);
+}
+
+.orb-node-chip[aria-pressed="true"] {
+  background: var(--orb-accent-subtle);
+  border-color: var(--orb-accent);
+  font-weight: 700;
+}
+
+.orb-insp-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--orb-space-3);
+}
+
+.orb-insp-stack > * {
+  min-width: 0;
+}
+
+.orb-kv-list {
+  display: grid;
+  gap: 8px;
+  font-size: var(--orb-text-sm);
+}
+
+.orb-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--orb-space-3);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--orb-border);
+}
+
+.orb-kv-row dt {
+  color: var(--orb-fg-muted);
+}
+
+.orb-kv-row dd {
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-xs);
+  font-weight: 600;
+  text-align: right;
+}
+
+.orb-payload {
+  padding: 10px 12px;
+  background: var(--orb-bg);
+  border: 1px solid var(--orb-border);
+  border-radius: var(--orb-radius-sm);
+  font-family: var(--orb-font-mono);
+  font-size: var(--orb-text-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.orb-gate-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--orb-space-2);
+}
+
+/* Surface 2: Tool Call Traces */
+.orb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--orb-space-3);
+  padding: var(--orb-space-3) var(--orb-space-4);
+  border-bottom: 1px solid var(--orb-border);
+}
+
+.orb-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.orb-field-grow {
+  flex: 1 1 220px;
+}
+
+.orb-field label {
+  font-size: var(--orb-text-xs);
+  font-weight: 600;
+  color: var(--orb-fg-muted);
+}
+
+.orb-input,
+.orb-select {
+  min-height: var(--orb-control-h);
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--orb-bg);
+  border: 1px solid var(--orb-border-strong);
+  color: var(--orb-fg);
+}
+
+.orb-trace-row {
+  border-bottom: 1px solid var(--orb-border);
+}
+
+.orb-trace-row summary {
+  list-style: none;
+  cursor: pointer;
+  padding: var(--orb-row-py) var(--orb-space-4);
+  display: grid;
+  grid-template-columns: 96px 150px minmax(0, 1fr) 90px 24px;
+  gap: var(--orb-space-3);
+  align-items: center;
+}
+
+.orb-trace-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.orb-trace-row summary:hover {
+  background: var(--orb-bg);
+}
+
+.orb-trace-body {
+  padding: 0 var(--orb-space-4) var(--orb-space-4);
+  display: grid;
+  gap: var(--orb-space-2);
+}
+
+.orb-callout {
+  padding: var(--orb-space-4);
+  margin: var(--orb-space-4);
+  border: 1px solid var(--orb-border-strong);
+  border-radius: var(--orb-radius-sm);
+  background: var(--orb-bg);
+  display: grid;
+  gap: var(--orb-space-2);
+}
+
+.orb-callout-error {
+  border-color: var(--orb-fail);
+  background: var(--orb-fail-subtle);
+}
+
+.orb-skeleton-stack {
+  padding: var(--orb-space-4);
+  display: grid;
+  gap: 10px;
+}
+
+.orb-w-45 { width: 45%; }
+.orb-w-88 { width: 88%; }
+
+/* Surface 3: Pipelines & Policies Table */
+.orb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.orb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--orb-text-sm);
+}
+
+.orb-table th,
+.orb-table td {
+  padding: var(--orb-row-py) 12px;
+  border-bottom: 1px solid var(--orb-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.orb-table th {
+  background: var(--orb-surface-subtle);
+  font-size: var(--orb-text-xs);
+  font-weight: 700;
+}
+
+/* Footer */
+.orb-footer {
+  border-top: 1px solid var(--orb-border);
+  padding-block: var(--orb-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--orb-space-3);
+  font-size: var(--orb-text-xs);
+  color: var(--orb-fg-muted);
+}
+
+@media (max-width: 1060px) {
+  .orb-header-inner,
+  .orb-dag-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orb-budget-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orb-budget-cell {
+    border-bottom: 1px solid var(--orb-border);
+  }
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  .orb-desktop-only {
+    display: none !important;
+  }
+  .orb-btn,
+  .orb-tab,
+  .orb-node-chip,
+  .orb-input,
+  .orb-select {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .orb-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orb-tab {
+    justify-content: flex-start;
+    text-align: left;
+    border-color: var(--orb-border);
+  }
+  .orb-budget-cell .orb-badge {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .orb-trace-row summary {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 4px 10px;
+  }
+  .orb-trace-row summary > * {
+    grid-column: 1;
+  }
+  .orb-trace-plus {
+    grid-column: 2 !important;
+    grid-row: 1 / 4;
+  }
+}
+
+/* Orbit UI — Motion (stateful pipeline transitions, reduced-motion compliant) */
+:root {
+  --orb-dur-fast: 110ms;
+  --orb-dur-base: 160ms;
+  --orb-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.orb-btn,
+.orb-tab,
+.orb-node-chip,
+.orb-dag-node {
+  transition:
+    background-color var(--orb-dur-fast) var(--orb-ease),
+    border-color var(--orb-dur-fast) var(--orb-ease),
+    color var(--orb-dur-fast) var(--orb-ease);
+}
+
+.orb-panel-view[data-active="true"] {
+  animation: orb-in var(--orb-dur-base) var(--orb-ease);
+}
+
+@keyframes orb-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orb-skel {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.orb-skeleton {
+  height: 14px;
+  border-radius: var(--orb-radius-xs);
+  background: var(--orb-surface-subtle);
+  animation: orb-skel 1.2s var(--orb-ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --orb-dur-fast: 0ms;
+    --orb-dur-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ORBIT:INLINE:END */
+  </style>
+</head>
+<body>
+  <a class="orb-skip" href="#main-orbit">Aller à l'orchestrateur</a>
+
+  <header class="orb-header">
+    <div class="orb-shell orb-header-inner">
+      <a class="orb-brand" href="#main-orbit" data-goto-surface="dag">
+        <svg class="orb-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="8" fill="var(--orb-bg)" stroke="var(--orb-accent)" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="16" stroke="var(--orb-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="32" cy="32" r="5" fill="var(--orb-run)"/>
+          <circle cx="48" cy="32" r="4" fill="var(--orb-gate)"/>
+          <circle cx="16" cy="32" r="4" fill="var(--orb-accent)"/>
+        </svg>
+        <span class="orb-brand-name">Orbit UI</span>
+        <span class="orb-run-tag">Run #ORB-408 (Fictif)</span>
+      </a>
+
+      <nav aria-label="Navigation de l'orchestrateur">
+        <div class="orb-nav" role="tablist" aria-label="Surfaces d'orchestration">
+          <button type="button" class="orb-tab" role="tab" id="tab-dag" aria-selected="true" tabindex="0" aria-controls="panel-dag" data-surface="dag">Graphe DAG et porte</button>
+          <button type="button" class="orb-tab" role="tab" id="tab-traces" aria-selected="false" tabindex="-1" aria-controls="panel-traces" data-surface="traces">Traces d'outils (5)</button>
+          <button type="button" class="orb-tab" role="tab" id="tab-pipelines" aria-selected="false" tabindex="-1" aria-controls="panel-pipelines" data-surface="pipelines">Pipelines et politiques</button>
+        </div>
+      </nav>
+
+      <div class="orb-prefs" role="group" aria-label="Préférences">
+        <button type="button" class="orb-btn orb-desktop-only" id="toggle-density" aria-pressed="false">Densité compacte</button>
+        <button type="button" class="orb-btn" id="toggle-theme" aria-pressed="false">Mode labo sombre</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="orb-budget-strip" aria-label="Budgets d'exécution du run #ORB-408">
+    <div class="orb-shell">
+      <div class="orb-budget-grid">
+        <div class="orb-budget-cell">
+          <div>
+            <span class="orb-budget-label">État du pipeline</span>
+            <span class="orb-badge orb-badge-gate" id="global-run-badge">▲ Attente approbation humaine</span>
+          </div>
+        </div>
+        <div class="orb-budget-cell">
+          <div>
+            <span class="orb-budget-label">Jetons consommés</span>
+            <span class="orb-budget-val">42&nbsp;180 / 120&nbsp;k</span>
+          </div>
+          <span class="orb-mono orb-muted">35 % budget</span>
+        </div>
+        <div class="orb-budget-cell">
+          <div>
+            <span class="orb-budget-label">Appels d'outils vérifiés</span>
+            <span class="orb-budget-val">14 / 14</span>
+          </div>
+          <span class="orb-badge orb-badge-run">● 0 erreur</span>
+        </div>
+        <div class="orb-budget-cell">
+          <div>
+            <span class="orb-budget-label">Durée cumulée</span>
+            <span class="orb-budget-val">18,4&nbsp;s</span>
+          </div>
+          <span class="orb-mono orb-muted">SLA 60&nbsp;s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="orb-shell orb-main" id="main-orbit" tabindex="-1">
+    <div id="orb-toast" class="orb-toast" role="status" aria-live="polite" hidden>
+      <span id="orb-toast-msg">Décision appliquée.</span>
+      <button type="button" class="orb-btn" id="orb-toast-undo">Annuler</button>
+    </div>
+
+    <!-- SURFACE 1 : GRAPHE DAG + INSPECTEUR D'INTERVENTION HUMAINE -->
+    <div id="panel-dag" class="orb-panel-view" role="tabpanel" aria-labelledby="tab-dag" data-active="true">
+      <div class="orb-view-head">
+        <div>
+          <h1 class="orb-h1">Pipeline de veille réglementaire — Run #ORB-408</h1>
+          <p class="orb-muted">Sélectionnez une étape du graphe DAG ou via les puces clavier pour inspecter les charges utiles et arbitrer la porte humaine (données fictives).</p>
+        </div>
+      </div>
+
+      <div class="orb-dag-layout">
+        <section class="orb-panel" aria-labelledby="dag-title">
+          <div class="orb-panel-head">
+            <h2 class="orb-h2" id="dag-title">Graphe d'exécution orienté (6 étapes)</h2>
+            <span class="orb-mono orb-muted">Parallélisme 2 branches</span>
+          </div>
+
+          <div class="orb-dag-scroll">
+            <svg class="orb-dag-svg" viewBox="0 0 820 330" role="img" aria-labelledby="orb-dag-title orb-dag-desc">
+              <title id="orb-dag-title">Graphe DAG d'orchestration à six nœuds</title>
+              <desc id="orb-dag-desc">Flux depuis Collecteur vers Planificateur, puis branches parallèles Chercheur et Vérificateur convergeant vers Porte humaine actuellement en attente, avant Publication.</desc>
+              <defs>
+                <marker id="orb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--orb-fg-muted)"/>
+                </marker>
+                <marker id="orb-arrow-gate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--orb-gate)"/>
+                </marker>
+              </defs>
+
+              <!-- Orthogonal Connectors BEFORE nodes -->
+              <line x1="152" y1="138" x2="188" y2="138" stroke="var(--orb-fg-muted)" stroke-width="1.75" marker-end="url(#orb-arrow)"/>
+              <!-- Planificateur -> Chercheur & Vérificateur -->
+              <path d="M 324 124 H 348 Q 356 124 356 116 V 78 Q 356 70 364 70 H 388" fill="none" stroke="var(--orb-fg-muted)" stroke-width="1.75" marker-end="url(#orb-arrow)"/>
+              <path d="M 324 152 H 348 Q 356 152 356 160 V 198 Q 356 206 364 206 H 388" fill="none" stroke="var(--orb-fg-muted)" stroke-width="1.75" marker-end="url(#orb-arrow)"/>
+              <!-- Chercheur & Vérificateur -> Porte humaine -->
+              <path d="M 544 70 H 566 Q 574 70 574 78 V 116 Q 574 124 582 124 H 604" fill="none" stroke="var(--orb-gate)" stroke-width="2" marker-end="url(#orb-arrow-gate)"/>
+              <path d="M 544 206 H 566 Q 574 206 574 198 V 160 Q 574 152 582 152 H 604" fill="none" stroke="var(--orb-gate)" stroke-width="2" marker-end="url(#orb-arrow-gate)"/>
+              <!-- Porte humaine -> Publication -->
+              <path d="M 678 178 V 230" fill="none" stroke="var(--orb-fg-muted)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#orb-arrow)"/>
+
+              <!-- 6 Nodes -->
+              <g class="orb-dag-node" data-node="ingest" data-selected="false" tabindex="0" role="button" aria-label="Sélectionner Collecteur">
+                <rect class="orb-dag-box" x="20" y="98" width="132" height="80" rx="6" fill="var(--orb-surface-subtle)" stroke="var(--orb-border-strong)" stroke-width="1.5"/>
+                <text x="32" y="122" fill="var(--orb-fg)" font-size="13" font-weight="700">Collecteur</text>
+                <text x="32" y="142" fill="var(--orb-fg-muted)" font-family="var(--orb-font-mono)" font-size="11">ingest_docs</text>
+                <text x="32" y="162" fill="var(--orb-run)" font-family="var(--orb-font-mono)" font-size="11">✓ 1,4 s (3 k)</text>
+              </g>
+
+              <g class="orb-dag-node" data-node="planner" data-selected="false" tabindex="0" role="button" aria-label="Sélectionner Planificateur">
+                <rect class="orb-dag-box" x="188" y="98" width="136" height="80" rx="6" fill="var(--orb-surface-subtle)" stroke="var(--orb-border-strong)" stroke-width="1.5"/>
+                <text x="200" y="122" fill="var(--orb-fg)" font-size="13" font-weight="700">Planificateur</text>
+                <text x="200" y="142" fill="var(--orb-fg-muted)" font-family="var(--orb-font-mono)" font-size="11">route_tasks</text>
+                <text x="200" y="162" fill="var(--orb-run)" font-family="var(--orb-font-mono)" font-size="11">✓ 2,1 s (8 k)</text>
+              </g>
+
+              <g class="orb-dag-node" data-node="researcher" data-selected="false" tabindex="0" role="button" aria-label="Sélectionner Agent Chercheur">
+                <rect class="orb-dag-box" x="388" y="30" width="156" height="80" rx="6" fill="var(--orb-surface-subtle)" stroke="var(--orb-border-strong)" stroke-width="1.5"/>
+                <text x="400" y="54" fill="var(--orb-fg)" font-size="13" font-weight="700">Agent Chercheur</text>
+                <text x="400" y="74" fill="var(--orb-fg-muted)" font-family="var(--orb-font-mono)" font-size="11">search_corpus</text>
+                <text x="400" y="94" fill="var(--orb-run)" font-family="var(--orb-font-mono)" font-size="11">✓ 9,2 s (19 k)</text>
+              </g>
+
+              <g class="orb-dag-node" data-node="verifier" data-selected="false" tabindex="0" role="button" aria-label="Sélectionner Vérificateur">
+                <rect class="orb-dag-box" x="388" y="166" width="156" height="80" rx="6" fill="var(--orb-surface-subtle)" stroke="var(--orb-border-strong)" stroke-width="1.5"/>
+                <text x="400" y="190" fill="var(--orb-fg)" font-size="13" font-weight="700">Vérificateur</text>
+                <text x="400" y="210" fill="var(--orb-fg-muted)" font-family="var(--orb-font-mono)" font-size="11">check_citations</text>
+                <text x="400" y="230" fill="var(--orb-run)" font-family="var(--orb-font-mono)" font-size="11">✓ 5,7 s (12 k)</text>
+              </g>
+
+              <g class="orb-dag-node" data-node="gate" data-selected="true" id="dag-node-gate" tabindex="0" role="button" aria-label="Sélectionner Porte humaine">
+                <rect class="orb-dag-box" id="dag-box-gate" x="604" y="98" width="176" height="80" rx="6" fill="var(--orb-gate-subtle)" stroke="var(--orb-gate)" stroke-width="2"/>
+                <text x="616" y="122" fill="var(--orb-fg)" font-size="13" font-weight="700">Porte humaine</text>
+                <text x="616" y="142" fill="var(--orb-fg-muted)" font-family="var(--orb-font-mono)" font-size="11">human_approval</text>
+                <text id="dag-status-gate" x="616" y="162" fill="var(--orb-gate)" font-family="var(--orb-font-mono)" font-size="11" font-weight="700">▲ En attente</text>
+              </g>
+
+              <g class="orb-dag-node" data-node="publish" data-selected="false" tabindex="0" role="button" aria-label="Sélectionner Publication">
+                <rect class="orb-dag-box" id="dag-box-publish" x="604" y="230" width="176" height="68" rx="6" fill="var(--orb-surface-subtle)" stroke="var(--orb-border)" stroke-width="1.5"/>
+                <text x="616" y="254" fill="var(--orb-fg)" font-size="13" font-weight="700">Publication</text>
+                <text id="dag-status-publish" x="616" y="276" fill="var(--orb-fg-muted)" font-family="var(--orb-font-mono)" font-size="11">○ En file</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="orb-node-bar" role="group" aria-label="Sélection clavier des étapes">
+            <button type="button" class="orb-node-chip" data-select-node="ingest" aria-pressed="false">ingest_docs</button>
+            <button type="button" class="orb-node-chip" data-select-node="planner" aria-pressed="false">route_tasks</button>
+            <button type="button" class="orb-node-chip" data-select-node="researcher" aria-pressed="false">search_corpus</button>
+            <button type="button" class="orb-node-chip" data-select-node="verifier" aria-pressed="false">check_citations</button>
+            <button type="button" class="orb-node-chip" data-select-node="gate" aria-pressed="true">human_approval</button>
+            <button type="button" class="orb-node-chip" data-select-node="publish" aria-pressed="false">publish</button>
+          </div>
+        </section>
+
+        <!-- Intervention & Payload Inspector -->
+        <aside class="orb-panel" aria-labelledby="orb-insp-title">
+          <div class="orb-panel-head">
+            <h2 class="orb-h2" id="orb-insp-title">Inspecteur d'étape</h2>
+            <span class="orb-badge orb-badge-gate" id="insp-badge">▲ Attente</span>
+          </div>
+          <div class="orb-panel-body orb-insp-stack">
+            <div>
+              <h3 class="orb-h2" id="insp-name">Porte humaine</h3>
+              <p class="orb-mono orb-muted" id="insp-id">human_approval</p>
+            </div>
+            <dl class="orb-kv-list">
+              <div class="orb-kv-row"><dt>Modèle / Exécuteur</dt><dd id="insp-runner">Opérateur humain</dd></div>
+              <div class="orb-kv-row"><dt>Budget étape</dt><dd id="insp-tokens">0 jeton</dd></div>
+              <div class="orb-kv-row"><dt>Latence</dt><dd id="insp-latency">En attente</dd></div>
+            </dl>
+            <div>
+              <p class="orb-mono orb-muted">Charge utile proposée :</p>
+              <pre class="orb-payload" id="insp-payload">{"bulletin": "2026-R12", "citations": 6, "confiance": 0.96}</pre>
+            </div>
+            <div class="orb-gate-actions" id="gate-controls">
+              <button type="button" class="orb-btn orb-btn-primary" id="btn-approve-gate">Approuver la suite</button>
+              <button type="button" class="orb-btn orb-btn-danger" id="btn-reject-gate">Rejeter le run</button>
+            </div>
+            <button type="button" class="orb-btn orb-btn-block" disabled>Exporter le snapshot mémoire (hors démo)</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SURFACE 2 : TRACES D'APPELS D'OUTILS -->
+    <div id="panel-traces" class="orb-panel-view" role="tabpanel" aria-labelledby="tab-traces" hidden>
+      <div class="orb-view-head">
+        <div>
+          <h1 class="orb-h1">Journal des appels d'outils et garde-fous</h1>
+          <p class="orb-muted">Filtrez les appels exécutés par les agents ou simulez un incident de télémétrie (données fictives).</p>
+        </div>
+        <div class="orb-prefs" role="group" aria-label="Simulation des états de trace">
+          <button type="button" class="orb-btn" data-trace-state="ready" aria-pressed="true">Flux actif</button>
+          <button type="button" class="orb-btn" data-trace-state="loading" aria-pressed="false">Chargement</button>
+          <button type="button" class="orb-btn" data-trace-state="error" aria-pressed="false">Erreur flux</button>
+        </div>
+      </div>
+
+      <section class="orb-panel" aria-labelledby="traces-title">
+        <div class="orb-panel-head">
+          <h2 class="orb-h2" id="traces-title">Appels d'outils du run #ORB-408</h2>
+          <span class="orb-mono orb-muted" id="trace-count" role="status" aria-live="polite">5 traces affichées</span>
+        </div>
+
+        <form id="trace-filter-form" class="orb-toolbar" role="search" aria-label="Filtrer les traces d'outils">
+          <div class="orb-field orb-field-grow">
+            <label for="trace-q">Rechercher un outil ou agent</label>
+            <input class="orb-input" id="trace-q" type="search" placeholder="Ex. search_corpus, pdf, citation">
+          </div>
+          <button type="reset" class="orb-btn">Réinitialiser</button>
+        </form>
+
+        <div id="trace-loading" class="orb-skeleton-stack" hidden aria-live="polite">
+          <div class="orb-skeleton orb-w-45"></div>
+          <div class="orb-skeleton orb-w-88"></div>
+        </div>
+
+        <div id="trace-error" class="orb-callout orb-callout-error" role="alert" hidden>
+          <h3 class="orb-h3">Flux OpenTelemetry momentanément indisponible</h3>
+          <p>Les spans déjà collectés restent consultables localement.</p>
+          <div>
+            <button type="button" class="orb-btn" id="trace-retry">Rétablir le flux</button>
+          </div>
+        </div>
+
+        <div id="trace-empty" class="orb-callout" hidden>
+          <h3 class="orb-h3">Aucune trace ne correspond à cette recherche</h3>
+          <div>
+            <button type="button" class="orb-btn orb-btn-primary" id="trace-empty-reset">Afficher les 5 traces</button>
+          </div>
+        </div>
+
+        <div id="trace-list">
+          <details class="orb-trace-row">
+            <summary>
+              <span class="orb-badge orb-badge-run">✓ Succès</span>
+              <span class="orb-mono">ingest_docs</span>
+              <span>Extraction de 14 arrêtés depuis le dépôt local</span>
+              <span class="orb-mono">1,4 s</span>
+              <span class="orb-trace-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="orb-trace-body">
+              <pre class="orb-payload">{"tool": "read_corpus", "files": 14, "tokens_in": 3100}</pre>
+            </div>
+          </details>
+          <details class="orb-trace-row">
+            <summary>
+              <span class="orb-badge orb-badge-run">✓ Succès</span>
+              <span class="orb-mono">route_tasks</span>
+              <span>Découpage du plan en deux branches parallèles</span>
+              <span class="orb-mono">2,1 s</span>
+              <span class="orb-trace-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="orb-trace-body">
+              <pre class="orb-payload">{"branches": ["search_corpus", "check_citations"], "budget_cap": 120000}</pre>
+            </div>
+          </details>
+          <details class="orb-trace-row">
+            <summary>
+              <span class="orb-badge orb-badge-run">✓ Succès</span>
+              <span class="orb-mono">search_corpus</span>
+              <span>Indexation sémantique et synthèse comparative</span>
+              <span class="orb-mono">9,2 s</span>
+              <span class="orb-trace-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="orb-trace-body">
+              <pre class="orb-payload">{"tool": "vector_lookup", "hits": 18, "tokens_total": 19400}</pre>
+            </div>
+          </details>
+          <details class="orb-trace-row">
+            <summary>
+              <span class="orb-badge orb-badge-run">✓ Succès</span>
+              <span class="orb-mono">check_citations</span>
+              <span>Contrôle croisé des 6 références réglementaires</span>
+              <span class="orb-mono">5,7 s</span>
+              <span class="orb-trace-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="orb-trace-body">
+              <pre class="orb-payload">{"verified": 6, "hallucinations": 0, "confidence": 0.96}</pre>
+            </div>
+          </details>
+          <details class="orb-trace-row">
+            <summary>
+              <span class="orb-badge orb-badge-gate">▲ Attente</span>
+              <span class="orb-mono">human_approval</span>
+              <span>Suspension contrôlée avant publication externe</span>
+              <span class="orb-mono">En cours</span>
+              <span class="orb-trace-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="orb-trace-body">
+              <pre class="orb-payload">{"policy": "mandatory_human_gate", "action": "publish_bulletin"}</pre>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- SURFACE 3 : REGISTRE DES PIPELINES & POLITIQUES -->
+    <div id="panel-pipelines" class="orb-panel-view" role="tabpanel" aria-labelledby="tab-pipelines" hidden>
+      <div class="orb-view-head">
+        <div>
+          <h1 class="orb-h1">Registre des pipelines et politiques de validation</h1>
+          <p class="orb-muted">Activez ou relâchez la porte d'approbation humaine par workflow selon le niveau de criticité.</p>
+        </div>
+      </div>
+
+      <section class="orb-panel" aria-labelledby="pipelines-title">
+        <div class="orb-panel-head">
+          <h2 class="orb-h2" id="pipelines-title">Workflows automatisés</h2>
+        </div>
+        <div class="orb-table-wrap">
+          <table class="orb-table">
+            <thead>
+              <tr>
+                <th scope="col">Pipeline</th>
+                <th scope="col">Déclencheur</th>
+                <th scope="col">Validation humaine</th>
+                <th scope="col">Dernier run</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Veille réglementaire hebdo</strong></td>
+                <td class="orb-mono">Lun 07:00 UTC</td>
+                <td><button type="button" class="orb-btn" data-policy-toggle aria-pressed="true" aria-label="Validation humaine Veille réglementaire hebdo : Obligatoire">Obligatoire</button></td>
+                <td><span class="orb-badge orb-badge-gate">▲ #ORB-408</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tri des tickets entrants</strong></td>
+                <td class="orb-mono">Webhook temps réel</td>
+                <td><button type="button" class="orb-btn" data-policy-toggle aria-pressed="false" aria-label="Validation humaine Tri des tickets entrants : Auto-validé">Auto-validé</button></td>
+                <td><span class="orb-badge orb-badge-run">✓ #ORB-407</span></td>
+              </tr>
+              <tr>
+                <td><strong>Synthèse de revue de code</strong></td>
+                <td class="orb-mono">Sur Pull Request</td>
+                <td><button type="button" class="orb-btn" data-policy-toggle aria-pressed="true" aria-label="Validation humaine Synthèse de revue de code : Obligatoire">Obligatoire</button></td>
+                <td><span class="orb-badge orb-badge-run">✓ #ORB-406</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="orb-shell orb-footer">
+    <span>Orbit UI — Système de design pour agents IA, orchestration et pipelines (données fictives)</span>
+    <a href="#main-orbit">Haut de page</a>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const tabs = [...document.querySelectorAll('[role="tab"][data-surface]')];
+      const panels = {
+        dag: document.getElementById('panel-dag'),
+        traces: document.getElementById('panel-traces'),
+        pipelines: document.getElementById('panel-pipelines')
+      };
+
+      function switchSurface(target, focusMode = 'none') {
+        if (!panels[target]) return;
+        tabs.forEach(tab => {
+          const active = tab.dataset.surface === target;
+          tab.setAttribute('aria-selected', String(active));
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          if (active && focusMode === 'tab') tab.focus();
+        });
+        Object.entries(panels).forEach(([k, p]) => {
+          const active = k === target;
+          p.hidden = !active;
+          p.setAttribute('data-active', String(active));
+        });
+        if (focusMode === 'heading') {
+          const h = panels[target].querySelector('h1');
+          if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchSurface(tab.dataset.surface, 'none'));
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) { e.preventDefault(); switchSurface(tabs[next].dataset.surface, 'tab'); }
+        });
+      });
+
+      const themeBtn = document.getElementById('toggle-theme');
+      const densityBtn = document.getElementById('toggle-density');
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
+      });
+      densityBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-density') === 'compact' ? 'standard' : 'compact';
+        root.setAttribute('data-density', next);
+        densityBtn.setAttribute('aria-pressed', String(next === 'compact'));
+      });
+
+      const toast = document.getElementById('orb-toast');
+      const toastMsg = document.getElementById('orb-toast-msg');
+      const toastUndo = document.getElementById('orb-toast-undo');
+      let undoFn = null;
+      function showToast(msg, fn) {
+        toastMsg.textContent = msg;
+        undoFn = fn;
+        toastUndo.hidden = !fn;
+        toast.hidden = false;
+      }
+      toastUndo.addEventListener('click', () => {
+        if (undoFn) undoFn();
+        undoFn = null;
+        toast.hidden = true;
+      });
+
+      const NODES = {
+        ingest: { name: 'Collecteur', id: 'ingest_docs', runner: 'Python worker', tokens: '3 100 jetons', latency: '1,4 s', status: 'run', badge: '✓ Succès', payload: '{"files": 14, "checksum": "sha256:94b2"}' },
+        planner: { name: 'Planificateur', id: 'route_tasks', runner: 'Planner-v2', tokens: '8 040 jetons', latency: '2,1 s', status: 'run', badge: '✓ Succès', payload: '{"parallel": ["search_corpus", "check_citations"]}' },
+        researcher: { name: 'Agent Chercheur', id: 'search_corpus', runner: 'Retriever-Pro', tokens: '19 400 jetons', latency: '9,2 s', status: 'run', badge: '✓ Succès', payload: '{"hits": 18, "top_score": 0.94}' },
+        verifier: { name: 'Vérificateur', id: 'check_citations', runner: 'FactCheck-v1', tokens: '11 640 jetons', latency: '5,7 s', status: 'run', badge: '✓ Succès', payload: '{"verified": 6, "hallucinations": 0}' },
+        gate: { name: 'Porte humaine', id: 'human_approval', runner: 'Opérateur humain', tokens: '0 jeton', latency: 'En attente', status: 'gate', badge: '▲ Attente', payload: '{"bulletin": "2026-R12", "citations": 6, "confiance": 0.96}' },
+        publish: { name: 'Publication', id: 'publish', runner: 'Webhook CMS', tokens: '0 jeton', latency: 'En file', status: 'idle', badge: '○ En file', payload: '{"target": "portail-interne", "dry_run": false}' }
+      };
+
+      let selectedNode = 'gate';
+      let gateState = 'pending'; // pending | approved | rejected
+      const chips = [...document.querySelectorAll('[data-select-node]')];
+      const svgNodes = [...document.querySelectorAll('.orb-dag-node')];
+
+      function renderInspector() {
+        const n = NODES[selectedNode];
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.selectNode === selectedNode)));
+        svgNodes.forEach(g => g.setAttribute('data-selected', String(g.dataset.node === selectedNode)));
+
+        document.getElementById('insp-name').textContent = n.name;
+        document.getElementById('insp-id').textContent = n.id;
+        document.getElementById('insp-runner').textContent = n.runner;
+        document.getElementById('insp-tokens').textContent = n.tokens;
+        document.getElementById('insp-latency').textContent = n.latency;
+        document.getElementById('insp-payload').textContent = n.payload;
+
+        const badge = document.getElementById('insp-badge');
+        badge.className = 'orb-badge ' + (n.status === 'run' ? 'orb-badge-run' : n.status === 'gate' ? 'orb-badge-gate' : n.status === 'fail' ? 'orb-badge-fail' : '');
+        badge.textContent = n.badge;
+
+        document.getElementById('gate-controls').hidden = selectedNode !== 'gate' || gateState !== 'pending';
+      }
+
+      function applyGate(nextState) {
+        const prev = gateState;
+        gateState = nextState;
+        const gBadge = document.getElementById('global-run-badge');
+        const svgGateStatus = document.getElementById('dag-status-gate');
+        const svgPubStatus = document.getElementById('dag-status-publish');
+
+        if (gateState === 'approved') {
+          NODES.gate.status = 'run'; NODES.gate.badge = '✓ Approuvé';
+          NODES.publish.status = 'run'; NODES.publish.badge = '✓ Publié';
+          gBadge.className = 'orb-badge orb-badge-run'; gBadge.textContent = '✓ Run terminé avec succès';
+          svgGateStatus.textContent = '✓ Approuvé'; svgGateStatus.setAttribute('fill', 'var(--orb-run)');
+          svgPubStatus.textContent = '✓ Publié'; svgPubStatus.setAttribute('fill', 'var(--orb-run)');
+        } else if (gateState === 'rejected') {
+          NODES.gate.status = 'fail'; NODES.gate.badge = '◆ Rejeté';
+          NODES.publish.status = 'idle'; NODES.publish.badge = '○ Annulé';
+          gBadge.className = 'orb-badge orb-badge-fail'; gBadge.textContent = '◆ Run interrompu par opérateur';
+          svgGateStatus.textContent = '◆ Rejeté'; svgGateStatus.setAttribute('fill', 'var(--orb-fail)');
+          svgPubStatus.textContent = '○ Annulé'; svgPubStatus.setAttribute('fill', 'var(--orb-fg-muted)');
+        } else {
+          NODES.gate.status = 'gate'; NODES.gate.badge = '▲ Attente';
+          NODES.publish.status = 'idle'; NODES.publish.badge = '○ En file';
+          gBadge.className = 'orb-badge orb-badge-gate'; gBadge.textContent = '▲ Attente approbation humaine';
+          svgGateStatus.textContent = '▲ En attente'; svgGateStatus.setAttribute('fill', 'var(--orb-gate)');
+          svgPubStatus.textContent = '○ En file'; svgPubStatus.setAttribute('fill', 'var(--orb-fg-muted)');
+        }
+        renderInspector();
+        if (nextState !== 'pending') {
+          showToast(nextState === 'approved' ? 'Porte approuvée — étape Publication exécutée.' : 'Run rejeté par l’opérateur.', () => applyGate(prev));
+        }
+      }
+
+      svgNodes.forEach(g => {
+        g.addEventListener('click', () => { selectedNode = g.dataset.node; renderInspector(); });
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectedNode = g.dataset.node;
+            renderInspector();
+          }
+        });
+      });
+      chips.forEach(c => c.addEventListener('click', () => { selectedNode = c.dataset.selectNode; renderInspector(); }));
+      document.getElementById('btn-approve-gate').addEventListener('click', () => applyGate('approved'));
+      document.getElementById('btn-reject-gate').addEventListener('click', () => applyGate('rejected'));
+
+      // Traces filter & states
+      const traceQ = document.getElementById('trace-q');
+      const traceRows = [...document.querySelectorAll('.orb-trace-row')];
+      const traceCount = document.getElementById('trace-count');
+      const traceList = document.getElementById('trace-list');
+      const traceLoad = document.getElementById('trace-loading');
+      const traceErr = document.getElementById('trace-error');
+      const traceEmpty = document.getElementById('trace-empty');
+      const traceBtns = [...document.querySelectorAll('[data-trace-state]')];
+      let traceState = 'ready';
+
+      function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+      function renderTraces() {
+        traceBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.traceState === traceState)));
+        if (traceState === 'loading') { traceLoad.hidden = false; traceErr.hidden = true; traceEmpty.hidden = true; traceList.hidden = true; traceCount.textContent = 'Chargement…'; return; }
+        if (traceState === 'error') { traceLoad.hidden = true; traceErr.hidden = false; traceEmpty.hidden = true; traceList.hidden = true; traceCount.textContent = 'Flux interrompu'; return; }
+        traceLoad.hidden = true; traceErr.hidden = true; traceList.hidden = false;
+        const q = norm(traceQ.value);
+        let n = 0;
+        traceRows.forEach(r => { const show = !q || norm(r.textContent).includes(q); r.hidden = !show; if (show) n++; });
+        traceCount.textContent = n === 1 ? '1 trace affichée' : `${n} traces affichées`;
+        traceEmpty.hidden = n !== 0;
+      }
+
+      traceQ.addEventListener('input', renderTraces);
+      document.getElementById('trace-filter-form').addEventListener('submit', e => e.preventDefault());
+      document.getElementById('trace-filter-form').addEventListener('reset', () => setTimeout(() => { traceState = 'ready'; renderTraces(); }, 0));
+      document.getElementById('trace-empty-reset').addEventListener('click', () => document.getElementById('trace-filter-form').reset());
+      document.getElementById('trace-retry').addEventListener('click', () => { traceState = 'ready'; renderTraces(); });
+      traceBtns.forEach(b => b.addEventListener('click', () => { traceState = b.dataset.traceState; renderTraces(); }));
+
+      // Pipeline policies toggle
+      document.querySelectorAll('[data-policy-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!pressed));
+          const label = !pressed ? 'Obligatoire' : 'Auto-validé';
+          btn.textContent = label;
+          const base = btn.getAttribute('aria-label').split(':')[0];
+          btn.setAttribute('aria-label', `${base}: ${label}`);
+        });
+      });
+
+      renderInspector();
+      renderTraces();
+    })();
+  </script>
+</body>
+</html>
