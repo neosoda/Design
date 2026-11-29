@@ -800,6 +800,18 @@ pre {
   }
 }
 
+/* Execution trace: spatial graph, precise budgets and deliberate approval. */
+.orb-h1 { text-wrap: balance; letter-spacing: -.035em; }
+.orb-budget-val { font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.orb-dag-scroll { background-color: var(--orb-bg); background-image: radial-gradient(var(--orb-border) .75px, transparent .75px); background-size: 20px 20px; overscroll-behavior-inline: contain; }
+.orb-panel-head { background: var(--orb-surface-subtle); }
+.orb-node-chip[aria-pressed="true"] { box-shadow: inset 0 -2px var(--orb-accent); }
+.orb-gate-actions { border-block-start: 1px solid var(--orb-border); padding-block-start: 12px; }
+.orb-trace-row[open] { border-inline-start: 3px solid var(--orb-accent); }
+.orb-trace-row summary:focus-visible { outline-offset: -3px; }
+.orb-payload { scrollbar-gutter: stable; line-height: 1.6; }
+@media (pointer: coarse) { .orb-btn, .orb-tab, .orb-node-chip { min-height: 44px; } }
+
 /* Orbit UI — Motion (stateful pipeline transitions, reduced-motion compliant) */
 :root {
   --orb-dur-fast: 110ms;

@@ -14,6 +14,7 @@ Une démonstration autonome présente les cartes Bento, les filtres, les contras
 
 - [Prototype HTML interactif](files/prototype.html)
 - [Tokens CSS](files/tokens.css)
+- [Composants CSS](files/components.css) (à charger après les tokens)
 
 - [Charte graphique et design system](files/CHARTE.md)
 - [Prompt de transposition](files/PROMPT.md)

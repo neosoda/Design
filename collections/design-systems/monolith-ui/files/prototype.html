@@ -210,6 +210,18 @@ h1, h2, h3, p, pre, ul { margin: 0; }
   .mon-tab { justify-content: flex-start; text-align: left; border-color: var(--mon-border); }
 }
 
+/* Developer workbench: keep the code plane visually primary. */
+.mon-pane-head { background: var(--mon-surface-raised); }
+.mon-editor-pane { min-width: 0; }
+.mon-diff-scroll { scrollbar-gutter: stable; overscroll-behavior-inline: contain; }
+.mon-diff-table td { line-height: 1.65; }
+.mon-diff-table .mon-ln { font-variant-numeric: tabular-nums; user-select: none; }
+.mon-file-btn[aria-pressed="true"] { box-shadow: inset 3px 0 var(--mon-accent); }
+.mon-console-log { line-height: 1.7; scrollbar-gutter: stable; }
+.mon-table tbody tr:focus-within, .mon-table tbody tr:hover { background: var(--mon-surface-raised); }
+.mon-statusbar { border-block-start: 1px solid var(--mon-border-strong); }
+@media (pointer: coarse) { .mon-btn, .mon-tab, .mon-file-btn { min-height: 44px; } }
+
 /* Monolith UI — Motion (instantaneous IDE feedback, zero ornament) */
 :root {
   --mon-dur: 90ms;

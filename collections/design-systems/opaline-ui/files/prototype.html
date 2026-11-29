@@ -164,6 +164,18 @@ h1, h2, h3, p, dl, dt, dd { margin: 0; }
   .opa-bag-row { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
+/* Gallery composition: the objects, not the controls, define the experience. */
+.opa-lookbook-head { margin-block-end: clamp(24px, 4vw, 48px); }
+.opa-h1 { font-size: clamp(2.15rem, 4.5vw, 4rem); line-height: 1.05; text-wrap: balance; }
+.opa-plate-frame { border-color: var(--opa-border); }
+.opa-piece-meta { padding-block-start: 14px; }
+.opa-piece-btn { text-underline-offset: .25em; }
+.opa-config-panel { border-color: var(--opa-border); padding: clamp(16px, 3vw, 32px); }
+.opa-swatch[aria-pressed="true"] { outline: 2px solid var(--opa-focus); outline-offset: 3px; }
+.opa-spec-row { padding-block: 12px; }
+.opa-checkout-box { border-block-start: 2px solid var(--opa-accent); }
+@media (pointer: coarse) { .opa-btn, .opa-tab, .opa-qty-btn { min-height: 44px; } }
+
 
 /* Opaline UI — Motion (restrained gallery transitions) */
 :root { --opa-dur: 160ms; --opa-ease: cubic-bezier(0.22, 1, 0.36, 1); }

@@ -241,3 +241,19 @@ h1 {font-size:31px;letter-spacing:-1.55px;margin:0 0 5px;font-weight:800;}
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
 
 @media(max-width:620px){.nav-size{display:none}}
+
+/* Analytics: make comparisons and secondary data legible at every density. */
+.stat-value, .chart-large-value, .amount { font-variant-numeric: tabular-nums lining-nums; }
+.chart-large-value { letter-spacing: -.035em; }
+.user-table tbody tr:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.table-scroll { overscroll-behavior-inline: contain; }
+.user-table th { font-weight: 700; }
+.chart-summary summary { text-underline-offset: .2em; }
+.chart-summary summary:hover { text-decoration: underline; }
+.theme-dark .stat-footer .trend-up { color: #9de2b6; }
+.theme-dark .stat-footer .trend-down { color: #ffd1a3; }
+.theme-dark .status-active, .theme-dark .stock-ok { color: #9de2b6; }
+.theme-dark .status-pending, .theme-dark .stock-low { color: #ffd1a3; }
+.theme-dark .status-inactive { color: #c0b9d1; }
+@media (pointer: coarse) { .axiom-prefs select, .outline-btn, .primary-btn { min-height: 44px; } }
+@media (max-width: 380px) { body { min-width: 0; } .stats-grid { grid-template-columns: minmax(0,1fr); } .chart-large-value { flex-wrap: wrap; } }

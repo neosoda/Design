@@ -140,6 +140,17 @@ h1, h2, h3, p { margin: 0; }
   .hab-switches-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Physical controls: generous contact areas and legible device states. */
+.hab-h1 { letter-spacing: -.035em; }
+.hab-thermostat { border-color: var(--hab-border); border-radius: 20px; padding: clamp(20px, 3vw, 32px); }
+.hab-temp-readout { font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.hab-step-btn { min-inline-size: 52px; min-block-size: 52px; border-radius: 50%; }
+.hab-switch-card { border-color: var(--hab-border); min-height: 112px; }
+.hab-switch-card[aria-pressed="true"] { border-color: var(--hab-accent); box-shadow: inset 0 0 0 1px var(--hab-accent); }
+.hab-scene-btn { min-height: 48px; }
+.hab-panel { border-color: var(--hab-border); }
+@media (pointer: coarse) { .hab-room-bar button { min-height: 48px; } }
+
 
 /* Habitat UI — Motion (tactile hardware switch transitions) */
 :root { --hab-dur: 130ms; --hab-ease: cubic-bezier(0.2, 0, 0, 1); }
