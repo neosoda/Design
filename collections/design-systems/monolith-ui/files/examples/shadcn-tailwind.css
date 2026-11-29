@@ -1,0 +1,19 @@
+/* Monolith UI — Tailwind CSS v4 & shadcn/ui Theme Adapter */
+@import "tailwindcss";
+@import "../tokens.css";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  --background: var(--mon-bg);
+  --foreground: var(--mon-fg);
+  --card: var(--mon-surface);
+  --card-foreground: var(--mon-fg);
+  --primary: var(--mon-accent);
+  --primary-foreground: var(--mon-on-accent);
+  --muted: var(--mon-surface-raised);
+  --muted-foreground: var(--mon-fg-muted);
+  --border: var(--mon-border);
+  --ring: var(--mon-focus);
+  --radius: 0.125rem;
+}
