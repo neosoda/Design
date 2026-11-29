@@ -19,7 +19,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Monolith | Outils développeurs | Console, inspecteur, diff | En cours (Vague 1) |
 | Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | Validé (Vague 2) |
 | Orbit | Agents IA | Graphe de tâches, traces et interventions | Validé (95/100, Rams 30/30, recette Chromium & WebP) |
-| Habitat | Domotique | Pièces, commandes et états immédiats | À construire |
+| Habitat | Domotique | Pièces, commandes et états immédiats | Validé (95/100, Rams 29/30, Vague 3) |
 | Canvas | Création | Surface de travail, bibliothèque et inspecteur | À construire |
 | Atlas | Exploration | Carte, liste synchronisée et fiches | À construire |
 

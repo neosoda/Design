@@ -1,0 +1,46 @@
+/* Habitat UI — Tokens (Plâtre Mat & Veille Nocturne) */
+:root {
+  --hab-bg: #F4F1EC;
+  --hab-surface: #FFFFFF;
+  --hab-surface-subtle: #E8E3DA;
+  --hab-fg: #1C1917;
+  --hab-fg-muted: #575049;
+  --hab-accent: #9A3412;
+  --hab-accent-hover: #7C2D12;
+  --hab-accent-subtle: #FDECE4;
+  --hab-on-accent: #FFFFFF;
+  --hab-border: #D6CFC4;
+  --hab-border-strong: #292524;
+  --hab-focus: #9A3412;
+
+  --hab-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hab-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --hab-text-display: clamp(1.65rem, 2.8vw, 2.3rem);
+  --hab-text-lg: 1.2rem;
+  --hab-text-base: 1rem;
+  --hab-text-sm: 0.875rem;
+  --hab-text-xs: 0.8125rem;
+
+  --hab-max-w: 1200px;
+  --hab-radius: 10px;
+  --hab-control-h: 44px;
+  --hab-space-4: 16px;
+  --hab-space-5: 24px;
+  --hab-space-6: 32px;
+}
+
+[data-theme="dark"] {
+  --hab-bg: #141210;
+  --hab-surface: #1E1B18;
+  --hab-surface-subtle: #282420;
+  --hab-fg: #F5F2ED;
+  --hab-fg-muted: #C2B9AF;
+  --hab-accent: #FDBA74;
+  --hab-accent-hover: #FED7AA;
+  --hab-accent-subtle: #332318;
+  --hab-on-accent: #141210;
+  --hab-border: #36312C;
+  --hab-border-strong: #857C72;
+  --hab-focus: #FDBA74;
+}

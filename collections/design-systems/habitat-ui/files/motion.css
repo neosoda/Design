@@ -1,0 +1,9 @@
+/* Habitat UI — Motion (tactile hardware switch transitions) */
+:root { --hab-dur: 130ms; --hab-ease: cubic-bezier(0.2, 0, 0, 1); }
+.hab-btn, .hab-tab, .hab-switch-card, .hab-scene-btn {
+  transition: background-color var(--hab-dur) var(--hab-ease), color var(--hab-dur) var(--hab-ease), border-color var(--hab-dur) var(--hab-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --hab-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
