@@ -1,0 +1,24 @@
+{
+  "title": "Gazette UI",
+  "description": "Design system de presse et lecture longue : bandeau à double filet, Une à colonnes, archives et édition nuit.",
+  "tags": ["editorial", "media", "blog", "typography", "tokens", "accessibility"],
+  "source": "Création originale — Neosoda Design Studio",
+  "license": "MIT",
+  "usage": "reusable",
+  "preview": "preview.webp",
+  "studio": {
+    "wave": 2,
+    "domain": "Presse contemporaine, blogs, médias et lecture longue",
+    "maturity": "validated",
+    "modes": ["light", "dark"],
+    "prototype": "files/prototype.html",
+    "tokensCss": "files/tokens.css",
+    "tokensJson": "files/tokens.json",
+    "componentsCss": "files/components.css",
+    "motionCss": "files/motion.css",
+    "designDoc": "files/DESIGN.md",
+    "skillDoc": "files/SKILL.md",
+    "promptDoc": "files/PROMPT.md",
+    "qaDoc": "files/QA.md"
+  }
+}
