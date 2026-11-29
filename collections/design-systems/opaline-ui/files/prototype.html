@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opaline UI — Maison d'objets &amp; Catalogue éditorial</title>
+  <style>
+/* OPALINE:INLINE:START */
+/* Opaline UI — Tokens (Atelier Calcaire & Salon Nocturne) */
+:root {
+  --opa-bg: #F7F5F0;
+  --opa-surface: #FFFFFF;
+  --opa-surface-subtle: #EDE9E0;
+  --opa-fg: #1A1917;
+  --opa-fg-muted: #524E48;
+  --opa-accent: #1F4A3C;
+  --opa-accent-hover: #16362B;
+  --opa-accent-subtle: #E3EDE9;
+  --opa-on-accent: #FFFFFF;
+  --opa-border: #DCD6CA;
+  --opa-border-strong: #2E2B27;
+  --opa-focus: #1F4A3C;
+  --opa-danger: #9B1C1C;
+
+  --opa-font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --opa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --opa-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --opa-text-display: clamp(1.9rem, 3.2vw, 2.85rem);
+  --opa-text-lg: 1.2rem;
+  --opa-text-base: 1rem;
+  --opa-text-sm: 0.875rem;
+  --opa-text-xs: 0.8125rem;
+
+  --opa-max-w: 1240px;
+  --opa-radius: 2px;
+  --opa-control-h: 40px;
+  --opa-space-3: 12px;
+  --opa-space-4: 16px;
+  --opa-space-5: 24px;
+  --opa-space-6: 36px;
+  --opa-space-7: 56px;
+}
+
+[data-theme="dark"] {
+  --opa-bg: #121210;
+  --opa-surface: #1B1A17;
+  --opa-surface-subtle: #24231E;
+  --opa-fg: #F2EFE9;
+  --opa-fg-muted: #BDB7AC;
+  --opa-accent: #7CC4A8;
+  --opa-accent-hover: #97D4BC;
+  --opa-accent-subtle: #1E3029;
+  --opa-on-accent: #121210;
+  --opa-border: #32302B;
+  --opa-border-strong: #7A756B;
+  --opa-focus: #7CC4A8;
+  --opa-danger: #F28B82;
+}
+
+
+/* Opaline UI — Components (Gallery Header, Asymmetric Lookbook, Configurator & Bag) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font-family: var(--opa-font-sans); font-size: var(--opa-text-base); line-height: 1.6; background: var(--opa-bg); color: var(--opa-fg); -webkit-font-smoothing: antialiased; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+[hidden] { display: none !important; }
+::selection { background: var(--opa-accent); color: var(--opa-on-accent); }
+a { color: var(--opa-accent); text-underline-offset: 0.2em; }
+button, input, select { font: inherit; color: inherit; border-radius: var(--opa-radius); }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--opa-focus); outline-offset: 2px; }
+h1, h2, h3, p, dl, dt, dd { margin: 0; }
+
+.opa-serif { font-family: var(--opa-font-serif); }
+.opa-mono { font-family: var(--opa-font-mono); font-size: var(--opa-text-xs); font-variant-numeric: tabular-nums; }
+.opa-muted { color: var(--opa-fg-muted); }
+.opa-skip { position: absolute; inset: 8px auto auto 8px; transform: translateY(-240%); background: var(--opa-accent); color: var(--opa-on-accent); padding: 10px 14px; font-weight: 600; text-decoration: none; z-index: 60; }
+.opa-skip:focus { transform: translateY(0); }
+.opa-shell { max-width: var(--opa-max-w); margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); width: 100%; }
+
+/* Gallery Top Bar */
+.opa-header { border-bottom: 1px solid var(--opa-border-strong); background: var(--opa-bg); }
+.opa-header-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding-block: 16px; }
+.opa-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--opa-fg); }
+.opa-brand-mark { width: 28px; height: 28px; }
+.opa-brand-name { font-family: var(--opa-font-serif); font-size: 1.4rem; letter-spacing: -0.02em; }
+.opa-nav { justify-self: center; display: flex; flex-wrap: wrap; gap: 6px; }
+.opa-tab { min-height: var(--opa-control-h); padding: 6px 14px; background: transparent; border: 1px solid transparent; font-size: var(--opa-text-sm); font-weight: 600; color: var(--opa-fg-muted); }
+.opa-tab:hover:not([aria-selected="true"]) { color: var(--opa-fg); border-color: var(--opa-border); }
+.opa-tab[aria-selected="true"] { background: var(--opa-accent); color: var(--opa-on-accent); border-color: var(--opa-accent); }
+.opa-header-actions { display: flex; align-items: center; gap: 8px; }
+
+.opa-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--opa-control-h); padding: 6px 14px; border: 1px solid var(--opa-border-strong); background: var(--opa-surface); color: var(--opa-fg); font-size: var(--opa-text-sm); font-weight: 600; }
+.opa-btn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--opa-surface-subtle); }
+.opa-btn[aria-pressed="true"] { background: var(--opa-fg); color: var(--opa-bg); }
+.opa-btn-primary { background: var(--opa-accent); color: var(--opa-on-accent); border-color: var(--opa-accent); }
+.opa-btn-primary:hover:not(:disabled) { background: var(--opa-accent-hover); }
+
+.opa-main { padding-block: var(--opa-space-6) var(--opa-space-7); }
+
+/* Surface 1: Asymmetric 5fr / 7fr Lookbook */
+.opa-lookbook-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--opa-border); margin-bottom: var(--opa-space-6); }
+.opa-h1 { font-family: var(--opa-font-serif); font-size: var(--opa-text-display); line-height: 1.08; letter-spacing: -0.02em; font-weight: 400; }
+.opa-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.opa-lookbook-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--opa-space-6); align-items: start; }
+.opa-feature-plate, .opa-piece-card { min-width: 0; border: 1px solid var(--opa-border); background: var(--opa-surface); padding: var(--opa-space-5); display: grid; gap: 14px; }
+.opa-secondary-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--opa-space-5); }
+.opa-plate-frame { background: var(--opa-surface-subtle); border: 1px solid var(--opa-border); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 16px; }
+.opa-plate-frame-tall { aspect-ratio: 4 / 5; }
+.opa-plate-frame svg { display: block; width: 100%; height: 100%; }
+.opa-piece-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.opa-piece-btn { text-align: left; background: transparent; border: 0; padding: 0; font-family: var(--opa-font-serif); font-size: var(--opa-text-lg); color: var(--opa-fg); }
+.opa-piece-btn:hover { color: var(--opa-accent); }
+
+/* Surface 2: Object Configurator */
+.opa-config-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--opa-space-6); align-items: start; }
+.opa-config-panel { min-width: 0; display: grid; gap: var(--opa-space-4); }
+.opa-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.opa-swatch { min-height: var(--opa-control-h); padding: 6px 14px; border: 1px solid var(--opa-border-strong); background: var(--opa-surface); font-size: var(--opa-text-sm); font-weight: 600; }
+.opa-swatch[aria-pressed="true"] { background: var(--opa-accent); color: var(--opa-on-accent); border-color: var(--opa-accent); }
+.opa-spec-list { border-top: 1px solid var(--opa-border); }
+.opa-spec-row { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--opa-border); font-size: var(--opa-text-sm); }
+.opa-notice { padding: 10px 14px; background: var(--opa-accent-subtle); border-left: 3px solid var(--opa-accent); font-size: var(--opa-text-sm); }
+
+/* SVG Finish Preview States */
+.opa-finish-celadon .opa-obj-body { fill: #2E5A4C; }
+.opa-finish-gres .opa-obj-body { fill: #7A6B5D; }
+.opa-finish-basalte .opa-obj-body { fill: #2C2B29; }
+[data-theme="dark"] .opa-finish-basalte .opa-obj-body { fill: #5E5B53; stroke: var(--opa-border-strong); stroke-width: 2; }
+.opa-lookbook-grid:has(.opa-feature-plate[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Surface 3: Bag & Local Order */
+.opa-bag-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--opa-space-6); align-items: start; }
+.opa-bag-list { border-top: 1px solid var(--opa-border-strong); }
+.opa-bag-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 14px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--opa-border); }
+.opa-bag-empty { padding: 24px 0; border-bottom: 1px solid var(--opa-border); display: grid; gap: 12px; justify-items: start; }
+.opa-qty-group { display: inline-flex; align-items: center; gap: 8px; }
+.opa-qty-btn { min-width: 36px; min-height: 36px; border: 1px solid var(--opa-border-strong); background: var(--opa-surface); font-weight: 700; }
+.opa-checkout-box { border: 1px solid var(--opa-border-strong); background: var(--opa-surface); padding: var(--opa-space-5); display: grid; gap: 14px; }
+.opa-field { display: grid; gap: 4px; }
+.opa-field label { font-size: var(--opa-text-sm); font-weight: 600; }
+.opa-input { min-height: var(--opa-control-h); width: 100%; padding: 6px 10px; background: var(--opa-bg); border: 1px solid var(--opa-border-strong); }
+.opa-error { font-size: var(--opa-text-sm); font-weight: 600; color: var(--opa-danger); }
+.opa-submit-btn { margin-top: 10px; width: 100%; }
+
+.opa-footer { border-top: 1px solid var(--opa-border-strong); padding-block: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--opa-text-sm); color: var(--opa-fg-muted); }
+
+@media (max-width: 960px), (pointer: coarse) {
+  .opa-btn, .opa-tab, .opa-swatch, .opa-piece-btn, .opa-qty-btn, .opa-input { min-height: 44px; min-width: 44px; }
+}
+@media (max-width: 860px) {
+  .opa-header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 12px; }
+  .opa-brand { grid-column: 1; grid-row: 1; }
+  .opa-header-actions { grid-column: 2; grid-row: 1; justify-self: end; }
+  .opa-nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; width: 100%; }
+  .opa-nav [role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .opa-plate-frame-tall { aspect-ratio: 4 / 3; max-height: 300px; }
+  .opa-lookbook-grid, .opa-config-grid, .opa-bag-grid { grid-template-columns: minmax(0, 1fr); }
+  .opa-secondary-wall { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .opa-nav [role="tablist"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .opa-tab { padding: 6px 8px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--opa-border); }
+  .opa-bag-row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+
+/* Opaline UI — Motion (restrained gallery transitions) */
+:root { --opa-dur: 160ms; --opa-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.opa-btn, .opa-tab, .opa-swatch, .opa-piece-btn {
+  transition: background-color var(--opa-dur) var(--opa-ease), color var(--opa-dur) var(--opa-ease), border-color var(--opa-dur) var(--opa-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --opa-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* OPALINE:INLINE:END */
+  </style>
+</head>
+<body>
+  <a class="opa-skip" href="#main-opaline">Aller au catalogue</a>
+
+  <header class="opa-header">
+    <div class="opa-shell opa-header-inner">
+      <a class="opa-brand" href="#main-opaline">
+        <svg class="opa-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" stroke="var(--opa-border-strong)" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="16" stroke="var(--opa-accent)" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="5" fill="var(--opa-accent)"/>
+        </svg>
+        <span class="opa-brand-name">Opaline</span>
+      </a>
+      <nav class="opa-nav" aria-label="Navigation de la maison">
+        <div role="tablist" aria-label="Cahiers Opaline">
+          <button type="button" class="opa-tab" role="tab" id="tab-collection" aria-selected="true" tabindex="0" aria-controls="panel-collection" data-surface="collection">Collection (3)</button>
+          <button type="button" class="opa-tab" role="tab" id="tab-fiche" aria-selected="false" tabindex="-1" aria-controls="panel-fiche" data-surface="fiche">Fiche objet</button>
+          <button type="button" class="opa-tab" role="tab" id="tab-panier" aria-selected="false" tabindex="-1" aria-controls="panel-panier" data-surface="panier">Panier (<span id="bag-count-tab">1</span>)</button>
+        </div>
+      </nav>
+      <div class="opa-header-actions">
+        <button type="button" class="opa-btn" id="toggle-theme" aria-pressed="false">Salon nocturne</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="opa-shell opa-main" id="main-opaline" tabindex="-1">
+    <!-- SURFACE 1 : COLLECTION ASYMÉTRIQUE -->
+    <section id="panel-collection" role="tabpanel" aria-labelledby="tab-collection">
+      <div class="opa-lookbook-head">
+        <div>
+          <p class="opa-mono opa-muted">Édition d'hiver — Pièces fictives numérotées</p>
+          <h1 class="opa-h1">Objets de table &amp; pierre tournée</h1>
+        </div>
+        <div class="opa-filter-bar" role="group" aria-label="Filtrer par matière">
+          <button type="button" class="opa-btn" data-mat="all" aria-pressed="true">Toutes (3)</button>
+          <button type="button" class="opa-btn" data-mat="Grès" aria-pressed="false">Grès</button>
+          <button type="button" class="opa-btn" data-mat="Verre" aria-pressed="false">Verre</button>
+        </div>
+      </div>
+
+      <p class="opa-mono opa-muted" id="mat-status" role="status" aria-live="polite">3 pièces exposées</p>
+
+      <div class="opa-lookbook-grid">
+        <article class="opa-feature-plate" data-item-mat="Grès">
+          <div class="opa-plate-frame opa-plate-frame-tall">
+            <svg viewBox="0 0 240 300" aria-label="Vase cylindrique Solis en grès céladon">
+              <rect x="65" y="70" width="110" height="170" rx="2" fill="var(--opa-accent)"/>
+              <rect x="85" y="46" width="70" height="24" fill="var(--opa-border-strong)"/>
+              <line x1="30" y1="240" x2="210" y2="240" stroke="var(--opa-border-strong)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="opa-piece-meta">
+            <button type="button" class="opa-piece-btn" data-open-fiche="solis">Vase Solis n° 04</button>
+            <span class="opa-mono">240 €</span>
+          </div>
+          <p class="opa-muted">Grès chamotté cuit en réduction, glaçure céladon satinée. Hauteur 28 cm.</p>
+          <button type="button" class="opa-btn opa-btn-primary" data-open-fiche="solis">Configurer la matière</button>
+        </article>
+
+        <div class="opa-secondary-wall">
+          <article class="opa-piece-card" data-item-mat="Verre">
+            <div class="opa-plate-frame">
+              <svg viewBox="0 0 220 160" aria-label="Carafe Ligne en verre soufflé">
+                <polygon points="80,130 140,130 124,42 96,42" fill="var(--opa-border-strong)"/>
+                <line x1="40" y1="130" x2="180" y2="130" stroke="var(--opa-border-strong)" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="opa-piece-meta">
+              <button type="button" class="opa-piece-btn" data-open-fiche="ligne">Carafe Ligne</button>
+              <span class="opa-mono">165 €</span>
+            </div>
+            <p class="opa-muted">Verre soufflé bouche à fond épais, contenance 90 cl.</p>
+          </article>
+
+          <article class="opa-piece-card" data-item-mat="Grès">
+            <div class="opa-plate-frame">
+              <svg viewBox="0 0 220 160" aria-label="Coupelle Basalte tournée main">
+                <path d="M50 84h120c-8 32-30 46-60 46s-52-14-60-46z" fill="var(--opa-accent)"/>
+                <line x1="40" y1="130" x2="180" y2="130" stroke="var(--opa-border-strong)" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="opa-piece-meta">
+              <button type="button" class="opa-piece-btn" data-open-fiche="basalte">Coupelle Basalte</button>
+              <span class="opa-mono">95 €</span>
+            </div>
+            <p class="opa-muted">Grès noir mat tourné à la main, diamètre 21 cm.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURFACE 2 : FICHE OBJET & CONFIGURATEUR -->
+    <section id="panel-fiche" role="tabpanel" aria-labelledby="tab-fiche" hidden>
+      <div class="opa-config-grid">
+        <div class="opa-plate-frame opa-plate-frame-tall opa-finish-celadon" id="preview-plate">
+          <svg id="preview-svg" viewBox="0 0 240 300" aria-label="Aperçu interactif du Vase Solis n° 04">
+            <rect class="opa-obj-body" x="65" y="70" width="110" height="170" rx="2"/>
+            <rect x="85" y="46" width="70" height="24" fill="var(--opa-border-strong)"/>
+            <line x1="30" y1="240" x2="210" y2="240" stroke="var(--opa-border-strong)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="opa-config-panel">
+          <p class="opa-mono opa-muted" id="cfg-ref">Réf. OPA-04-CEL</p>
+          <h2 class="opa-h1" id="cfg-title">Vase Solis n° 04</h2>
+          <p class="opa-mono" id="cfg-price">240 € TTC</p>
+          <p class="opa-muted" id="cfg-desc">Tourné en petite série fictive de quarante exemplaires numérotés sous la base.</p>
+
+          <div>
+            <p class="opa-mono opa-muted" id="finish-label">Finition minérale</p>
+            <div class="opa-swatches" role="group" aria-labelledby="finish-label">
+              <button type="button" class="opa-swatch" data-finish="celadon" data-ref="OPA-04-CEL" data-price="240" aria-pressed="true">Céladon</button>
+              <button type="button" class="opa-swatch" data-finish="gres" data-ref="OPA-04-GRE" data-price="225" aria-pressed="false">Grès brut</button>
+              <button type="button" class="opa-swatch" data-finish="basalte" data-ref="OPA-04-BAS" data-price="260" aria-pressed="false">Basalte</button>
+            </div>
+          </div>
+
+          <dl class="opa-spec-list">
+            <div class="opa-spec-row"><dt class="opa-muted">Dimensions</dt><dd class="opa-mono" id="cfg-dim">H 28 cm × Ø 14 cm</dd></div>
+            <div class="opa-spec-row"><dt class="opa-muted">Cuisson</dt><dd class="opa-mono" id="cfg-fire">1280 °C en réduction</dd></div>
+            <div class="opa-spec-row"><dt class="opa-muted">Expédition</dt><dd class="opa-mono">Caisse bois sous 5 jours</dd></div>
+          </dl>
+
+          <button type="button" class="opa-btn opa-btn-primary" id="btn-add-bag">Ajouter au panier</button>
+          <p class="opa-notice" id="cfg-notice" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURFACE 3 : PANIER & COMMANDE LOCALE -->
+    <section id="panel-panier" role="tabpanel" aria-labelledby="tab-panier" hidden>
+      <div class="opa-bag-grid">
+        <div>
+          <h2 class="opa-h1">Sélection en cours</h2>
+          <div class="opa-bag-list" id="bag-items"></div>
+          <div class="opa-bag-empty" id="bag-empty" hidden>
+            <p class="opa-muted">Votre sélection est actuellement vide.</p>
+            <button type="button" class="opa-btn" id="btn-back-collection">Parcourir la collection</button>
+          </div>
+          <div class="opa-spec-row" id="bag-total-row">
+            <strong>Total estimé (port inclus)</strong>
+            <strong class="opa-mono" id="bag-total">240 €</strong>
+          </div>
+        </div>
+
+        <aside class="opa-checkout-box" aria-labelledby="order-title">
+          <h3 class="opa-serif" id="order-title">Réservation locale (fictive)</h3>
+          <form id="order-form" novalidate>
+            <div class="opa-field">
+              <label for="order-email">Courriel de suivi</label>
+              <input class="opa-input" id="order-email" type="email" required aria-required="true" aria-describedby="order-err" placeholder="collectionneur@exemple.org">
+              <span class="opa-error" id="order-err" hidden>Saisissez une adresse courriel valide.</span>
+            </div>
+            <button type="submit" class="opa-btn opa-btn-primary opa-submit-btn">Confirmer la réservation</button>
+          </form>
+          <p class="opa-notice" id="order-receipt" role="status" aria-live="polite" hidden></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="opa-shell opa-footer">
+    <span>Opaline UI — Commerce premium &amp; catalogues éditoriaux (données fictives)</span>
+    <a href="#main-opaline">Haut de page</a>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const mainEl = document.getElementById('main-opaline');
+      const tabs = [...document.querySelectorAll('[role="tab"][data-surface]')];
+      const panels = {
+        collection: document.getElementById('panel-collection'),
+        fiche: document.getElementById('panel-fiche'),
+        panier: document.getElementById('panel-panier')
+      };
+      function switchSurface(target, focusTab) {
+        tabs.forEach(tab => {
+          const active = tab.dataset.surface === target;
+          tab.setAttribute('aria-selected', String(active));
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          if (active && focusTab) tab.focus();
+        });
+        Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== target; });
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchSurface(tab.dataset.surface, false));
+        tab.addEventListener('keydown', e => {
+          let n = null;
+          if (e.key === 'ArrowRight') n = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') n = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') n = 0;
+          else if (e.key === 'End') n = tabs.length - 1;
+          if (n !== null) { e.preventDefault(); switchSurface(tabs[n].dataset.surface, true); }
+        });
+      });
+
+      document.getElementById('toggle-theme').addEventListener('click', e => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        e.currentTarget.setAttribute('aria-pressed', String(next === 'dark'));
+      });
+
+      const matBtns = [...document.querySelectorAll('[data-mat]')];
+      const items = [...document.querySelectorAll('[data-item-mat]')];
+      const matStatus = document.getElementById('mat-status');
+      matBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mat = btn.dataset.mat;
+          matBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          let count = 0;
+          items.forEach(el => {
+            const show = mat === 'all' || el.dataset.itemMat === mat;
+            el.hidden = !show;
+            if (show) count++;
+          });
+          matStatus.textContent = count === 1 ? '1 pièce exposée' : `${count} pièces exposées`;
+        });
+      });
+
+      const PIECES = {
+        solis: {
+          title: 'Vase Solis n° 04',
+          desc: 'Tourné en petite série fictive de quarante exemplaires numérotés sous la base.',
+          dim: 'H 28 cm × Ø 14 cm',
+          fire: '1280 °C en réduction',
+          code: 'OPA-04',
+          basePrice: 240,
+          shape: '<rect class="opa-obj-body" x="65" y="70" width="110" height="170" rx="2"/><rect x="85" y="46" width="70" height="24" fill="var(--opa-border-strong)"/><line x1="30" y1="240" x2="210" y2="240" stroke="var(--opa-border-strong)" stroke-width="2"/>'
+        },
+        ligne: {
+          title: 'Carafe Ligne',
+          desc: 'Verre soufflé bouche à fond épais, contenance 90 cl (série fictive).',
+          dim: 'H 24 cm × Ø 11 cm',
+          fire: 'Soufflé à 1150 °C',
+          code: 'OPA-09',
+          basePrice: 165,
+          shape: '<polygon class="opa-obj-body" points="76,240 164,240 140,76 100,76"/><line x1="30" y1="240" x2="210" y2="240" stroke="var(--opa-border-strong)" stroke-width="2"/>'
+        },
+        basalte: {
+          title: 'Coupelle Basalte',
+          desc: 'Grès mat tourné à la main, profil bas et bord franc (série fictive).',
+          dim: 'H 8 cm × Ø 21 cm',
+          fire: '1260 °C en oxydation',
+          code: 'OPA-12',
+          basePrice: 95,
+          shape: '<path class="opa-obj-body" d="M40 156h160c-12 52-40 84-80 84s-68-32-80-84z"/><line x1="30" y1="240" x2="210" y2="240" stroke="var(--opa-border-strong)" stroke-width="2"/>'
+        }
+      };
+      const FINISH_DELTA = { celadon: 0, gres: -15, basalte: 20 };
+      const FINISH_CODE = { celadon: 'CEL', gres: 'GRE', basalte: 'BAS' };
+
+      let currentPieceKey = 'solis';
+      let currentFinishKey = 'celadon';
+      let currentFinishName = 'Céladon';
+      let currentRef = 'OPA-04-CEL';
+      let currentPrice = 240;
+
+      const plate = document.getElementById('preview-plate');
+      const previewSvg = document.getElementById('preview-svg');
+      const cfgTitle = document.getElementById('cfg-title');
+      const cfgDesc = document.getElementById('cfg-desc');
+      const cfgDim = document.getElementById('cfg-dim');
+      const cfgFire = document.getElementById('cfg-fire');
+      const cfgRef = document.getElementById('cfg-ref');
+      const cfgPrice = document.getElementById('cfg-price');
+      const cfgNotice = document.getElementById('cfg-notice');
+
+      function syncPieceView() {
+        const p = PIECES[currentPieceKey];
+        currentPrice = p.basePrice + FINISH_DELTA[currentFinishKey];
+        currentRef = `${p.code}-${FINISH_CODE[currentFinishKey]}`;
+        cfgTitle.textContent = p.title;
+        cfgDesc.textContent = p.desc;
+        cfgDim.textContent = p.dim;
+        cfgFire.textContent = p.fire;
+        previewSvg.setAttribute('aria-label', `Aperçu interactif : ${p.title}`);
+        previewSvg.innerHTML = p.shape;
+        cfgRef.textContent = `Réf. ${currentRef}`;
+        cfgPrice.textContent = `${currentPrice} € TTC`;
+      }
+
+      document.querySelectorAll('[data-open-fiche]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPieceKey = btn.dataset.openFiche;
+          cfgNotice.hidden = true;
+          syncPieceView();
+          switchSurface('fiche', false);
+          mainEl.focus();
+        });
+      });
+
+      document.querySelectorAll('.opa-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll('.opa-swatch').forEach(s => s.setAttribute('aria-pressed', String(s === sw)));
+          currentFinishKey = sw.dataset.finish;
+          currentFinishName = sw.textContent.trim();
+          plate.classList.remove('opa-finish-celadon', 'opa-finish-gres', 'opa-finish-basalte');
+          plate.classList.add(`opa-finish-${currentFinishKey}`);
+          syncPieceView();
+        });
+      });
+
+      const bag = [{ ref: 'OPA-04-CEL', name: 'Vase Solis n° 04', finish: 'Céladon', unitPrice: 240, qty: 1 }];
+      const bagItemsEl = document.getElementById('bag-items');
+      const bagEmptyEl = document.getElementById('bag-empty');
+      const bagTotalRow = document.getElementById('bag-total-row');
+      const bagTabCount = document.getElementById('bag-count-tab');
+      const bagTotalEl = document.getElementById('bag-total');
+
+      function renderBag() {
+        bagItemsEl.innerHTML = '';
+        let totalQty = 0;
+        let totalEur = 0;
+        bag.forEach((item, idx) => {
+          totalQty += item.qty;
+          const lineTotal = item.qty * item.unitPrice;
+          totalEur += lineTotal;
+          const row = document.createElement('div');
+          row.className = 'opa-bag-row';
+          row.innerHTML = `
+            <div>
+              <p class="opa-serif">${item.name} — ${item.finish}</p>
+              <p class="opa-mono opa-muted">Réf. ${item.ref} · ${item.unitPrice} € / unité</p>
+            </div>
+            <div class="opa-qty-group">
+              <button type="button" class="opa-qty-btn" data-idx="${idx}" data-delta="-1" aria-label="Diminuer la quantité de ${item.name}" ${item.qty <= 1 ? 'disabled' : ''}>−</button>
+              <span class="opa-mono">${item.qty}</span>
+              <button type="button" class="opa-qty-btn" data-idx="${idx}" data-delta="1" aria-label="Augmenter la quantité de ${item.name}">+</button>
+            </div>
+            <span class="opa-mono">${lineTotal} €</span>
+            <button type="button" class="opa-btn" data-remove="${idx}">Retirer</button>
+          `;
+          bagItemsEl.appendChild(row);
+        });
+        bagTabCount.textContent = String(totalQty);
+        bagTotalEl.textContent = `${totalEur} €`;
+        bagEmptyEl.hidden = bag.length > 0;
+        bagTotalRow.hidden = bag.length === 0;
+      }
+
+      bagItemsEl.addEventListener('click', e => {
+        const qBtn = e.target.closest('[data-delta]');
+        if (qBtn) {
+          const idx = Number(qBtn.dataset.idx);
+          bag[idx].qty = Math.max(1, bag[idx].qty + Number(qBtn.dataset.delta));
+          renderBag();
+          return;
+        }
+        const rBtn = e.target.closest('[data-remove]');
+        if (rBtn) {
+          bag.splice(Number(rBtn.dataset.remove), 1);
+          renderBag();
+        }
+      });
+
+      document.getElementById('btn-back-collection').addEventListener('click', () => {
+        switchSurface('collection', false);
+        mainEl.focus();
+      });
+
+      document.getElementById('btn-add-bag').addEventListener('click', () => {
+        const p = PIECES[currentPieceKey];
+        const existing = bag.find(i => i.ref === currentRef);
+        if (existing) existing.qty += 1;
+        else bag.push({ ref: currentRef, name: p.title, finish: currentFinishName, unitPrice: currentPrice, qty: 1 });
+        renderBag();
+        cfgNotice.textContent = `${p.title} (${currentFinishName}, ${currentPrice} €) ajouté au panier.`;
+        cfgNotice.hidden = false;
+      });
+      renderBag();
+
+      const orderEmail = document.getElementById('order-email');
+      const orderErr = document.getElementById('order-err');
+      const orderRec = document.getElementById('order-receipt');
+      orderEmail.addEventListener('input', () => { orderErr.hidden = true; orderEmail.removeAttribute('aria-invalid'); });
+      document.getElementById('order-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const v = orderEmail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { orderErr.hidden = false; orderEmail.setAttribute('aria-invalid', 'true'); orderEmail.focus(); return; }
+        orderEmail.removeAttribute('aria-invalid');
+        orderRec.textContent = `Réservation fictive enregistrée pour ${v} (${bagTotalEl.textContent}).`;
+        orderRec.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
