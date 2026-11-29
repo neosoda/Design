@@ -155,6 +155,20 @@ h1, h2, h3, p { margin: 0; }
   .blm-mastery-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 
+/* Learning notebook: a reading surface with quiet progress cues. */
+.blm-lesson-card { border-color: var(--blm-border); }
+.blm-lesson-body { padding: clamp(20px, 4vw, 48px); }
+.blm-h1 { font-weight: 720; letter-spacing: -.035em; text-wrap: balance; }
+.blm-syllabus { border-color: var(--blm-border); }
+.blm-syllabus-head { background: var(--blm-surface-subtle); }
+.blm-module-btn[aria-current="true"] { border-inline-start-color: var(--blm-accent); font-weight: 650; }
+.blm-callout { border-inline-start: 3px solid var(--blm-accent); }
+.blm-callout-ok { border-inline-start-color: var(--blm-ok); }
+.blm-lesson-actions { padding-block: 18px; }
+.blm-choice:focus-visible { outline-offset: -3px; }
+.blm-mastery-row { padding-block: 14px; }
+@media (pointer: coarse) { .blm-btn, .blm-tab, .blm-choice { min-height: 44px; } }
+
 
 /* Bloom UI — Motion (calm pedagogical transitions) */
 :root { --blm-dur: 140ms; --blm-ease: cubic-bezier(0.2, 0, 0, 1); }

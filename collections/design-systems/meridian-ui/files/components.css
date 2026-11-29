@@ -88,3 +88,15 @@ h1, h2, h3, p { margin: 0; }
   .mer-tablist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .mer-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--mer-border); }
 }
+
+/* Ledger precision: align amounts and expose reading lanes. */
+.mer-h1 { letter-spacing: -.035em; }
+.mer-kpi-val { font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.04em; }
+.mer-kpi-cell { padding-block: clamp(14px, 2vw, 24px); }
+.mer-table tbody tr:nth-child(even) { background: var(--mer-bg); }
+.mer-table tbody tr:hover, .mer-table tbody tr:focus-within { background: var(--mer-accent-subtle); }
+.mer-table tfoot td { border-block-start: 2px solid var(--mer-border-strong); font-weight: 700; }
+.mer-alloc-row { padding-block: 10px; }
+.mer-range { accent-color: var(--mer-accent); }
+.mer-chart-frame { border-color: var(--mer-border); }
+@media (pointer: coarse) { .mer-btn, .mer-tab { min-height: 44px; } }

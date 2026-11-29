@@ -886,3 +886,14 @@ ol {
     display: block !important;
   }
 }
+
+/* Swiss editorial rhythm: alignment, measured reading and precise rules. */
+.forma-h1 { text-wrap: balance; }
+.forma-lead { max-inline-size: 56ch; }
+.forma-prose { max-inline-size: 72ch; }
+.forma-dir-row:hover, .forma-index-row summary:hover { background: var(--forma-surface); }
+.forma-index-row[open] { border-inline-start: 3px solid var(--forma-accent); }
+.forma-index-row summary:focus-visible { outline-offset: -3px; }
+.forma-toc a { text-underline-offset: .22em; }
+.forma-table tbody tr:hover { background: var(--forma-surface); }
+@media (pointer: coarse) { .forma-btn, .forma-tab { min-height: 44px; } }

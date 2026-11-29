@@ -141,6 +141,17 @@ h1, h2, h3, p, pre { margin: 0; }
   .cnv-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--cnv-border); }
 }
 
+/* Optical workbench: distinguish chrome from the actual canvas. */
+.cnv-pane { border-color: var(--cnv-border); }
+.cnv-pane-head { background: var(--cnv-surface-subtle); font-weight: 650; }
+.cnv-stage { background-color: var(--cnv-bg); background-image: radial-gradient(var(--cnv-border) .75px, transparent .75px); background-size: 16px 16px; }
+.cnv-artboard { box-shadow: 0 2px 6px rgb(0 0 0 / .12), 0 12px 30px rgb(0 0 0 / .08); }
+.cnv-layer-btn[aria-current="true"] { box-shadow: inset 3px 0 var(--cnv-accent); }
+.cnv-coords, .cnv-input { font-variant-numeric: tabular-nums; }
+.cnv-field label { font-weight: 600; }
+.cnv-h1 { letter-spacing: -.035em; }
+@media (pointer: coarse) { .cnv-btn, .cnv-tab, .cnv-vis-btn { min-height: 44px; min-width: 44px; } }
+
 
 /* Canvas UI — Motion (snappy studio tool transitions) */
 :root { --cnv-dur: 110ms; --cnv-ease: cubic-bezier(0.2, 0, 0, 1); }

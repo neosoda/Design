@@ -132,6 +132,18 @@ h1, h2, h3, p { margin: 0; }
   .atl-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--atl-border); }
 }
 
+/* Field atlas: the map takes precedence over the catalogue. */
+.atl-h1 { font-weight: 720; letter-spacing: -.035em; text-wrap: balance; }
+.atl-map-frame { padding: clamp(6px, 1vw, 14px); border-color: var(--atl-border); }
+.atl-map-svg { aspect-ratio: auto; }
+.atl-place-btn { padding-block: 15px; }
+.atl-place-btn[aria-current="true"] { box-shadow: inset 0 -1px var(--atl-border); }
+.atl-sheet { border-inline-start: 4px solid var(--atl-accent); padding: 18px; }
+.atl-layer-card { border-color: var(--atl-border); border-block-start: 2px solid var(--atl-accent); }
+.atl-table tbody tr:hover { background: var(--atl-surface-subtle); }
+@media (min-width: 961px) { .atl-map-grid { grid-template-columns: minmax(270px, .39fr) minmax(0, 1fr); gap: 20px; } }
+@media (pointer: coarse) { .atl-btn, .atl-tab { min-height: 44px; } }
+
 
 /* Atlas UI — Motion (crisp map pin & layer transitions) */
 :root { --atl-dur: 130ms; --atl-ease: cubic-bezier(0.2, 0, 0, 1); }

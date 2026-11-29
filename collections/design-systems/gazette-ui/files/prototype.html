@@ -172,6 +172,17 @@ h1, h2, h3, p, blockquote, ul { margin: 0; }
 }
 .gaz-submit-btn { margin-top: 12px; }
 
+/* Broadsheet: let typography and rules carry the editorial hierarchy. */
+.gaz-brand-title { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.055em; }
+.gaz-h1 { text-wrap: balance; letter-spacing: -.035em; }
+.gaz-standfirst { max-inline-size: 56ch; }
+.gaz-reader p { line-height: 1.8; }
+.gaz-pullquote { border-inline-start: 3px solid var(--gaz-accent); padding-inline-start: clamp(16px, 3vw, 32px); }
+.gaz-brief-item { padding-block: 14px; }
+.gaz-brief-btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+.gaz-archive-row:focus-within { outline: 2px solid var(--gaz-focus); outline-offset: -2px; }
+@media (pointer: coarse) { .gaz-btn, .gaz-tab { min-height: 44px; } }
+
 /* Gazette UI — Motion (restrained editorial transitions) */
 :root { --gaz-dur: 140ms; --gaz-ease: cubic-bezier(0.2, 0, 0, 1); }
 .gaz-btn, .gaz-tab, .gaz-brief-btn { transition: background-color var(--gaz-dur) var(--gaz-ease), color var(--gaz-dur) var(--gaz-ease), border-color var(--gaz-dur) var(--gaz-ease); }
