@@ -1,0 +1,103 @@
+/* Monolith UI — Tokens (Warm Charcoal Ash & Alabaster Paper, 0-2px sharp technical edges) */
+:root {
+  color-scheme: dark;
+
+  --mon-ash-950: #121210;
+  --mon-ash-900: #191916;
+  --mon-ash-850: #22221e;
+  --mon-ash-800: #2e2e2a;
+  --mon-ash-600: #57564f;
+  --mon-ash-300: #a8a69e;
+  --mon-ash-50: #ecebe4;
+
+  --mon-ala-100: #f5f4f0;
+  --mon-ala-50: #ffffff;
+  --mon-ala-200: #eae8e1;
+  --mon-ala-300: #d6d4cc;
+  --mon-ala-700: #4a4942;
+  --mon-ala-950: #181815;
+
+  --mon-copper-400: #e5a542;
+  --mon-copper-300: #f0ba67;
+  --mon-copper-950: #2e210a;
+  --mon-copper-700: #9a5b00;
+  --mon-copper-800: #7a4800;
+  --mon-copper-100: #fdf1da;
+
+  --mon-moss-400: #6ee7a8;
+  --mon-moss-950: #0e291c;
+  --mon-moss-700: #15633b;
+  --mon-moss-100: #e4f5ec;
+
+  --mon-brick-400: #f88686;
+  --mon-brick-950: #361313;
+  --mon-brick-700: #b42323;
+  --mon-brick-100: #fce8e8;
+
+  --mon-font-sans: "Inter", "Liberation Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mon-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --mon-text-xs: 0.75rem;
+  --mon-text-sm: 0.8125rem;
+  --mon-text-base: 0.875rem;
+  --mon-text-md: 1rem;
+  --mon-text-lg: 1.1875rem;
+
+  --mon-space-1: 4px;
+  --mon-space-2: 8px;
+  --mon-space-3: 12px;
+  --mon-space-4: 16px;
+  --mon-space-5: 20px;
+  --mon-radius: 2px;
+
+  --mon-bg: var(--mon-ash-950);
+  --mon-surface: var(--mon-ash-900);
+  --mon-surface-raised: var(--mon-ash-850);
+  --mon-fg: var(--mon-ash-50);
+  --mon-fg-muted: var(--mon-ash-300);
+  --mon-border: var(--mon-ash-800);
+  --mon-border-strong: var(--mon-ash-600);
+
+  --mon-accent: var(--mon-copper-400);
+  --mon-accent-hover: var(--mon-copper-300);
+  --mon-accent-subtle: var(--mon-copper-950);
+  --mon-on-accent: var(--mon-ash-950);
+
+  --mon-add: var(--mon-moss-400);
+  --mon-add-subtle: var(--mon-moss-950);
+  --mon-del: var(--mon-brick-400);
+  --mon-del-subtle: var(--mon-brick-950);
+  --mon-focus: var(--mon-copper-400);
+
+  --mon-max-w: 1460px;
+  --mon-control-h: 36px;
+  --mon-row-py: 6px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --mon-bg: var(--mon-ala-100);
+  --mon-surface: var(--mon-ala-50);
+  --mon-surface-raised: var(--mon-ala-200);
+  --mon-fg: var(--mon-ala-950);
+  --mon-fg-muted: var(--mon-ala-700);
+  --mon-border: var(--mon-ala-300);
+  --mon-border-strong: var(--mon-ala-700);
+
+  --mon-accent: var(--mon-copper-700);
+  --mon-accent-hover: var(--mon-copper-800);
+  --mon-accent-subtle: var(--mon-copper-100);
+  --mon-on-accent: var(--mon-ala-50);
+
+  --mon-add: var(--mon-moss-700);
+  --mon-add-subtle: var(--mon-moss-100);
+  --mon-del: var(--mon-brick-700);
+  --mon-del-subtle: var(--mon-brick-100);
+  --mon-focus: var(--mon-copper-700);
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  :root[data-density="compact"] {
+    --mon-control-h: 30px;
+    --mon-row-py: 4px;
+  }
+}

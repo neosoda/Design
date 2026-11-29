@@ -15,16 +15,16 @@ Identités, tokens, règles. Cette collection accueille les ressources de cette 
 <td width="50%" valign="top"><a href="lumera-ui/README.md"><img src="lumera-ui/preview.svg" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento éditorial : verre chaud, sable et sauge, surfaces accessibles et prototype interactif.<br><sub>Référence · bento · glassmorphism · tokens · editorial</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="monolith-ui/README.md"><img src="monolith-ui/preview.webp" alt="Aperçu : Monolith UI" width="100%"><br><strong>Monolith UI</strong></a><br>Design system pour outils développeurs : établi split-pane, diff unifié, console REPL et variables d&#x27;environnement.<br><sub>Réutilisable · devtools · ide · cli · diff · tokens · accessibility</sub></td>
 <td width="50%" valign="top"><a href="nexora-ui/README.md"><img src="nexora-ui/preview.svg" alt="Aperçu : Nexora UI" width="100%"><br><strong>Nexora UI</strong></a><br>Design system ITSM : navigation configurable, tableaux à trois densités, états métier et thèmes clair/sombre.<br><sub>Référence · itsm · tokens · design-system · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="orbit-ui/README.md"><img src="orbit-ui/preview.webp" alt="Aperçu : Orbit UI" width="100%"><br><strong>Orbit UI</strong></a><br>Design system d&#x27;orchestration IA : graphe DAG, porte d&#x27;approbation humaine, traces d&#x27;outils et pipelines.<br><sub>Réutilisable · ai-agents · orchestration · pipelines · dag · tokens · accessibility</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="tempo-ui/README.md"><img src="tempo-ui/preview.webp" alt="Aperçu : Tempo UI" width="100%"><br><strong>Tempo UI</strong></a><br>Design system de gestion de projets et workflows : liste avec inspecteur, planning Gantt et document de cadrage.<br><sub>Réutilisable · productivity · project-management · planning · collaboration · tokens · accessibility</sub></td>
-<td width="50%" valign="top"><a href="vector-ui/README.md"><img src="vector-ui/preview.svg" alt="Aperçu : Vector UI" width="100%"><br><strong>Vector UI</strong></a><br>Supervision et cybersécurité : carte topologique centrale, panneaux de télémétrie ancrés, rail temporel, états codés forme + couleur. Thème sombre par défaut, clair secondaire.<br><sub>Référence · design-system · tokens · supervision · cybersec · monitoring · topology · accessibility</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="vector-ui/README.md"><img src="vector-ui/preview.svg" alt="Aperçu : Vector UI" width="100%"><br><strong>Vector UI</strong></a><br>Supervision et cybersécurité : carte topologique centrale, panneaux de télémétrie ancrés, rail temporel, états codés forme + couleur. Thème sombre par défaut, clair secondaire.<br><sub>Référence · design-system · tokens · supervision · cybersec · monitoring · topology · accessibility</sub></td>
 <td width="50%" valign="top"><a href="velora-ui/README.md"><img src="velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
-<td width="50%"></td>
 </tr>
 </table>
 <!-- gallery:end -->
