@@ -1,0 +1,42 @@
+/* Tempo UI — Tailwind CSS v4 & shadcn/ui Theme Adapter */
+@import "tailwindcss";
+@import "../tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --background: var(--tmp-bg);
+  --foreground: var(--tmp-fg);
+  --card: var(--tmp-surface);
+  --card-foreground: var(--tmp-fg);
+  --popover: var(--tmp-surface);
+  --popover-foreground: var(--tmp-fg);
+  --primary: var(--tmp-accent);
+  --primary-foreground: var(--tmp-on-accent);
+  --secondary: var(--tmp-surface-subtle);
+  --secondary-foreground: var(--tmp-fg);
+  --muted: var(--tmp-surface-subtle);
+  --muted-foreground: var(--tmp-fg-muted);
+  --accent: var(--tmp-accent-subtle);
+  --accent-foreground: var(--tmp-fg);
+  --destructive: var(--tmp-accent);
+  --border: var(--tmp-border);
+  --input: var(--tmp-border-strong);
+  --ring: var(--tmp-focus);
+  --radius: 0.375rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-sans: var(--tmp-font-sans);
+  --font-mono: var(--tmp-font-mono);
+  --radius-sm: var(--tmp-radius-xs);
+  --radius-md: var(--tmp-radius-sm);
+  --radius-lg: var(--tmp-radius-md);
+}

@@ -1,0 +1,127 @@
+/* Tempo UI — Tokens (Primitive → Semantic → Component, synchronized with tokens.json) */
+:root {
+  color-scheme: light;
+
+  /* 1. Primitives */
+  --tmp-draft-50: #ffffff;
+  --tmp-draft-100: #faf9f6;
+  --tmp-draft-200: #f2f0eb;
+  --tmp-draft-300: #e4e2dd;
+  --tmp-draft-400: #c7c3ba;
+  --tmp-graphite-950: #141416;
+  --tmp-graphite-900: #1c1c1f;
+  --tmp-graphite-850: #252529;
+  --tmp-graphite-800: #303036;
+  --tmp-graphite-600: #52525b;
+  --tmp-graphite-400: #a1a1aa;
+  --tmp-graphite-200: #e4e4e7;
+  --tmp-graphite-50: #f4f4f5;
+
+  --tmp-sienna-700: #a83b18;
+  --tmp-sienna-800: #8a2e11;
+  --tmp-sienna-100: #fbece6;
+  --tmp-sienna-400: #f28b66;
+  --tmp-sienna-300: #f7a688;
+  --tmp-sienna-950: #38180d;
+
+  --tmp-pine-700: #1b5e3a;
+  --tmp-pine-100: #e7f3ec;
+  --tmp-pine-400: #52c488;
+  --tmp-pine-950: #0e291b;
+
+  --tmp-amber-700: #8f4f00;
+  --tmp-amber-100: #fbf0db;
+  --tmp-amber-400: #f0b44a;
+  --tmp-amber-950: #302008;
+
+  --tmp-cobalt-700: #1d4ed8;
+  --tmp-cobalt-100: #e8effd;
+  --tmp-cobalt-400: #7aa8ff;
+  --tmp-cobalt-950: #122145;
+
+  --tmp-scrim-light: rgba(28, 28, 31, 0.48);
+  --tmp-scrim-dark: rgba(10, 10, 12, 0.72);
+
+  /* Typography */
+  --tmp-font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tmp-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --tmp-text-xs: 0.75rem;     /* 12px */
+  --tmp-text-sm: 0.8125rem;   /* 13px */
+  --tmp-text-base: 0.875rem;  /* 14px */
+  --tmp-text-md: 1rem;        /* 16px */
+  --tmp-text-lg: 1.1875rem;   /* 19px */
+  --tmp-text-xl: 1.375rem;    /* 22px */
+
+  /* Spacing & Radii */
+  --tmp-space-1: 4px;
+  --tmp-space-2: 8px;
+  --tmp-space-3: 12px;
+  --tmp-space-4: 16px;
+  --tmp-space-5: 20px;
+  --tmp-space-6: 24px;
+  --tmp-space-7: 32px;
+  --tmp-radius-xs: 3px;
+  --tmp-radius-sm: 6px;
+  --tmp-radius-md: 8px;
+
+  /* 2. Semantic Default (Light — Papier d'atelier) */
+  --tmp-bg: var(--tmp-draft-100);
+  --tmp-surface: var(--tmp-draft-50);
+  --tmp-surface-subtle: var(--tmp-draft-200);
+  --tmp-fg: var(--tmp-graphite-900);
+  --tmp-fg-muted: var(--tmp-graphite-600);
+  --tmp-border: var(--tmp-draft-300);
+  --tmp-border-strong: var(--tmp-draft-400);
+
+  --tmp-accent: var(--tmp-sienna-700);
+  --tmp-accent-hover: var(--tmp-sienna-800);
+  --tmp-accent-subtle: var(--tmp-sienna-100);
+  --tmp-on-accent: var(--tmp-draft-50);
+
+  --tmp-done: var(--tmp-pine-700);
+  --tmp-done-subtle: var(--tmp-pine-100);
+  --tmp-review: var(--tmp-amber-700);
+  --tmp-review-subtle: var(--tmp-amber-100);
+  --tmp-progress: var(--tmp-cobalt-700);
+  --tmp-progress-subtle: var(--tmp-cobalt-100);
+  --tmp-focus: var(--tmp-sienna-700);
+  --tmp-scrim: var(--tmp-scrim-light);
+
+  /* 3. Component */
+  --tmp-max-w: 1400px;
+  --tmp-measure: 68ch;
+  --tmp-control-h: 38px;
+  --tmp-row-py: 9px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --tmp-bg: var(--tmp-graphite-950);
+  --tmp-surface: var(--tmp-graphite-900);
+  --tmp-surface-subtle: var(--tmp-graphite-850);
+  --tmp-fg: var(--tmp-graphite-50);
+  --tmp-fg-muted: var(--tmp-graphite-400);
+  --tmp-border: var(--tmp-graphite-800);
+  --tmp-border-strong: var(--tmp-graphite-600);
+
+  --tmp-accent: var(--tmp-sienna-400);
+  --tmp-accent-hover: var(--tmp-sienna-300);
+  --tmp-accent-subtle: var(--tmp-sienna-950);
+  --tmp-on-accent: var(--tmp-graphite-950);
+
+  --tmp-done: var(--tmp-pine-400);
+  --tmp-done-subtle: var(--tmp-pine-950);
+  --tmp-review: var(--tmp-amber-400);
+  --tmp-review-subtle: var(--tmp-amber-950);
+  --tmp-progress: var(--tmp-cobalt-400);
+  --tmp-progress-subtle: var(--tmp-cobalt-950);
+  --tmp-focus: var(--tmp-sienna-400);
+  --tmp-scrim: var(--tmp-scrim-dark);
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  :root[data-density="compact"] {
+    --tmp-control-h: 32px;
+    --tmp-row-py: 5px;
+  }
+}
