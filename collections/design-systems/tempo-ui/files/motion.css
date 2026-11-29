@@ -1,0 +1,59 @@
+/* Tempo UI — Motion (crisp workflow cadence, zero bounce, reduced-motion compliant) */
+:root {
+  --tmp-dur-fast: 110ms;
+  --tmp-dur-base: 170ms;
+  --tmp-ease-cadence: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tmp-btn,
+.tmp-tab,
+.tmp-task-row,
+.tmp-status-btn,
+.tmp-gantt-bar {
+  transition:
+    background-color var(--tmp-dur-fast) var(--tmp-ease-cadence),
+    border-color var(--tmp-dur-fast) var(--tmp-ease-cadence),
+    color var(--tmp-dur-fast) var(--tmp-ease-cadence);
+}
+
+.tmp-view-panel[data-active="true"] {
+  animation: tmp-fade-in var(--tmp-dur-base) var(--tmp-ease-cadence);
+}
+
+@keyframes tmp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tmp-skel {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.tmp-skeleton {
+  height: 14px;
+  border-radius: var(--tmp-radius-xs);
+  background: var(--tmp-surface-subtle);
+  animation: tmp-skel 1.2s var(--tmp-ease-cadence) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tmp-dur-fast: 0ms;
+    --tmp-dur-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
