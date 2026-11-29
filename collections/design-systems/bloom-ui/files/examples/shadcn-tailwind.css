@@ -1,0 +1,15 @@
+/* Bloom UI — Mapping Tailwind / shadcn/ui */
+@import "../tokens.css";
+:root {
+  --background: var(--blm-bg);
+  --foreground: var(--blm-fg);
+  --card: var(--blm-surface);
+  --card-foreground: var(--blm-fg);
+  --primary: var(--blm-accent);
+  --primary-foreground: var(--blm-on-accent);
+  --muted: var(--blm-surface-subtle);
+  --muted-foreground: var(--blm-fg-muted);
+  --border: var(--blm-border);
+  --ring: var(--blm-focus);
+  --radius: var(--blm-radius);
+}

@@ -42,31 +42,31 @@ Un aperçu pour chaque ressource, une fiche dédiée et les fichiers associés l
 <table>
 <tr>
 <td width="50%" valign="top"><a href="collections/themes/axiom-ui/README.md"><img src="collections/themes/axiom-ui/preview.svg" alt="Aperçu : Axiom UI" width="100%"><br><strong>Axiom UI</strong></a><br>Dashboard React modulaire : KPI, graphiques accessibles, densité et navigation personnalisables.<br><sub>Réutilisable · react · dashboard · typescript</sub></td>
+<td width="50%" valign="top"><a href="collections/design-systems/bloom-ui/README.md"><img src="collections/design-systems/bloom-ui/preview.webp" alt="Aperçu : Bloom UI" width="100%"><br><strong>Bloom UI</strong></a><br>Direction artistique de formation, pédagogie et apprentissage interactif avec rail de programme, exercices vérifiés et carnet de maîtrise.<br><sub>Réutilisable · design-system · education · learning · documentation · pedagogy · accessible</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/forma-ui/README.md"><img src="collections/design-systems/forma-ui/preview.webp" alt="Aperçu : Forma UI" width="100%"><br><strong>Forma UI</strong></a><br>Direction suisse : sites institutionnels, index éditoriaux et centres de ressources.<br><sub>Référence · institutional · editorial · typography · prototype · accessibility</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/gazette-ui/README.md"><img src="collections/design-systems/gazette-ui/preview.webp" alt="Aperçu : Gazette UI" width="100%"><br><strong>Gazette UI</strong></a><br>Design system de presse et lecture longue : bandeau à double filet, Une à colonnes, archives et édition nuit.<br><sub>Réutilisable · editorial · media · blog · typography · tokens · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/lumera-ui/README.md"><img src="collections/design-systems/lumera-ui/preview.svg" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento éditorial : verre chaud, sable et sauge, surfaces accessibles et prototype interactif.<br><sub>Référence · bento · glassmorphism · tokens · editorial</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/monolith-ui/README.md"><img src="collections/design-systems/monolith-ui/preview.webp" alt="Aperçu : Monolith UI" width="100%"><br><strong>Monolith UI</strong></a><br>Design system pour outils développeurs : établi split-pane, diff unifié, console REPL et variables d&#x27;environnement.<br><sub>Réutilisable · devtools · ide · cli · diff · tokens · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/nexora-ui/README.md"><img src="collections/design-systems/nexora-ui/preview.svg" alt="Aperçu : Nexora UI" width="100%"><br><strong>Nexora UI</strong></a><br>Design system ITSM : navigation configurable, tableaux à trois densités, états métier et thèmes clair/sombre.<br><sub>Référence · itsm · tokens · design-system · accessibility</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/opaline-ui/README.md"><img src="collections/design-systems/opaline-ui/preview.webp" alt="Aperçu : Opaline UI" width="100%"><br><strong>Opaline UI</strong></a><br>Direction artistique de commerce premium, catalogues d&#x27;objets et expériences éditoriales luxueuses à grille asymétrique.<br><sub>Réutilisable · design-system · ecommerce · luxury · editorial · catalog · accessible</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/orbit-ui/README.md"><img src="collections/design-systems/orbit-ui/preview.webp" alt="Aperçu : Orbit UI" width="100%"><br><strong>Orbit UI</strong></a><br>Design system d&#x27;orchestration IA : graphe DAG, porte d&#x27;approbation humaine, traces d&#x27;outils et pipelines.<br><sub>Réutilisable · ai-agents · orchestration · pipelines · dag · tokens · accessibility</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/tempo-ui/README.md"><img src="collections/design-systems/tempo-ui/preview.webp" alt="Aperçu : Tempo UI" width="100%"><br><strong>Tempo UI</strong></a><br>Design system de gestion de projets et workflows : liste avec inspecteur, planning Gantt et document de cadrage.<br><sub>Réutilisable · productivity · project-management · planning · collaboration · tokens · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/vector-ui/README.md"><img src="collections/design-systems/vector-ui/preview.svg" alt="Aperçu : Vector UI" width="100%"><br><strong>Vector UI</strong></a><br>Supervision et cybersécurité : carte topologique centrale, panneaux de télémétrie ancrés, rail temporel, états codés forme + couleur. Thème sombre par défaut, clair secondaire.<br><sub>Référence · design-system · tokens · supervision · cybersec · monitoring · topology · accessibility</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/velora-ui/README.md"><img src="collections/design-systems/velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
-<td width="50%" valign="top"><a href="collections/components/glassy-otp/README.md"><img src="collections/components/glassy-otp/preview.webp" alt="Aperçu : Glassy OTP" width="100%"><br><strong>Glassy OTP</strong></a><br>Composant OTP animé en verre fumé, saisie à quatre chiffres et validation lumineuse.<br><sub>Référence · react · otp · motion · glassmorphism</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="collections/components/glassy-otp/README.md"><img src="collections/components/glassy-otp/preview.webp" alt="Aperçu : Glassy OTP" width="100%"><br><strong>Glassy OTP</strong></a><br>Composant OTP animé en verre fumé, saisie à quatre chiffres et validation lumineuse.<br><sub>Référence · react · otp · motion · glassmorphism</sub></td>
 <td width="50%" valign="top"><a href="collections/assets/loup-cyberpunk/README.md"><img src="collections/assets/loup-cyberpunk/preview.jpg" alt="Aperçu : Loup cyberpunk" width="100%"><br><strong>Loup cyberpunk</strong></a><br>Illustration de loup cyberpunk, atmosphère Matrix et code vert.<br><sub>Référence · avatar · cyberpunk · illustration · matrix</sub></td>
-<td width="50%"></td>
 </tr>
 </table>
 <!-- gallery:end -->
