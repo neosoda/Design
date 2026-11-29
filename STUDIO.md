@@ -14,7 +14,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Vector | Supervision, cyber | Panneaux de télémétrie, carte topologique, chronologie | Vague 1 livrée (prototype testé Chromium, AA ≥ 4,5:1, recette dans files/QA.md) |
 | Opaline | Commerce premium | Photographie de produit, asymétrie, matière | Validé (93/100, Rams 28/30, Vague 2) |
 | Tempo | Collaboration | Liste, planning, document de travail | Validé (92/100, Rams 29/30, recette Chromium & WebP) |
-| Meridian | Finance | Chiffres alignés, journal et allocation | À construire |
+| Meridian | Finance | Chiffres alignés, journal et allocation | Validé (92/100, Rams 27/30, Vague 2) |
 | Bloom | Formation | Leçons, progression et exercices | Validé (94/100, Rams 28/30, Vague 2) |
 | Monolith | Outils développeurs | Console, inspecteur, diff | En cours (Vague 1) |
 | Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | Validé (Vague 2) |
