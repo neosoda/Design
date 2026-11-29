@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian UI — Finance, Comptabilité &amp; Décision</title>
+  <style>
+/* MERIDIAN:INLINE:START */
+/* Meridian UI — Tokens (Papier Comptable & Pupitre Nocturne) */
+:root {
+  --mer-bg: #F5F6F4;
+  --mer-surface: #FFFFFF;
+  --mer-surface-subtle: #E9ECEA;
+  --mer-fg: #11181C;
+  --mer-fg-muted: #475259;
+  --mer-accent: #14453D;
+  --mer-accent-hover: #0E322C;
+  --mer-accent-subtle: #E2EEEB;
+  --mer-on-accent: #FFFFFF;
+  --mer-pos: #14532D;
+  --mer-neg: #991B1B;
+  --mer-border: #CCD3CF;
+  --mer-border-strong: #1F292E;
+  --mer-focus: #14453D;
+
+  --mer-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mer-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --mer-text-display: clamp(1.6rem, 2.5vw, 2.2rem);
+  --mer-text-lg: 1.25rem;
+  --mer-text-base: 0.9375rem;
+  --mer-text-sm: 0.875rem;
+  --mer-text-xs: 0.8125rem;
+
+  --mer-max-w: 1280px;
+  --mer-radius: 2px;
+  --mer-control-h: 38px;
+  --mer-space-4: 16px;
+  --mer-space-5: 24px;
+  --mer-space-6: 32px;
+}
+
+[data-theme="dark"] {
+  --mer-bg: #0F1416;
+  --mer-surface: #161D20;
+  --mer-surface-subtle: #1E272B;
+  --mer-fg: #EDF2F4;
+  --mer-fg-muted: #B2BFC6;
+  --mer-accent: #6FD4B8;
+  --mer-accent-hover: #8FE0C9;
+  --mer-accent-subtle: #17302A;
+  --mer-on-accent: #0F1416;
+  --mer-pos: #6EE7A0;
+  --mer-neg: #F28B82;
+  --mer-border: #2B373D;
+  --mer-border-strong: #788991;
+  --mer-focus: #6FD4B8;
+}
+
+
+/* Meridian UI — Components (Ledger Strip, Tabular Accounting Table, Allocation & Scenario Simulator) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font-family: var(--mer-font-sans); font-size: var(--mer-text-base); line-height: 1.55; background: var(--mer-bg); color: var(--mer-fg); -webkit-font-smoothing: antialiased; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+[hidden] { display: none !important; }
+::selection { background: var(--mer-accent); color: var(--mer-on-accent); }
+a { color: var(--mer-accent); text-underline-offset: 0.2em; }
+button, input, select { font: inherit; color: inherit; border-radius: var(--mer-radius); }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mer-focus); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+
+.mer-mono { font-family: var(--mer-font-mono); font-variant-numeric: tabular-nums; }
+.mer-muted { color: var(--mer-fg-muted); }
+.mer-pos { color: var(--mer-pos); font-weight: 600; }
+.mer-neg { color: var(--mer-neg); font-weight: 600; }
+.mer-skip { position: absolute; inset: 8px auto auto 8px; transform: translateY(-240%); background: var(--mer-accent); color: var(--mer-on-accent); padding: 10px 14px; font-weight: 600; text-decoration: none; z-index: 60; }
+.mer-skip:focus { transform: translateY(0); }
+.mer-shell { max-width: var(--mer-max-w); margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); width: 100%; min-width: 0; }
+.mer-main > section { min-width: 0; }
+
+/* Ledger Header */
+.mer-header { border-bottom: 2px solid var(--mer-border-strong); background: var(--mer-surface); }
+.mer-header-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-block: 12px; }
+.mer-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--mer-fg); font-weight: 700; }
+.mer-brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+.mer-period-group { display: inline-flex; gap: 6px; justify-self: end; }
+.mer-nav-bar { border-top: 1px solid var(--mer-border); padding-block: 8px; }
+.mer-tablist { display: flex; flex-wrap: wrap; gap: 8px; }
+.mer-tab { min-height: var(--mer-control-h); padding: 6px 14px; background: transparent; border: 1px solid transparent; font-size: var(--mer-text-sm); font-weight: 600; color: var(--mer-fg-muted); }
+.mer-tab:hover:not([aria-selected="true"]) { color: var(--mer-fg); border-color: var(--mer-border); }
+.mer-tab[aria-selected="true"] { background: var(--mer-accent); color: var(--mer-on-accent); border-color: var(--mer-accent); }
+
+.mer-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--mer-control-h); padding: 6px 12px; border: 1px solid var(--mer-border-strong); background: var(--mer-surface); color: var(--mer-fg); font-size: var(--mer-text-sm); font-weight: 600; }
+.mer-btn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--mer-surface-subtle); }
+.mer-btn[aria-pressed="true"] { background: var(--mer-accent); color: var(--mer-on-accent); border-color: var(--mer-accent); }
+
+.mer-main { padding-block: var(--mer-space-6); }
+.mer-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: var(--mer-space-5); }
+.mer-h1 { font-size: var(--mer-text-display); line-height: 1.15; letter-spacing: -0.02em; }
+
+/* Ruled 3-Column KPI Strip (No rounded SaaS bento cards) */
+.mer-kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--mer-border-strong); background: var(--mer-surface); margin-bottom: var(--mer-space-6); }
+.mer-kpi-cell { min-width: 0; padding: 16px 20px; border-right: 1px solid var(--mer-border); display: grid; gap: 4px; }
+.mer-kpi-cell:last-child { border-right: 0; }
+.mer-kpi-val { font-family: var(--mer-font-mono); font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Surface 1: Accounting Ledger Table */
+.mer-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.mer-filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.mer-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--mer-border-strong); background: var(--mer-surface); }
+.mer-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.mer-table th, .mer-table td { padding: 11px 14px; border-bottom: 1px solid var(--mer-border); text-align: left; }
+.mer-table th { background: var(--mer-surface-subtle); font-size: var(--mer-text-xs); text-transform: none; color: var(--mer-fg-muted); border-bottom: 2px solid var(--mer-border-strong); }
+.mer-table th.num, .mer-table td.num { text-align: right; font-family: var(--mer-font-mono); font-variant-numeric: tabular-nums; }
+.mer-table tfoot td { border-top: 2px solid var(--mer-border-strong); border-bottom: 0; font-weight: 700; background: var(--mer-surface-subtle); }
+
+/* Surface 2: Allocation */
+.mer-alloc-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--mer-space-6); align-items: start; }
+.mer-panel { min-width: 0; border: 1px solid var(--mer-border-strong); background: var(--mer-surface); padding: var(--mer-space-5); display: grid; gap: 16px; }
+.mer-bar-svg { display: block; width: 100%; height: 28px; }
+.mer-alloc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; padding-block: 10px; border-bottom: 1px solid var(--mer-border); }
+
+/* Surface 3: Decision Simulator */
+.mer-sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--mer-space-6); align-items: start; }
+.mer-field { display: grid; gap: 6px; }
+.mer-field label { font-size: var(--mer-text-sm); font-weight: 600; }
+.mer-range { width: 100%; accent-color: var(--mer-accent); }
+.mer-chart-frame { border: 1px solid var(--mer-border); background: var(--mer-bg); padding: 14px; }
+.mer-chart-frame svg { display: block; width: 100%; height: 180px; }
+
+.mer-footer { border-top: 2px solid var(--mer-border-strong); padding-block: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--mer-text-sm); color: var(--mer-fg-muted); }
+
+@media (max-width: 960px), (pointer: coarse) {
+  .mer-btn, .mer-tab { min-height: 44px; }
+}
+@media (max-width: 860px) {
+  .mer-header-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .mer-brand { grid-column: 1; grid-row: 1; }
+  #toggle-theme { grid-column: 2; grid-row: 1; justify-self: end; }
+  .mer-period-group { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .mer-kpi-strip { grid-template-columns: minmax(0, 1fr); }
+  .mer-kpi-cell { border-right: 0; border-bottom: 1px solid var(--mer-border); }
+  .mer-kpi-cell:last-child { border-bottom: 0; }
+  .mer-alloc-grid, .mer-sim-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .mer-tablist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mer-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--mer-border); }
+}
+
+
+/* Meridian UI — Motion (crisp ledger transitions) */
+:root { --mer-dur: 120ms; --mer-ease: cubic-bezier(0.2, 0, 0, 1); }
+.mer-btn, .mer-tab {
+  transition: background-color var(--mer-dur) var(--mer-ease), color var(--mer-dur) var(--mer-ease), border-color var(--mer-dur) var(--mer-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --mer-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* MERIDIAN:INLINE:END */
+  </style>
+</head>
+<body>
+  <a class="mer-skip" href="#main-meridian">Aller au grand livre</a>
+
+  <header class="mer-header">
+    <div class="mer-shell mer-header-top">
+      <a class="mer-brand" href="#main-meridian">
+        <svg class="mer-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" stroke="var(--mer-border-strong)" stroke-width="2.5"/>
+          <path d="M14 44L24 28l10 8 16-18" stroke="var(--mer-accent)" stroke-width="3" stroke-linecap="square"/>
+          <line x1="14" y1="48" x2="50" y2="48" stroke="var(--mer-border-strong)" stroke-width="2"/>
+        </svg>
+        <span>Meridian — Exercice fictif 2026</span>
+      </a>
+      <div class="mer-period-group" role="group" aria-label="Période comptable">
+        <button type="button" class="mer-btn" data-period="q4" aria-pressed="true">T4 2026</button>
+        <button type="button" class="mer-btn" data-period="fy" aria-pressed="false">Année 2026</button>
+      </div>
+      <button type="button" class="mer-btn" id="toggle-theme" aria-pressed="false">Pupitre nocturne</button>
+    </div>
+    <nav class="mer-shell mer-nav-bar" aria-label="Vues financières">
+      <div class="mer-tablist" role="tablist" aria-label="Cahiers Meridian">
+        <button type="button" class="mer-tab" role="tab" id="tab-ledger" aria-selected="true" tabindex="0" aria-controls="panel-ledger" data-surface="ledger">Grand livre</button>
+        <button type="button" class="mer-tab" role="tab" id="tab-alloc" aria-selected="false" tabindex="-1" aria-controls="panel-alloc" data-surface="alloc">Allocation</button>
+        <button type="button" class="mer-tab" role="tab" id="tab-sim" aria-selected="false" tabindex="-1" aria-controls="panel-sim" data-surface="sim">Simulateur</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mer-shell mer-main" id="main-meridian" tabindex="-1">
+    <!-- SURFACE 1 : SYNTHÈSE & GRAND LIVRE -->
+    <section id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger">
+      <div class="mer-head-row">
+        <div>
+          <p class="mer-mono mer-muted" id="period-subtitle">Périmètre T4 2026 (données fictives en EUR)</p>
+          <h1 class="mer-h1">Synthèse de trésorerie &amp; grand livre</h1>
+        </div>
+      </div>
+
+      <div class="mer-kpi-strip" role="region" aria-label="Indicateurs financiers clés">
+        <div class="mer-kpi-cell">
+          <span class="mer-muted">Trésorerie nette</span>
+          <span class="mer-kpi-val" id="kpi-cash">418 200 €</span>
+          <span class="mer-mono mer-pos" id="kpi-cash-delta">+12,4 %</span>
+        </div>
+        <div class="mer-kpi-cell">
+          <span class="mer-muted">Résultat d'exploitation</span>
+          <span class="mer-kpi-val" id="kpi-ebit">94 600 €</span>
+          <span class="mer-mono mer-pos" id="kpi-ebit-delta">+6,1 %</span>
+        </div>
+        <div class="mer-kpi-cell">
+          <span class="mer-muted">Marge opérationnelle</span>
+          <span class="mer-kpi-val" id="kpi-margin">22,6 %</span>
+          <span class="mer-mono mer-muted">Objectif 20,0 %</span>
+        </div>
+      </div>
+
+      <div class="mer-toolbar">
+        <div class="mer-filter-group" role="group" aria-label="Filtrer les écritures">
+          <button type="button" class="mer-btn" data-cat="all" aria-pressed="true">Toutes (5)</button>
+          <button type="button" class="mer-btn" data-cat="Revenu" aria-pressed="false">Revenus</button>
+          <button type="button" class="mer-btn" data-cat="Charge" aria-pressed="false">Charges</button>
+        </div>
+        <span class="mer-mono mer-muted" id="ledger-status" role="status" aria-live="polite">5 écritures affichées</span>
+      </div>
+
+      <div class="mer-table-wrap">
+        <table class="mer-table">
+          <thead>
+            <tr>
+              <th>Compte</th>
+              <th>Libellé de l'écriture</th>
+              <th>Nature</th>
+              <th class="num">Débit</th>
+              <th class="num">Crédit</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body">
+            <tr data-row-cat="Revenu"><td class="mer-mono">706100</td><td>Prestations conseil T4</td><td>Revenu</td><td class="num">—</td><td class="num mer-pos">245 000 €</td></tr>
+            <tr data-row-cat="Revenu"><td class="mer-mono">706200</td><td>Licences annuelles</td><td>Revenu</td><td class="num">—</td><td class="num mer-pos">173 200 €</td></tr>
+            <tr data-row-cat="Charge"><td class="mer-mono">641000</td><td>Masse salariale brute</td><td>Charge</td><td class="num mer-neg">212 400 €</td><td class="num">—</td></tr>
+            <tr data-row-cat="Charge"><td class="mer-mono">613200</td><td>Loyers et locaux</td><td>Charge</td><td class="num mer-neg">64 800 €</td><td class="num">—</td></tr>
+            <tr data-row-cat="Charge"><td class="mer-mono">622600</td><td>Audit et commissariat</td><td>Charge</td><td class="num mer-neg">46 400 €</td><td class="num">—</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Totaux des écritures affichées</td>
+              <td class="num" id="tot-debit">323 600 €</td>
+              <td class="num" id="tot-credit">418 200 €</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SURFACE 2 : ALLOCATION -->
+    <section id="panel-alloc" role="tabpanel" aria-labelledby="tab-alloc" hidden>
+      <div class="mer-alloc-grid">
+        <div class="mer-panel">
+          <h2 class="mer-h1">Allocation des ressources</h2>
+          <p class="mer-muted">Répartition budgétaire fictive sur l'exercice en cours.</p>
+          <svg class="mer-bar-svg" viewBox="0 0 400 28" preserveAspectRatio="none" aria-label="Barre de répartition : 52 % Personnel, 28 % Infrastructure, 20 % Réserve">
+            <rect x="0" y="0" width="208" height="28" fill="var(--mer-accent)"/>
+            <rect x="210" y="0" width="110" height="28" fill="var(--mer-border-strong)"/>
+            <rect x="322" y="0" width="78" height="28" fill="var(--mer-fg-muted)"/>
+          </svg>
+          <div>
+            <div class="mer-alloc-row"><strong>Équipes &amp; R&amp;D</strong><span class="mer-mono">52 %</span><span class="mer-mono">212 400 €</span></div>
+            <div class="mer-alloc-row"><strong>Locaux &amp; exploitation</strong><span class="mer-mono">28 %</span><span class="mer-mono">111 200 €</span></div>
+            <div class="mer-alloc-row"><strong>Réserve de trésorerie</strong><span class="mer-mono">20 %</span><span class="mer-mono">94 600 €</span></div>
+          </div>
+        </div>
+        <div class="mer-panel">
+          <h3>Notes de contrôle</h3>
+          <p class="mer-muted">La réserve de trésorerie couvre 4,2 mois de charges fixes sans recours au crédit court terme.</p>
+          <p class="mer-muted">L'écart budgétaire sur les charges de structure reste inférieur à 1,5 %.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURFACE 3 : SIMULATEUR DÉCISIONNEL -->
+    <section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+      <div class="mer-sim-grid">
+        <div class="mer-panel">
+          <h2 class="mer-h1">Simulateur de trajectoire</h2>
+          <div class="mer-field">
+            <label for="sim-growth">Croissance trimestrielle des revenus : <span class="mer-mono" id="val-growth">+8 %</span></label>
+            <input class="mer-range" id="sim-growth" type="range" min="0" max="25" value="8">
+          </div>
+          <div class="mer-field">
+            <label for="sim-cost">Maîtrise des charges : <span class="mer-mono" id="val-cost">-3 %</span></label>
+            <input class="mer-range" id="sim-cost" type="range" min="0" max="15" value="3">
+          </div>
+          <p class="mer-mono" id="sim-summary" role="status" aria-live="polite">Résultat projeté à 4 trimestres : 149 240 €</p>
+        </div>
+        <div class="mer-panel">
+          <h3>Projection à 4 trimestres (fictive)</h3>
+          <div class="mer-chart-frame">
+            <svg viewBox="0 0 360 160" aria-label="Courbe de projection trimestrielle">
+              <line x1="20" y1="140" x2="340" y2="140" stroke="var(--mer-border-strong)" stroke-width="1.5"/>
+              <polyline id="sim-line" fill="none" stroke="var(--mer-accent)" stroke-width="3" points="20,120 126,102 232,82 340,60"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mer-shell mer-footer">
+    <span>Meridian UI — Finance, comptabilité &amp; décision (données fictives)</span>
+    <a href="#main-meridian">Haut de page</a>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const tabs = [...document.querySelectorAll('[role="tab"][data-surface]')];
+      const panels = {
+        ledger: document.getElementById('panel-ledger'),
+        alloc: document.getElementById('panel-alloc'),
+        sim: document.getElementById('panel-sim')
+      };
+      function switchSurface(t, focusTab) {
+        tabs.forEach(tab => {
+          const a = tab.dataset.surface === t;
+          tab.setAttribute('aria-selected', String(a));
+          tab.setAttribute('tabindex', a ? '0' : '-1');
+          if (a && focusTab) tab.focus();
+        });
+        Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== t; });
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchSurface(tab.dataset.surface, false));
+        tab.addEventListener('keydown', e => {
+          let n = null;
+          if (e.key === 'ArrowRight') n = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') n = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') n = 0;
+          else if (e.key === 'End') n = tabs.length - 1;
+          if (n !== null) { e.preventDefault(); switchSurface(tabs[n].dataset.surface, true); }
+        });
+      });
+
+      document.getElementById('toggle-theme').addEventListener('click', e => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        e.currentTarget.setAttribute('aria-pressed', String(next === 'dark'));
+        e.currentTarget.textContent = next === 'dark' ? 'Pupitre clair' : 'Pupitre nocturne';
+      });
+
+      const PERIODS = {
+        q4: { sub: 'Périmètre T4 2026 (données fictives en EUR)', cash: '418 200 €', ebit: '94 600 €', margin: '22,6 %' },
+        fy: { sub: 'Périmètre Année 2026 (données fictives en EUR)', cash: '1 642 000 €', ebit: '382 400 €', margin: '23,3 %' }
+      };
+      document.querySelectorAll('[data-period]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          const d = PERIODS[btn.dataset.period];
+          document.getElementById('period-subtitle').textContent = d.sub;
+          document.getElementById('kpi-cash').textContent = d.cash;
+          document.getElementById('kpi-ebit').textContent = d.ebit;
+          document.getElementById('kpi-margin').textContent = d.margin;
+        });
+      });
+
+      const rows = [...document.querySelectorAll('#ledger-body tr')];
+      const debits = [0, 0, 212400, 64800, 46400];
+      const credits = [245000, 173200, 0, 0, 0];
+      const fmt = n => n.toLocaleString('fr-FR') + ' €';
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          const cat = btn.dataset.cat;
+          let count = 0, dSum = 0, cSum = 0;
+          rows.forEach((r, i) => {
+            const show = cat === 'all' || r.dataset.rowCat === cat;
+            r.hidden = !show;
+            if (show) { count++; dSum += debits[i]; cSum += credits[i]; }
+          });
+          document.getElementById('ledger-status').textContent = count === 1 ? '1 écriture affichée' : `${count} écritures affichées`;
+          document.getElementById('tot-debit').textContent = fmt(dSum);
+          document.getElementById('tot-credit').textContent = fmt(cSum);
+        });
+      });
+
+      const gIn = document.getElementById('sim-growth');
+      const cIn = document.getElementById('sim-cost');
+      function updateSim() {
+        const g = Number(gIn.value), c = Number(cIn.value);
+        document.getElementById('val-growth').textContent = `+${g} %`;
+        document.getElementById('val-cost').textContent = `-${c} %`;
+        const proj = Math.round(94600 * (1 + g / 100) * (1 + c / 100) * 1.42);
+        document.getElementById('sim-summary').textContent = `Résultat projeté à 4 trimestres : ${proj.toLocaleString('fr-FR')} €`;
+        const yEnd = Math.max(20, 120 - Math.round((g + c) * 2.4));
+        const y2 = Math.round((120 + yEnd) / 2 + 8);
+        const y3 = Math.round((y2 + yEnd) / 2);
+        document.getElementById('sim-line').setAttribute('points', `20,120 126,${y2} 232,${y3} 340,${yEnd}`);
+      }
+      gIn.addEventListener('input', updateSim);
+      cIn.addEventListener('input', updateSim);
+    })();
+  </script>
+</body>
+</html>

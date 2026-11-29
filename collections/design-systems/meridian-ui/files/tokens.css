@@ -1,0 +1,50 @@
+/* Meridian UI — Tokens (Papier Comptable & Pupitre Nocturne) */
+:root {
+  --mer-bg: #F5F6F4;
+  --mer-surface: #FFFFFF;
+  --mer-surface-subtle: #E9ECEA;
+  --mer-fg: #11181C;
+  --mer-fg-muted: #475259;
+  --mer-accent: #14453D;
+  --mer-accent-hover: #0E322C;
+  --mer-accent-subtle: #E2EEEB;
+  --mer-on-accent: #FFFFFF;
+  --mer-pos: #14532D;
+  --mer-neg: #991B1B;
+  --mer-border: #CCD3CF;
+  --mer-border-strong: #1F292E;
+  --mer-focus: #14453D;
+
+  --mer-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mer-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --mer-text-display: clamp(1.6rem, 2.5vw, 2.2rem);
+  --mer-text-lg: 1.25rem;
+  --mer-text-base: 0.9375rem;
+  --mer-text-sm: 0.875rem;
+  --mer-text-xs: 0.8125rem;
+
+  --mer-max-w: 1280px;
+  --mer-radius: 2px;
+  --mer-control-h: 38px;
+  --mer-space-4: 16px;
+  --mer-space-5: 24px;
+  --mer-space-6: 32px;
+}
+
+[data-theme="dark"] {
+  --mer-bg: #0F1416;
+  --mer-surface: #161D20;
+  --mer-surface-subtle: #1E272B;
+  --mer-fg: #EDF2F4;
+  --mer-fg-muted: #B2BFC6;
+  --mer-accent: #6FD4B8;
+  --mer-accent-hover: #8FE0C9;
+  --mer-accent-subtle: #17302A;
+  --mer-on-accent: #0F1416;
+  --mer-pos: #6EE7A0;
+  --mer-neg: #F28B82;
+  --mer-border: #2B373D;
+  --mer-border-strong: #788991;
+  --mer-focus: #6FD4B8;
+}
