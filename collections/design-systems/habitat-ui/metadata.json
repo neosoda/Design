@@ -1,0 +1,11 @@
+{
+  "title": "Habitat UI",
+  "description": "Direction artistique domotique et objets connectés : commandes tactiles par pièce, thermostat pas-à-pas, scènes et suivi énergétique.",
+  "tags": ["design-system", "smart-home", "iot", "controls", "hardware", "accessible"],
+  "source": "Original — Design Studio (Wave 3)",
+  "license": "MIT",
+  "usage": "reusable",
+  "preview": "preview.webp",
+  "wave": 3,
+  "status": "validated"
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habitat UI — Domotique &amp; Commandes contextuelles</title>
+  <style>
+/* HABITAT:INLINE:START */
+/* Habitat UI — Tokens (Plâtre Mat & Veille Nocturne) */
+:root {
+  --hab-bg: #F4F1EC;
+  --hab-surface: #FFFFFF;
+  --hab-surface-subtle: #E8E3DA;
+  --hab-fg: #1C1917;
+  --hab-fg-muted: #575049;
+  --hab-accent: #9A3412;
+  --hab-accent-hover: #7C2D12;
+  --hab-accent-subtle: #FDECE4;
+  --hab-on-accent: #FFFFFF;
+  --hab-border: #D6CFC4;
+  --hab-border-strong: #292524;
+  --hab-focus: #9A3412;
+
+  --hab-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hab-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --hab-text-display: clamp(1.65rem, 2.8vw, 2.3rem);
+  --hab-text-lg: 1.2rem;
+  --hab-text-base: 1rem;
+  --hab-text-sm: 0.875rem;
+  --hab-text-xs: 0.8125rem;
+
+  --hab-max-w: 1200px;
+  --hab-radius: 10px;
+  --hab-control-h: 44px;
+  --hab-space-4: 16px;
+  --hab-space-5: 24px;
+  --hab-space-6: 32px;
+}
+
+[data-theme="dark"] {
+  --hab-bg: #141210;
+  --hab-surface: #1E1B18;
+  --hab-surface-subtle: #282420;
+  --hab-fg: #F5F2ED;
+  --hab-fg-muted: #C2B9AF;
+  --hab-accent: #FDBA74;
+  --hab-accent-hover: #FED7AA;
+  --hab-accent-subtle: #332318;
+  --hab-on-accent: #141210;
+  --hab-border: #36312C;
+  --hab-border-strong: #857C72;
+  --hab-focus: #FDBA74;
+}
+
+
+/* Habitat UI — Components (Wall Switch Matrix, Stepper Thermostat, Contextual Scenes & Energy) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font-family: var(--hab-font-sans); font-size: var(--hab-text-base); line-height: 1.55; background: var(--hab-bg); color: var(--hab-fg); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+::selection { background: var(--hab-accent); color: var(--hab-on-accent); }
+a { color: var(--hab-accent); text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; border-radius: var(--hab-radius); }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--hab-focus); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+
+.hab-mono { font-family: var(--hab-font-mono); font-size: var(--hab-text-xs); font-variant-numeric: tabular-nums; }
+.hab-muted { color: var(--hab-fg-muted); }
+.hab-skip { position: absolute; inset: 8px auto auto 8px; transform: translateY(-240%); background: var(--hab-accent); color: var(--hab-on-accent); padding: 10px 14px; font-weight: 600; text-decoration: none; z-index: 60; }
+.hab-skip:focus { transform: translateY(0); }
+.hab-shell { max-width: var(--hab-max-w); margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); width: 100%; min-width: 0; }
+.hab-main > section { min-width: 0; }
+
+/* Domestic Console Header */
+.hab-header { border-bottom: 1px solid var(--hab-border-strong); background: var(--hab-surface); }
+.hab-header-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-block: 12px; }
+.hab-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--hab-fg); font-weight: 700; }
+.hab-brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
+.hab-scene-badge { justify-self: center; padding: 6px 12px; border: 1px solid var(--hab-border); background: var(--hab-bg); font-family: var(--hab-font-mono); font-size: var(--hab-text-xs); border-radius: var(--hab-radius); }
+.hab-nav-bar { border-top: 1px solid var(--hab-border); padding-block: 8px; }
+.hab-tablist { display: flex; flex-wrap: wrap; gap: 8px; }
+.hab-tab { min-height: var(--hab-control-h); padding: 6px 16px; background: transparent; border: 1px solid transparent; font-size: var(--hab-text-sm); font-weight: 600; color: var(--hab-fg-muted); }
+.hab-tab:hover:not([aria-selected="true"]) { color: var(--hab-fg); border-color: var(--hab-border); }
+.hab-tab[aria-selected="true"] { background: var(--hab-accent); color: var(--hab-on-accent); border-color: var(--hab-accent); }
+
+.hab-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hab-control-h); padding: 6px 14px; border: 1px solid var(--hab-border-strong); background: var(--hab-surface); color: var(--hab-fg); font-size: var(--hab-text-sm); font-weight: 600; }
+.hab-btn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--hab-surface-subtle); }
+.hab-btn[aria-pressed="true"] { background: var(--hab-accent); color: var(--hab-on-accent); border-color: var(--hab-accent); }
+
+.hab-main { padding-block: var(--hab-space-6); }
+.hab-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: var(--hab-space-5); }
+.hab-h1 { font-size: var(--hab-text-display); line-height: 1.15; letter-spacing: -0.02em; }
+.hab-room-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Surface 1: Thermostat (1fr) + Wall Switch Matrix (1.4fr) */
+.hab-console-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--hab-space-5); align-items: start; }
+.hab-thermostat { min-width: 0; border: 1px solid var(--hab-border-strong); border-radius: var(--hab-radius); background: var(--hab-surface); padding: var(--hab-space-5); display: grid; gap: 16px; }
+.hab-temp-readout { font-family: var(--hab-font-mono); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.hab-stepper { display: flex; align-items: center; gap: 12px; }
+.hab-step-btn { min-width: 48px; min-height: 48px; border: 1px solid var(--hab-border-strong); background: var(--hab-bg); font-size: 1.25rem; font-weight: 700; }
+.hab-step-btn:hover:not(:disabled) { background: var(--hab-surface-subtle); }
+.hab-step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.hab-switches-grid { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hab-switch-card { min-width: 0; text-align: left; padding: 16px; border: 1px solid var(--hab-border-strong); border-left: 5px solid var(--hab-border); background: var(--hab-surface); display: grid; gap: 8px; min-height: 104px; align-content: space-between; }
+.hab-switch-card[aria-pressed="true"] { background: var(--hab-accent-subtle); border-color: var(--hab-accent); border-left-width: 5px; }
+.hab-switch-card:disabled { opacity: 0.65; cursor: not-allowed; border-style: dashed; background: var(--hab-surface-subtle); }
+.hab-switch-state { font-family: var(--hab-font-mono); font-size: var(--hab-text-xs); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.hab-switch-state::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; display: inline-block; flex-shrink: 0; }
+.hab-switch-card[aria-pressed="true"] .hab-switch-state { color: var(--hab-accent); }
+.hab-switch-card[aria-pressed="true"] .hab-switch-state::before { background: currentColor; }
+
+/* Surface 2: Contextual Scenes */
+.hab-scenes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hab-space-5); margin-top: var(--hab-space-4); }
+.hab-scene-btn { min-width: 0; text-align: left; padding: var(--hab-space-5); border: 1px solid var(--hab-border-strong); background: var(--hab-surface); display: grid; gap: 8px; align-content: start; }
+.hab-scene-btn[aria-pressed="true"] { background: var(--hab-accent); color: var(--hab-on-accent); border-color: var(--hab-accent); }
+.hab-notice { margin-top: var(--hab-space-4); padding: 12px 16px; border-left: 3px solid var(--hab-accent); background: var(--hab-surface); border-top: 1px solid var(--hab-border); border-right: 1px solid var(--hab-border); border-bottom: 1px solid var(--hab-border); }
+
+/* Surface 3: Energy & Journal */
+.hab-energy-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--hab-space-5); margin-top: var(--hab-space-4); align-items: start; }
+.hab-panel { min-width: 0; border: 1px solid var(--hab-border-strong); border-radius: var(--hab-radius); background: var(--hab-surface); padding: var(--hab-space-5); display: grid; gap: 14px; }
+.hab-bars-svg { display: block; width: 100%; height: 160px; }
+.hab-log-row { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--hab-border); font-size: var(--hab-text-sm); }
+
+.hab-footer { border-top: 1px solid var(--hab-border-strong); padding-block: 16px; margin-top: var(--hab-space-5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--hab-text-sm); color: var(--hab-fg-muted); }
+
+@media (max-width: 860px) {
+  .hab-header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .hab-brand { grid-column: 1; grid-row: 1; }
+  #toggle-theme { grid-column: 2; grid-row: 1; justify-self: end; }
+  .hab-scene-badge { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .hab-console-grid, .hab-scenes-grid, .hab-energy-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .hab-tablist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hab-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--hab-border); }
+  .hab-room-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .hab-switches-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Habitat UI — Motion (tactile hardware switch transitions) */
+:root { --hab-dur: 130ms; --hab-ease: cubic-bezier(0.2, 0, 0, 1); }
+.hab-btn, .hab-tab, .hab-switch-card, .hab-scene-btn {
+  transition: background-color var(--hab-dur) var(--hab-ease), color var(--hab-dur) var(--hab-ease), border-color var(--hab-dur) var(--hab-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --hab-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* HABITAT:INLINE:END */
+  </style>
+</head>
+<body>
+  <a class="hab-skip" href="#main-habitat">Aller aux commandes de la maison</a>
+
+  <header class="hab-header">
+    <div class="hab-shell hab-header-inner">
+      <a class="hab-brand" href="#main-habitat">
+        <svg class="hab-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="10" stroke="var(--hab-border-strong)" stroke-width="2.5"/>
+          <path d="M16 34L32 20l16 14v14H16V34z" stroke="var(--hab-border-strong)" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="37" r="5" fill="var(--hab-accent)"/>
+        </svg>
+        <span>Habitat — Maison fictive</span>
+      </a>
+      <span class="hab-scene-badge" id="active-scene-badge">Scène : Matin</span>
+      <button type="button" class="hab-btn" id="toggle-theme" aria-pressed="false">Veille nocturne</button>
+    </div>
+    <nav class="hab-shell hab-nav-bar" aria-label="Pilotage domestique">
+      <div class="hab-tablist" role="tablist" aria-label="Vues Habitat">
+        <button type="button" class="hab-tab" role="tab" id="tab-pieces" aria-selected="true" tabindex="0" aria-controls="panel-pieces" data-surface="pieces">Pièces</button>
+        <button type="button" class="hab-tab" role="tab" id="tab-scenes" aria-selected="false" tabindex="-1" aria-controls="panel-scenes" data-surface="scenes">Scènes (3)</button>
+        <button type="button" class="hab-tab" role="tab" id="tab-energie" aria-selected="false" tabindex="-1" aria-controls="panel-energie" data-surface="energie">Énergie</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hab-shell hab-main" id="main-habitat" tabindex="-1">
+    <!-- SURFACE 1 : PIÈCES & COMMANDES IMMÉDIATES -->
+    <section id="panel-pieces" role="tabpanel" aria-labelledby="tab-pieces">
+      <div class="hab-head-row">
+        <div>
+          <p class="hab-mono hab-muted" id="devices-summary" role="status" aria-live="polite">2 appareils actifs — 420 W estimés</p>
+          <h1 class="hab-h1">Commandes par pièce</h1>
+        </div>
+        <div class="hab-room-bar" role="group" aria-label="Filtrer par pièce">
+          <button type="button" class="hab-btn" data-room="all" aria-pressed="true">Toutes (5)</button>
+          <button type="button" class="hab-btn" data-room="Salon" aria-pressed="false">Salon</button>
+          <button type="button" class="hab-btn" data-room="Cuisine" aria-pressed="false">Cuisine</button>
+          <button type="button" class="hab-btn" data-room="Atelier" aria-pressed="false">Atelier</button>
+        </div>
+      </div>
+
+      <div class="hab-console-grid">
+        <article class="hab-thermostat" aria-labelledby="thermo-title">
+          <p class="hab-mono hab-muted" id="thermo-title">Consigne thermique — Pièce de vie</p>
+          <div class="hab-temp-readout" id="temp-val" role="status" aria-live="polite">19,5 °C</div>
+          <p class="hab-muted">Température mesurée : 19,2 °C (plage 12–26 °C, simulation locale)</p>
+          <div class="hab-stepper">
+            <button type="button" class="hab-step-btn" id="temp-down" aria-label="Baisser la consigne de 0,5 degré">−</button>
+            <button type="button" class="hab-step-btn" id="temp-up" aria-label="Augmenter la consigne de 0,5 degré">+</button>
+          </div>
+        </article>
+
+        <div class="hab-switches-grid" id="switch-matrix">
+          <button type="button" class="hab-switch-card" data-dev-room="Salon" data-watts="45" aria-pressed="true">
+            <span class="hab-mono hab-muted">Salon</span>
+            <strong>Plafonnier principal</strong>
+            <span class="hab-switch-state">Allumé — 45 W</span>
+          </button>
+          <button type="button" class="hab-switch-card" data-dev-room="Salon" data-watts="0" aria-pressed="false">
+            <span class="hab-mono hab-muted">Salon</span>
+            <strong>Volet baie sud</strong>
+            <span class="hab-switch-state">Fermé — 0 W</span>
+          </button>
+          <button type="button" class="hab-switch-card" data-dev-room="Cuisine" data-watts="375" aria-pressed="true">
+            <span class="hab-mono hab-muted">Cuisine</span>
+            <strong>Chauffe-tasse &amp; plan</strong>
+            <span class="hab-switch-state">Allumé — 375 W</span>
+          </button>
+          <button type="button" class="hab-switch-card" data-dev-room="Atelier" data-watts="28" aria-pressed="false">
+            <span class="hab-mono hab-muted">Atelier</span>
+            <strong>Lampe d'établi</strong>
+            <span class="hab-switch-state">Éteint — 0 W</span>
+          </button>
+          <button type="button" class="hab-switch-card" data-dev-room="Atelier" data-watts="0" aria-pressed="false" disabled>
+            <span class="hab-mono hab-muted">Atelier</span>
+            <strong>Capteur hygrométrie</strong>
+            <span class="hab-switch-state">Hors ligne</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURFACE 2 : SCÈNES CONTEXTUELLES -->
+    <section id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden>
+      <h2 class="hab-h1">Scènes contextuelles</h2>
+      <div class="hab-scenes-grid">
+        <button type="button" class="hab-scene-btn" data-scene="Matin" data-temp="19.5" data-on="0,2" aria-pressed="true">
+          <span class="hab-mono">07:30</span>
+          <strong>Matin</strong>
+          <span>Consigne 19,5 °C, salon et cuisine actifs.</span>
+        </button>
+        <button type="button" class="hab-scene-btn" data-scene="Absence" data-temp="16.5" data-on="" aria-pressed="false">
+          <span class="hab-mono">Éco</span>
+          <strong>Absence</strong>
+          <span>Consigne 16,5 °C, tous les circuits coupés.</span>
+        </button>
+        <button type="button" class="hab-scene-btn" data-scene="Soirée" data-temp="20.0" data-on="0,3" aria-pressed="false">
+          <span class="hab-mono">20:00</span>
+          <strong>Soirée</strong>
+          <span>Consigne 20,0 °C, salon et lampe d'établi.</span>
+        </button>
+      </div>
+      <p class="hab-notice" id="scene-notice" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- SURFACE 3 : ÉNERGIE & JOURNAL -->
+    <section id="panel-energie" role="tabpanel" aria-labelledby="tab-energie" hidden>
+      <h2 class="hab-h1">Suivi énergétique</h2>
+      <div class="hab-energy-grid">
+        <div class="hab-panel">
+          <h3>Charge instantanée : <span class="hab-mono" id="energy-watts">420 W</span></h3>
+          <svg class="hab-bars-svg" viewBox="0 0 320 140" aria-label="Profil horaire fictif de consommation en watts de 08h à 18h">
+            <rect x="16" y="70" width="32" height="40" fill="var(--hab-border-strong)"/>
+            <rect x="64" y="45" width="32" height="65" fill="var(--hab-border-strong)"/>
+            <rect x="112" y="30" width="32" height="80" fill="var(--hab-accent)"/>
+            <rect x="160" y="55" width="32" height="55" fill="var(--hab-border-strong)"/>
+            <rect x="208" y="40" width="32" height="70" fill="var(--hab-accent)"/>
+            <rect x="256" y="65" width="32" height="45" fill="var(--hab-border-strong)"/>
+            <line x1="8" y1="110" x2="312" y2="110" stroke="var(--hab-border-strong)" stroke-width="2"/>
+            <text x="20" y="130" font-size="11" fill="var(--hab-fg-muted)">08h</text>
+            <text x="68" y="130" font-size="11" fill="var(--hab-fg-muted)">10h</text>
+            <text x="116" y="130" font-size="11" fill="var(--hab-fg-muted)">12h</text>
+            <text x="164" y="130" font-size="11" fill="var(--hab-fg-muted)">14h</text>
+            <text x="212" y="130" font-size="11" fill="var(--hab-fg-muted)">16h</text>
+            <text x="260" y="130" font-size="11" fill="var(--hab-fg-muted)">18h</text>
+          </svg>
+        </div>
+        <div class="hab-panel">
+          <h3>Journal des commandes</h3>
+          <div id="hab-log">
+            <div class="hab-log-row"><span>Initialisation locale</span><span class="hab-mono">Matin</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hab-shell hab-footer">
+    <span>Habitat UI — Domotique &amp; commandes contextuelles (simulation fictive)</span>
+    <a href="#main-habitat">Haut de page</a>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const tabs = [...document.querySelectorAll('[role="tab"][data-surface]')];
+      const panels = {
+        pieces: document.getElementById('panel-pieces'),
+        scenes: document.getElementById('panel-scenes'),
+        energie: document.getElementById('panel-energie')
+      };
+      function switchSurface(t, focusTab) {
+        tabs.forEach(tab => {
+          const a = tab.dataset.surface === t;
+          tab.setAttribute('aria-selected', String(a));
+          tab.setAttribute('tabindex', a ? '0' : '-1');
+          if (a && focusTab) tab.focus();
+        });
+        Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== t; });
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchSurface(tab.dataset.surface, false));
+        tab.addEventListener('keydown', e => {
+          let n = null;
+          if (e.key === 'ArrowRight') n = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') n = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') n = 0;
+          else if (e.key === 'End') n = tabs.length - 1;
+          if (n !== null) { e.preventDefault(); switchSurface(tabs[n].dataset.surface, true); }
+        });
+      });
+
+      document.getElementById('toggle-theme').addEventListener('click', e => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        e.currentTarget.setAttribute('aria-pressed', String(next === 'dark'));
+        e.currentTarget.textContent = next === 'dark' ? 'Mode jour' : 'Veille nocturne';
+      });
+
+      let temp = 19.5;
+      const tempVal = document.getElementById('temp-val');
+      const tempDown = document.getElementById('temp-down');
+      const tempUp = document.getElementById('temp-up');
+      function renderTemp() {
+        tempVal.textContent = `${temp.toFixed(1).replace('.', ',')} °C`;
+        tempDown.disabled = temp <= 12;
+        tempUp.disabled = temp >= 26;
+      }
+      tempDown.addEventListener('click', () => { temp = Math.max(12, temp - 0.5); renderTemp(); });
+      tempUp.addEventListener('click', () => { temp = Math.min(26, temp + 0.5); renderTemp(); });
+
+      const switches = [...document.querySelectorAll('.hab-switch-card')];
+      const logEl = document.getElementById('hab-log');
+      function addLog(label, state) {
+        const row = document.createElement('div');
+        row.className = 'hab-log-row';
+        row.innerHTML = `<span>${label}</span><span class="hab-mono">${state}</span>`;
+        logEl.prepend(row);
+      }
+      function updateSummary() {
+        let onCount = 0, watts = 0;
+        switches.forEach(sw => {
+          if (sw.disabled) return;
+          const on = sw.getAttribute('aria-pressed') === 'true';
+          const w = Number(sw.dataset.watts);
+          const isBlind = sw.querySelector('strong').textContent.includes('Volet');
+          sw.querySelector('.hab-switch-state').textContent = on
+            ? (isBlind ? 'Ouvert — 0 W' : `Allumé — ${w} W`)
+            : (isBlind ? 'Fermé — 0 W' : 'Éteint — 0 W');
+          if (on) { onCount++; watts += w; }
+        });
+        const label = onCount <= 1 ? `${onCount} appareil actif` : `${onCount} appareils actifs`;
+        document.getElementById('devices-summary').textContent = `${label} — ${watts} W estimés`;
+        document.getElementById('energy-watts').textContent = `${watts} W`;
+      }
+      switches.forEach(sw => {
+        sw.addEventListener('click', () => {
+          if (sw.disabled) return;
+          const next = sw.getAttribute('aria-pressed') !== 'true';
+          sw.setAttribute('aria-pressed', String(next));
+          updateSummary();
+          addLog(sw.querySelector('strong').textContent, next ? 'Actif' : 'Coupé');
+        });
+      });
+
+      document.querySelectorAll('[data-room]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-room]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          const r = btn.dataset.room;
+          switches.forEach(sw => { sw.hidden = r !== 'all' && sw.dataset.devRoom !== r; });
+        });
+      });
+
+      const sceneNotice = document.getElementById('scene-notice');
+      document.querySelectorAll('.hab-scene-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.hab-scene-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          temp = Number(btn.dataset.temp);
+          renderTemp();
+          const onIdx = btn.dataset.on ? btn.dataset.on.split(',').map(Number) : [];
+          switches.forEach((sw, i) => sw.setAttribute('aria-pressed', String(onIdx.includes(i))));
+          updateSummary();
+          const name = btn.dataset.scene;
+          document.getElementById('active-scene-badge').textContent = `Scène : ${name}`;
+          sceneNotice.textContent = `Scène « ${name} » activée (consigne ${temp.toFixed(1).replace('.', ',')} °C).`;
+          sceneNotice.hidden = false;
+          addLog(`Scène ${name}`, `${temp.toFixed(1)} °C`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
