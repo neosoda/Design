@@ -1,0 +1,9 @@
+/* Canvas UI — Motion (snappy studio tool transitions) */
+:root { --cnv-dur: 110ms; --cnv-ease: cubic-bezier(0.2, 0, 0, 1); }
+.cnv-btn, .cnv-tab, .cnv-layer-btn {
+  transition: background-color var(--cnv-dur) var(--cnv-ease), color var(--cnv-dur) var(--cnv-ease), border-color var(--cnv-dur) var(--cnv-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --cnv-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

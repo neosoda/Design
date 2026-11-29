@@ -1,0 +1,44 @@
+/* Canvas UI — Tokens (Atelier Neutre & Chambre Noire) */
+:root {
+  --cnv-bg: #ECEEEF;
+  --cnv-surface: #FFFFFF;
+  --cnv-surface-subtle: #E1E4E8;
+  --cnv-fg: #16181D;
+  --cnv-fg-muted: #4A505C;
+  --cnv-accent: #0D47A1;
+  --cnv-accent-hover: #093478;
+  --cnv-accent-subtle: #E3ECFA;
+  --cnv-on-accent: #FFFFFF;
+  --cnv-border: #C7CCD4;
+  --cnv-border-strong: #252A33;
+  --cnv-focus: #0D47A1;
+
+  --cnv-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cnv-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --cnv-text-display: clamp(1.35rem, 2vw, 1.75rem);
+  --cnv-text-base: 0.9375rem;
+  --cnv-text-sm: 0.875rem;
+  --cnv-text-xs: 0.8125rem;
+
+  --cnv-max-w: 1400px;
+  --cnv-radius: 4px;
+  --cnv-control-h: 36px;
+  --cnv-space-4: 16px;
+  --cnv-space-5: 20px;
+}
+
+[data-theme="dark"] {
+  --cnv-bg: #141518;
+  --cnv-surface: #1D1F24;
+  --cnv-surface-subtle: #262930;
+  --cnv-fg: #F0F2F5;
+  --cnv-fg-muted: #B4BBC6;
+  --cnv-accent: #74B0FF;
+  --cnv-accent-hover: #96C4FF;
+  --cnv-accent-subtle: #1B2A42;
+  --cnv-on-accent: #141518;
+  --cnv-border: #323640;
+  --cnv-border-strong: #7C8494;
+  --cnv-focus: #74B0FF;
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Canvas UI",
+  "description": "Direction artistique studio numérique et éditeur visuel : établi 3 panneaux (calques, planche de travail SVG, inspecteur) sur gris neutre.",
+  "tags": ["design-system", "creative", "editor", "studio", "workspace", "accessible"],
+  "source": "Original — Design Studio (Wave 3)",
+  "license": "MIT",
+  "usage": "reusable",
+  "preview": "preview.webp",
+  "wave": 3,
+  "status": "validated"
+}
