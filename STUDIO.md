@@ -11,7 +11,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Lumera | Portails | Bento éditorial, verre chaud | Existant |
 | Axiom | Analytics | Rail violet, panneaux analytiques | Existant |
 | Forma | Institutionnel, documentation | Grille suisse, index éditorial, signalétique | Validé (94/100, Rams 29/30, recette Chromium & WebP) |
-| Vector | Supervision, cyber | Panneaux de télémétrie, carte topologique, chronologie | En cours (Vague 1) |
+| Vector | Supervision, cyber | Panneaux de télémétrie, carte topologique, chronologie | Vague 1 livrée (prototype testé Chromium, AA ≥ 4,5:1, recette dans files/QA.md) |
 | Opaline | Commerce premium | Photographie de produit, asymétrie, matière | À construire |
 | Tempo | Collaboration | Liste, planning, document de travail | À construire |
 | Meridian | Finance | Chiffres alignés, journal et allocation | À construire |
