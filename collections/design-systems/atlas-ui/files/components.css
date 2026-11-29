@@ -1,0 +1,79 @@
+/* Atlas UI — Components (Synchronized List, Topographic SVG Map & Docked Detail Sheet) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font-family: var(--atl-font-sans); font-size: var(--atl-text-base); line-height: 1.55; background: var(--atl-bg); color: var(--atl-fg); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+::selection { background: var(--atl-accent); color: var(--atl-on-accent); }
+a { color: var(--atl-accent); text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; border-radius: var(--atl-radius); }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--atl-focus); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+
+.atl-mono { font-family: var(--atl-font-mono); font-size: var(--atl-text-xs); font-variant-numeric: tabular-nums; }
+.atl-muted { color: var(--atl-fg-muted); }
+.atl-skip { position: absolute; inset: 8px auto auto 8px; transform: translateY(-240%); background: var(--atl-accent); color: var(--atl-on-accent); padding: 10px 14px; font-weight: 600; text-decoration: none; z-index: 60; }
+.atl-skip:focus { transform: translateY(0); }
+.atl-shell { max-width: var(--atl-max-w); margin-inline: auto; padding-inline: clamp(16px, 3vw, 36px); width: 100%; min-width: 0; }
+.atl-main > section { min-width: 0; }
+
+/* Cartographic Header */
+.atl-header { border-bottom: 1px solid var(--atl-border-strong); background: var(--atl-surface); }
+.atl-header-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-block: 12px; }
+.atl-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--atl-fg); font-weight: 700; }
+.atl-brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+.atl-tablist { justify-self: center; display: flex; flex-wrap: wrap; gap: 6px; }
+.atl-tab { min-height: var(--atl-control-h); padding: 6px 14px; background: transparent; border: 1px solid transparent; font-size: var(--atl-text-sm); font-weight: 600; color: var(--atl-fg-muted); }
+.atl-tab:hover:not([aria-selected="true"]) { color: var(--atl-fg); border-color: var(--atl-border); }
+.atl-tab[aria-selected="true"] { background: var(--atl-accent); color: var(--atl-on-accent); border-color: var(--atl-accent); }
+
+.atl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--atl-control-h); padding: 6px 12px; border: 1px solid var(--atl-border-strong); background: var(--atl-surface); color: var(--atl-fg); font-size: var(--atl-text-sm); font-weight: 600; }
+.atl-btn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--atl-surface-subtle); }
+.atl-btn[aria-pressed="true"] { background: var(--atl-accent); color: var(--atl-on-accent); border-color: var(--atl-accent); }
+
+.atl-main { padding-block: var(--atl-space-5); }
+.atl-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: var(--atl-space-4); }
+.atl-h1 { font-size: var(--atl-text-display); line-height: 1.15; letter-spacing: -0.02em; }
+.atl-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Surface 1: 360px List + 1fr Topographic Map + Docked Detail Sheet */
+.atl-map-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.atl-list-panel { min-width: 0; border: 1px solid var(--atl-border-strong); border-radius: var(--atl-radius); background: var(--atl-surface); overflow: hidden; display: grid; align-content: start; }
+.atl-place-btn { width: 100%; text-align: left; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--atl-border); border-left: 4px solid transparent; border-radius: 0; background: transparent; display: grid; gap: 4px; }
+.atl-place-btn:last-child { border-bottom: 0; }
+.atl-place-btn:hover:not([aria-current="true"]) { background: var(--atl-surface-subtle); }
+.atl-place-btn[aria-current="true"] { border-left-color: var(--atl-accent); background: var(--atl-accent-subtle); }
+
+.atl-map-col { min-width: 0; display: grid; gap: 12px; align-content: start; }
+.atl-map-frame { border: 1px solid var(--atl-border-strong); border-radius: var(--atl-radius); background: var(--atl-surface); padding: 12px; }
+.atl-map-svg { display: block; width: 100%; height: auto; background: var(--atl-bg); border: 1px solid var(--atl-border); }
+.atl-marker { cursor: pointer; }
+.atl-sheet { border: 1px solid var(--atl-border-strong); border-radius: var(--atl-radius); background: var(--atl-surface); padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* Surface 2: Layers */
+.atl-layers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.atl-layer-card { min-width: 0; border: 1px solid var(--atl-border-strong); border-radius: var(--atl-radius); background: var(--atl-surface); padding: 16px; display: grid; gap: 10px; }
+
+/* Surface 3: Field Table */
+.atl-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--atl-border-strong); border-radius: var(--atl-radius); background: var(--atl-surface); margin-top: 14px; }
+.atl-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.atl-table th, .atl-table td { padding: 11px 14px; border-bottom: 1px solid var(--atl-border); text-align: left; }
+.atl-table th { background: var(--atl-surface-subtle); font-size: var(--atl-text-xs); color: var(--atl-fg-muted); border-bottom: 2px solid var(--atl-border-strong); }
+.atl-table th.num, .atl-table td.num { text-align: right; font-family: var(--atl-font-mono); font-variant-numeric: tabular-nums; }
+
+.atl-footer { border-top: 1px solid var(--atl-border-strong); padding-block: 14px; margin-top: var(--atl-space-5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--atl-text-sm); color: var(--atl-fg-muted); }
+
+@media (max-width: 960px) {
+  .atl-btn, .atl-tab, .atl-place-btn { min-height: 44px; }
+  .atl-map-grid, .atl-layers-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .atl-header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .atl-brand { grid-column: 1; grid-row: 1; }
+  #toggle-theme { grid-column: 2; grid-row: 1; justify-self: end; }
+  .atl-tablist { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+}
+@media (max-width: 560px) {
+  .atl-tablist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .atl-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--atl-border); }
+}

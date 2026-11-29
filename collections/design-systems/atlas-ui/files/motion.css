@@ -1,0 +1,9 @@
+/* Atlas UI — Motion (crisp map pin & layer transitions) */
+:root { --atl-dur: 130ms; --atl-ease: cubic-bezier(0.2, 0, 0, 1); }
+.atl-btn, .atl-tab, .atl-place-btn {
+  transition: background-color var(--atl-dur) var(--atl-ease), color var(--atl-dur) var(--atl-ease), border-color var(--atl-dur) var(--atl-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --atl-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
