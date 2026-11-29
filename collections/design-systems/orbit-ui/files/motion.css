@@ -1,0 +1,51 @@
+/* Orbit UI — Motion (stateful pipeline transitions, reduced-motion compliant) */
+:root {
+  --orb-dur-fast: 110ms;
+  --orb-dur-base: 160ms;
+  --orb-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.orb-btn,
+.orb-tab,
+.orb-node-chip,
+.orb-dag-node {
+  transition:
+    background-color var(--orb-dur-fast) var(--orb-ease),
+    border-color var(--orb-dur-fast) var(--orb-ease),
+    color var(--orb-dur-fast) var(--orb-ease);
+}
+
+.orb-panel-view[data-active="true"] {
+  animation: orb-in var(--orb-dur-base) var(--orb-ease);
+}
+
+@keyframes orb-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orb-skel {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.orb-skeleton {
+  height: 14px;
+  border-radius: var(--orb-radius-xs);
+  background: var(--orb-surface-subtle);
+  animation: orb-skel 1.2s var(--orb-ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --orb-dur-fast: 0ms;
+    --orb-dur-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

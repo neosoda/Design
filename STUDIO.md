@@ -13,12 +13,12 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Forma | Institutionnel, documentation | Grille suisse, index éditorial, signalétique | Validé (94/100, Rams 29/30, recette Chromium & WebP) |
 | Vector | Supervision, cyber | Panneaux de télémétrie, carte topologique, chronologie | Vague 1 livrée (prototype testé Chromium, AA ≥ 4,5:1, recette dans files/QA.md) |
 | Opaline | Commerce premium | Photographie de produit, asymétrie, matière | À construire |
-| Tempo | Collaboration | Liste, planning, document de travail | À construire |
+| Tempo | Collaboration | Liste, planning, document de travail | Validé (92/100, Rams 29/30, recette Chromium & WebP) |
 | Meridian | Finance | Chiffres alignés, journal et allocation | À construire |
 | Bloom | Formation | Leçons, progression et exercices | À construire |
-| Monolith | Outils développeurs | Console, inspecteur, diff | À construire |
+| Monolith | Outils développeurs | Console, inspecteur, diff | En cours (Vague 1) |
 | Gazette | Presse et blogs | Une éditoriale, rubriques, lecture longue | À construire |
-| Orbit | Agents IA | Graphe de tâches, traces et interventions | À construire |
+| Orbit | Agents IA | Graphe de tâches, traces et interventions | Validé (95/100, Rams 30/30, recette Chromium & WebP) |
 | Habitat | Domotique | Pièces, commandes et états immédiats | À construire |
 | Canvas | Création | Surface de travail, bibliothèque et inspecteur | À construire |
 | Atlas | Exploration | Carte, liste synchronisée et fiches | À construire |

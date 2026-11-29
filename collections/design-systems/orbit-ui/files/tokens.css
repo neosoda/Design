@@ -1,0 +1,120 @@
+/* Orbit UI — Tokens (Primitive → Semantic → Component, synchronized with tokens.json) */
+:root {
+  color-scheme: light;
+
+  --orb-lab-50: #ffffff;
+  --orb-lab-100: #f4f6f9;
+  --orb-lab-200: #e7ecf2;
+  --orb-lab-300: #d2dae4;
+  --orb-lab-400: #a7b4c4;
+  --orb-obs-950: #0e1217;
+  --orb-obs-900: #151b22;
+  --orb-obs-850: #1d252f;
+  --orb-obs-800: #293442;
+  --orb-obs-600: #475569;
+  --orb-obs-300: #94a3b8;
+  --orb-obs-50: #f1f5f9;
+
+  --orb-indigo-700: #3730a3;
+  --orb-indigo-800: #312e81;
+  --orb-indigo-100: #e0e7ff;
+  --orb-indigo-300: #a5b4fc;
+  --orb-indigo-200: #c7d2fe;
+  --orb-indigo-950: #1e1b4b;
+
+  --orb-teal-700: #0f766e;
+  --orb-teal-100: #ccfbf1;
+  --orb-teal-300: #5eead4;
+  --orb-teal-950: #0d2e2b;
+
+  --orb-amber-700: #92400e;
+  --orb-amber-100: #fef3c7;
+  --orb-amber-300: #fcd34d;
+  --orb-amber-950: #332206;
+
+  --orb-rose-700: #be123c;
+  --orb-rose-100: #ffe4e6;
+  --orb-rose-300: #fda4af;
+  --orb-rose-950: #3b0d19;
+
+  --orb-scrim-light: rgba(14, 18, 23, 0.52);
+  --orb-scrim-dark: rgba(6, 9, 13, 0.76);
+
+  --orb-font-sans: "Inter", "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --orb-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --orb-text-xs: 0.75rem;
+  --orb-text-sm: 0.8125rem;
+  --orb-text-base: 0.875rem;
+  --orb-text-md: 1rem;
+  --orb-text-lg: 1.1875rem;
+  --orb-text-xl: 1.375rem;
+
+  --orb-space-1: 4px;
+  --orb-space-2: 8px;
+  --orb-space-3: 12px;
+  --orb-space-4: 16px;
+  --orb-space-5: 20px;
+  --orb-space-6: 24px;
+  --orb-space-7: 32px;
+  --orb-radius-xs: 3px;
+  --orb-radius-sm: 6px;
+  --orb-radius-md: 8px;
+
+  --orb-bg: var(--orb-lab-100);
+  --orb-surface: var(--orb-lab-50);
+  --orb-surface-subtle: var(--orb-lab-200);
+  --orb-fg: var(--orb-obs-950);
+  --orb-fg-muted: var(--orb-obs-600);
+  --orb-border: var(--orb-lab-300);
+  --orb-border-strong: var(--orb-lab-400);
+
+  --orb-accent: var(--orb-indigo-700);
+  --orb-accent-hover: var(--orb-indigo-800);
+  --orb-accent-subtle: var(--orb-indigo-100);
+  --orb-on-accent: var(--orb-lab-50);
+
+  --orb-run: var(--orb-teal-700);
+  --orb-run-subtle: var(--orb-teal-100);
+  --orb-gate: var(--orb-amber-700);
+  --orb-gate-subtle: var(--orb-amber-100);
+  --orb-fail: var(--orb-rose-700);
+  --orb-fail-subtle: var(--orb-rose-100);
+  --orb-focus: var(--orb-indigo-700);
+  --orb-scrim: var(--orb-scrim-light);
+
+  --orb-max-w: 1420px;
+  --orb-control-h: 38px;
+  --orb-row-py: 9px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --orb-bg: var(--orb-obs-950);
+  --orb-surface: var(--orb-obs-900);
+  --orb-surface-subtle: var(--orb-obs-850);
+  --orb-fg: var(--orb-obs-50);
+  --orb-fg-muted: var(--orb-obs-300);
+  --orb-border: var(--orb-obs-800);
+  --orb-border-strong: var(--orb-obs-600);
+
+  --orb-accent: var(--orb-indigo-300);
+  --orb-accent-hover: var(--orb-indigo-200);
+  --orb-accent-subtle: var(--orb-indigo-950);
+  --orb-on-accent: var(--orb-obs-950);
+
+  --orb-run: var(--orb-teal-300);
+  --orb-run-subtle: var(--orb-teal-950);
+  --orb-gate: var(--orb-amber-300);
+  --orb-gate-subtle: var(--orb-amber-950);
+  --orb-fail: var(--orb-rose-300);
+  --orb-fail-subtle: var(--orb-rose-950);
+  --orb-focus: var(--orb-indigo-300);
+  --orb-scrim: var(--orb-scrim-dark);
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  :root[data-density="compact"] {
+    --orb-control-h: 32px;
+    --orb-row-py: 5px;
+  }
+}
