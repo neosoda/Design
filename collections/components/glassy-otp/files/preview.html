@@ -102,6 +102,18 @@
 .card button:focus-visible { outline: 2px solid var(--otp-accent); outline-offset: 3px; }
 @media (max-width: 420px) { .card { padding-inline: 18px; min-height: 466px; } }
 @media (prefers-reduced-motion: reduce) { .card *, .card *::before, .card *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Authentication: prioritize the code and legibility over the scene. */
+.title { font-size: clamp(20px, 5vw, 24px); }
+.subtitle, .successDescription { font-size: 14px; }
+.email, .error, .notice, .resendRow, .confirmationRow { font-size: 13px; }
+.slot { font-variant-numeric: tabular-nums; }
+.otpArea:focus-within .activeSlot { outline: 2px solid var(--otp-accent); outline-offset: 3px; }
+.action, .continueButton { font-size: 14px; min-height: 44px; }
+.resendRow button { min-height: 44px; padding-inline: 8px; }
+@media (max-width: 350px) { .card { padding-inline: 12px; } .otpArea { max-width: none; } }
+@media (prefers-contrast: more) { .card { background: #302723; backdrop-filter: none; -webkit-backdrop-filter: none; } .slot { border-color: #e0d8d0; } }
+@media (forced-colors: active) { .otpArea:focus-within .activeSlot { outline-color: Highlight; } .slot { border: 1px solid CanvasText; } }
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="shelf left"></div><div class="shelf right"></div><div class="tv"></div><div class="console"></div><div class="table"></div><div class="sceneShade"></div></div>
 <main class="demoWrap">

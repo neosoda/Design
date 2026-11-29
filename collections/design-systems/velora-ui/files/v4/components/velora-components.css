@@ -496,3 +496,17 @@ body[data-vl-rail="expanded"] .vl-rail__label, .vl-rail.is-peek .vl-rail__label 
 /* Horizontal scroll container that never turns into cards (matrices, wide reference tables). */
 .vl-scroll-x { overflow-x: auto; max-width: 100%; position: relative; } /* contains .vl-sr text so it cannot widen the page */
 .vl-scroll-x .vl-matrix { min-width: 560px; }
+
+/* Fluid workspace: preserve soft surfaces, strengthen task hierarchy. */
+.vl-pagehead__title { text-wrap: balance; }
+.vl-widget__title { font-weight: 650; line-height: 1.35; }
+.vl-table-scroll { overscroll-behavior-inline: contain; }
+.vl-table tbody tr:focus-within > td { box-shadow: inset 0 -2px var(--vl-focus); }
+.vl-table thead th { padding-block: 9px; }
+.vl-table td.is-end, .vl-kpi__row { font-variant-numeric: tabular-nums; }
+.vl-table-toolbar, .vl-dash-toolbar { row-gap: 12px; }
+.vl-rail__btn:focus-visible { outline-offset: -2px; }
+.vl-tabs { scrollbar-width: thin; }
+.vl-tabs::-webkit-scrollbar { display: block; height: 4px; }
+@media (pointer: coarse) { .vl-tabs__tab { min-height: 44px; } }
+@media (forced-colors: active) { .vl-rail__btn[aria-current="page"], .vl-tabs__tab[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; } }
