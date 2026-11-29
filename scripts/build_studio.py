@@ -30,37 +30,44 @@ def extract_qa_summary(qa_text: str) -> str:
 
 def discover_themes() -> list[dict]:
     themes = []
-    for meta_path in sorted(COLLECTIONS.glob("*/metadata.json")):
-        theme_dir = meta_path.parent
-        slug = theme_dir.name
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        files_dir = theme_dir / "files"
-        qa_text = read_opt(files_dir / "QA.md", 30000)
-        tokens_css = read_opt(files_dir / "tokens.css", 30000) or read_opt(files_dir / "core.css", 30000)
-        tokens_json = read_opt(files_dir / "tokens.json", 30000)
-        prompt_md = read_opt(files_dir / "PROMPT.md", 30000)
-        skill_md = read_opt(files_dir / "SKILL.md", 30000)
-        proto_rel = f"../collections/design-systems/{slug}/files/prototype.html"
-        has_proto = (files_dir / "prototype.html").exists()
-        preview_rel = f"../collections/design-systems/{slug}/{meta.get('preview', 'preview.webp')}"
-        themes.append({
-            "slug": slug,
-            "title": meta.get("title", slug),
-            "description": meta.get("description", ""),
-            "tags": meta.get("tags", []),
-            "wave": meta.get("wave", 0),
-            "license": meta.get("license", "MIT"),
-            "preview": preview_rel,
-            "prototype": proto_rel if has_proto else "",
-            "qaSummary": extract_qa_summary(qa_text),
-            "hasTokensJson": bool(tokens_json),
-            "hasPrompt": bool(prompt_md),
-            "hasSkill": bool(skill_md),
-            "tokensCss": tokens_css,
-            "tokensJson": tokens_json,
-            "promptMd": prompt_md,
-            "skillMd": skill_md,
-        })
+    # Keep the design systems first; expose the reusable theme and component too.
+    categories = ("design-systems", "themes", "components")
+    for category in categories:
+        for meta_path in sorted((ROOT / "collections" / category).glob("*/metadata.json")):
+            theme_dir = meta_path.parent
+            slug = theme_dir.name
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            files_dir = theme_dir / "files"
+            canonical = {
+                "velora-ui": ("v4/index.html", "v4/core/velora-tokens.css", "v4/core/tokens.json", "PROMPT.md"),
+                "axiom-ui": ("preview-users.html", "tokens.css", "tokens.json", "PROMPT_CODEX.md"),
+                "glassy-otp": ("preview.html", "tokens.css", "tokens.json", "PROMPT.md"),
+            }.get(slug, ("prototype.html", "tokens.css", "tokens.json", "PROMPT.md"))
+            demo, css_path, json_path, prompt_path = canonical
+            qa_text = read_opt(files_dir / "QA.md", 30000)
+            tokens_css = read_opt(files_dir / css_path, 30000) or read_opt(files_dir / "core.css", 30000)
+            tokens_json = read_opt(files_dir / json_path, 30000)
+            prompt_md = read_opt(files_dir / prompt_path, 30000)
+            skill_md = read_opt(files_dir / "SKILL.md", 30000)
+            base = f"../collections/{category}/{slug}"
+            themes.append({
+                "slug": slug,
+                "title": meta.get("title", slug),
+                "description": meta.get("description", ""),
+                "tags": meta.get("tags", []),
+                "wave": meta.get("wave", 0),
+                "license": meta.get("license", "MIT"),
+                "preview": f"{base}/{meta.get('preview', 'preview.webp')}",
+                "prototype": f"{base}/files/{demo}" if (files_dir / demo).exists() else "",
+                "qaSummary": extract_qa_summary(qa_text),
+                "hasTokensJson": bool(tokens_json),
+                "hasPrompt": bool(prompt_md),
+                "hasSkill": bool(skill_md),
+                "tokensCss": tokens_css,
+                "tokensJson": tokens_json,
+                "promptMd": prompt_md,
+                "skillMd": skill_md,
+            })
     return themes
 
 
@@ -174,6 +181,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .ds-tablist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
       .ds-tab { padding: 6px; font-size: 0.8125rem; justify-content: center; text-align: center; border-color: var(--ds-border); }
     }
+    /* Studio refinement: calmer catalogue, visible focus, full-screen access. */
+    .ds-card { border-color: var(--ds-border); }
+    .ds-card:focus-within { outline: 2px solid var(--ds-focus); outline-offset: 3px; }
+    .ds-card-body { padding: 18px; gap: 8px; }
+    .ds-card-img { object-fit: contain; }
+    .ds-card-foot { padding: 12px 18px; }
+    .ds-preview-bar a { font-size: .875rem; }
+    .ds-iframe { height: min(76vh, 860px); min-height: 480px; }
+    @media (pointer: coarse) { .ds-btn,.ds-tab,.ds-select,.ds-input { min-height: 44px; } }
   </style>
 </head>
 <body>
@@ -236,7 +252,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <input class="ds-input" id="cust-accent" type="color" value="#183A5A">
           </div>
           <div class="ds-field">
-            <label for="cust-density">Densité &amp; espacement</label>
+            <label for="cust-density">Échelle typographique</label>
             <select class="ds-select" id="cust-density">
               <option value="1">Confort (1.0x)</option>
               <option value="0.85">Compact (0.85x)</option>
@@ -246,18 +262,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="ds-field">
             <label for="cust-font">Typographie de travail</label>
             <select class="ds-select" id="cust-font">
-              <option value="system-ui, sans-serif">Système sans-serif</option>
+              <option value="">Police originale</option><option value="system-ui, sans-serif">Système sans-serif</option>
               <option value="Georgia, serif">Éditoriale serif</option>
               <option value="ui-monospace, monospace">Technique monospace</option>
             </select>
           </div>
           <button type="button" class="ds-btn ds-btn-primary" id="btn-download-bundle">Télécharger le pack thème (.json)</button>
-          <p class="ds-mono ds-muted" id="studio-qa-badge"></p>
+          <p class="ds-mono ds-muted" id="studio-qa-badge"></p><p class="ds-muted" role="status" id="studio-custom-status">Aperçu original. La personnalisation nécessite un serveur HTTP local.</p><button class="ds-btn" type="button" id="reset-custom">Restaurer le design original</button>
         </aside>
 
         <div class="ds-panel">
           <div class="ds-preview-bar">
-            <h2 id="studio-title">Prévisualisation</h2>
+            <div><h2 id="studio-title">Prévisualisation</h2><a id="open-demo" href="#" target="_blank" rel="noopener" hidden>Ouvrir la démo en plein écran</a></div>
             <div class="ds-btn-group" role="group" aria-label="Simulation d'écran">
               <button type="button" class="ds-btn" data-vp="desktop" aria-pressed="true">Desktop</button>
               <button type="button" class="ds-btn" data-vp="tablet" aria-pressed="false">Tablette</button>
@@ -424,24 +440,42 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return THEMES.find(t => t.slug === studioSel.value) || THEMES[0];
       }
 
+      let accentChanged = false;
+      function buildOverrideCss() {
+        const t = getActiveTheme();
+        const prefixes = {"atlas-ui":"atl","bloom-ui":"blm","canvas-ui":"cnv","forma-ui":"forma","gazette-ui":"gaz","habitat-ui":"hab","meridian-ui":"mer","monolith-ui":"mon","opaline-ui":"opa","orbit-ui":"orb","tempo-ui":"tmp"};
+        const prefix = prefixes[t.slug];
+        const scale = Number(custDensity.value);
+        const font = custFont.value;
+        const hex = custAccent.value;
+        const rgb = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x+.055)/1.055)**2.4);
+        const luminance = .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+        const onAccent = luminance > .179 ? "#000" : "#fff";
+        const tokens = [];
+        if (accentChanged && prefix) tokens.push(`--${prefix}-accent:${hex}`, `--${prefix}-accent-hover:${hex}`, `--${prefix}-focus:${hex}`, `--${prefix}-on-accent:${onAccent}`);
+        if (accentChanged && t.slug === "nexora-ui") tokens.push(`--ds-primary:${hex}`,`--ds-primary-hover:${hex}`,`--ds-focus:${hex}`,`--ds-primary-fg:${onAccent}`);
+        if (scale !== 1) tokens.push(`font-size:${scale*100}%`);
+        return (tokens.length ? `:root, :root[data-theme] { ${tokens.join("; ")}; }\n` : "") + (font ? `body { font-family: ${font} !important; }` : "");
+      }
       function applyCustomizationToFrame() {
         try {
           const doc = frame.contentDocument;
-          if (!doc || !doc.head) return;
+          if (!doc || !doc.head) throw new Error("iframe inaccessible");
           let st = doc.getElementById('studio-overrides');
           if (!st) {
             st = doc.createElement('style');
             st.id = 'studio-overrides';
             doc.head.appendChild(st);
           }
-          st.textContent = `body { font-family: ${custFont.value} !important; font-size: calc(1rem * ${custDensity.value}) !important; } :root { --studio-accent: ${custAccent.value}; }`;
-        } catch (_) {}
+          st.textContent = buildOverrideCss();
+          document.getElementById("studio-custom-status").textContent = st.textContent ? "Personnalisation appliquée. Contraste et rendu à vérifier." : "Design original.";
+        } catch (_) { document.getElementById("studio-custom-status").textContent = "Aperçu non modifiable dans ce contexte. Lancez python -m http.server 8000 à la racine du dépôt."; }
       }
 
       function renderDoc() {
         const t = getActiveTheme();
-        const overrideCss = `/* Personnalisation Studio */\n:root { --studio-accent: ${custAccent.value}; --studio-density: ${custDensity.value}; --studio-font: ${custFont.value}; }\n\n`;
-        if (activeDoc === 'css') docViewer.textContent = overrideCss + (t.tokensCss || '/* Aucun tokens.css */');
+        const overrideCss = "\n\n/* Personnalisation Studio (à charger après les tokens) */\n" + buildOverrideCss();
+        if (activeDoc === 'css') docViewer.textContent = (t.tokensCss || '/* Aucun tokens.css */') + overrideCss;
         else if (activeDoc === 'json') docViewer.textContent = t.tokensJson || JSON.stringify({ title: t.title, accent: custAccent.value, density: custDensity.value }, null, 2);
         else if (activeDoc === 'prompt') docViewer.textContent = t.promptMd || 'Aucun PROMPT.md disponible.';
         else docViewer.textContent = t.skillMd || 'Aucun SKILL.md disponible.';
@@ -452,14 +486,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const t = getActiveTheme();
         document.getElementById('studio-title').textContent = `${t.title} — Prévisualisation`;
         document.getElementById('studio-qa-badge').textContent = `Maturité : ${t.qaSummary} | Licence ${t.license}`;
-        if (t.prototype) frame.src = t.prototype;
-        else frame.removeAttribute('src');
+        const link = document.getElementById("open-demo");
+        link.hidden = !t.prototype;
+        if (t.prototype) { frame.src = t.prototype; link.href = t.prototype; }
+        else { frame.removeAttribute("src"); link.removeAttribute("href"); }
+        custAccent.disabled = ["velora-ui","lumera-ui","vector-ui","axiom-ui","glassy-otp"].includes(t.slug);
+        custAccent.title = custAccent.disabled ? "Utiliser les réglages natifs de cette démo." : "";
         renderDoc();
       }
 
       frame.addEventListener('load', applyCustomizationToFrame);
       studioSel.addEventListener('change', renderStudio);
-      [custAccent, custDensity, custFont].forEach(el => el.addEventListener('input', renderDoc));
+      custAccent.addEventListener('input', () => { accentChanged = true; renderDoc(); });
+      [custDensity, custFont].forEach(el => el.addEventListener('input', renderDoc));
+      document.getElementById('reset-custom').addEventListener('click', () => { accentChanged = false; custAccent.value = '#183A5A'; custDensity.value = '1'; custFont.value = ''; renderDoc(); });
 
       document.querySelectorAll('[data-vp]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -489,7 +529,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       document.getElementById('btn-download-bundle').addEventListener('click', () => {
         const t = getActiveTheme();
-        const payload = { ...t, customizations: { accent: custAccent.value, density: custDensity.value, font: custFont.value } };
+        const payload = { ...t, customizations: { accent: accentChanged && !custAccent.disabled ? custAccent.value : null, textScale: Number(custDensity.value), font: custFont.value || null, overrideCss: buildOverrideCss() } };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -533,7 +573,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 def main():
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     themes = discover_themes()
-    html = HTML_TEMPLATE.replace("__THEMES_JSON__", json.dumps(themes, ensure_ascii=False))
+    html = HTML_TEMPLATE.replace("__THEMES_JSON__", json.dumps(themes, ensure_ascii=False).replace("<", "\\u003c"))
     OUT_HTML.write_text(html, encoding="utf-8")
     print(f"Built {OUT_HTML} with {len(themes)} auto-discovered themes")
 
