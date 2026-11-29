@@ -53,16 +53,20 @@ Un aperçu pour chaque ressource, une fiche dédiée et les fichiers associés l
 <td width="50%" valign="top"><a href="collections/design-systems/nexora-ui/README.md"><img src="collections/design-systems/nexora-ui/preview.svg" alt="Aperçu : Nexora UI" width="100%"><br><strong>Nexora UI</strong></a><br>Design system ITSM : navigation configurable, tableaux à trois densités, états métier et thèmes clair/sombre.<br><sub>Référence · itsm · tokens · design-system · accessibility</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="collections/design-systems/opaline-ui/README.md"><img src="collections/design-systems/opaline-ui/preview.webp" alt="Aperçu : Opaline UI" width="100%"><br><strong>Opaline UI</strong></a><br>Direction artistique de commerce premium, catalogues d&#x27;objets et expériences éditoriales luxueuses à grille asymétrique.<br><sub>Réutilisable · design-system · ecommerce · luxury · editorial · catalog · accessible</sub></td>
 <td width="50%" valign="top"><a href="collections/design-systems/orbit-ui/README.md"><img src="collections/design-systems/orbit-ui/preview.webp" alt="Aperçu : Orbit UI" width="100%"><br><strong>Orbit UI</strong></a><br>Design system d&#x27;orchestration IA : graphe DAG, porte d&#x27;approbation humaine, traces d&#x27;outils et pipelines.<br><sub>Réutilisable · ai-agents · orchestration · pipelines · dag · tokens · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/tempo-ui/README.md"><img src="collections/design-systems/tempo-ui/preview.webp" alt="Aperçu : Tempo UI" width="100%"><br><strong>Tempo UI</strong></a><br>Design system de gestion de projets et workflows : liste avec inspecteur, planning Gantt et document de cadrage.<br><sub>Réutilisable · productivity · project-management · planning · collaboration · tokens · accessibility</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/vector-ui/README.md"><img src="collections/design-systems/vector-ui/preview.svg" alt="Aperçu : Vector UI" width="100%"><br><strong>Vector UI</strong></a><br>Supervision et cybersécurité : carte topologique centrale, panneaux de télémétrie ancrés, rail temporel, états codés forme + couleur. Thème sombre par défaut, clair secondaire.<br><sub>Référence · design-system · tokens · supervision · cybersec · monitoring · topology · accessibility</sub></td>
-<td width="50%" valign="top"><a href="collections/design-systems/velora-ui/README.md"><img src="collections/design-systems/velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="collections/design-systems/velora-ui/README.md"><img src="collections/design-systems/velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
 <td width="50%" valign="top"><a href="collections/components/glassy-otp/README.md"><img src="collections/components/glassy-otp/preview.webp" alt="Aperçu : Glassy OTP" width="100%"><br><strong>Glassy OTP</strong></a><br>Composant OTP animé en verre fumé, saisie à quatre chiffres et validation lumineuse.<br><sub>Référence · react · otp · motion · glassmorphism</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/assets/loup-cyberpunk/README.md"><img src="collections/assets/loup-cyberpunk/preview.jpg" alt="Aperçu : Loup cyberpunk" width="100%"><br><strong>Loup cyberpunk</strong></a><br>Illustration de loup cyberpunk, atmosphère Matrix et code vert.<br><sub>Référence · avatar · cyberpunk · illustration · matrix</sub></td>
+<td width="50%"></td>
 </tr>
 </table>
 <!-- gallery:end -->

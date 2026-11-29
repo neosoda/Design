@@ -1,0 +1,9 @@
+/* Opaline UI — Motion (restrained gallery transitions) */
+:root { --opa-dur: 160ms; --opa-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.opa-btn, .opa-tab, .opa-swatch, .opa-piece-btn {
+  transition: background-color var(--opa-dur) var(--opa-ease), color var(--opa-dur) var(--opa-ease), border-color var(--opa-dur) var(--opa-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --opa-dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -12,7 +12,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Axiom | Analytics | Rail violet, panneaux analytiques | Existant |
 | Forma | Institutionnel, documentation | Grille suisse, index éditorial, signalétique | Validé (94/100, Rams 29/30, recette Chromium & WebP) |
 | Vector | Supervision, cyber | Panneaux de télémétrie, carte topologique, chronologie | Vague 1 livrée (prototype testé Chromium, AA ≥ 4,5:1, recette dans files/QA.md) |
-| Opaline | Commerce premium | Photographie de produit, asymétrie, matière | À construire |
+| Opaline | Commerce premium | Photographie de produit, asymétrie, matière | Validé (93/100, Rams 28/30, Vague 2) |
 | Tempo | Collaboration | Liste, planning, document de travail | Validé (92/100, Rams 29/30, recette Chromium & WebP) |
 | Meridian | Finance | Chiffres alignés, journal et allocation | À construire |
 | Bloom | Formation | Leçons, progression et exercices | À construire |
