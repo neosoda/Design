@@ -1,0 +1,15 @@
+{
+  "title": "Pulse CRM",
+  "description": "Recréation animée d'un dashboard CRM : intro circulaire, entrées floues décalées, rail violet à pastille, pipeline glisser-déposer, contacts, analytics.",
+  "tags": [
+    "dashboard",
+    "crm",
+    "motion",
+    "kanban",
+    "html"
+  ],
+  "source": "Vidéo « Dashboard V26 » de @paulcodes4 (TikTok), collection personnelle ; recréation libre",
+  "license": "Inconnue",
+  "usage": "reference",
+  "preview": "preview.webp"
+}

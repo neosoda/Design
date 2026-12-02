@@ -454,6 +454,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const tokens = [];
         if (accentChanged && prefix) tokens.push(`--${prefix}-accent:${hex}`, `--${prefix}-accent-hover:${hex}`, `--${prefix}-focus:${hex}`, `--${prefix}-on-accent:${onAccent}`);
         if (accentChanged && t.slug === "nexora-ui") tokens.push(`--ds-primary:${hex}`,`--ds-primary-hover:${hex}`,`--ds-focus:${hex}`,`--ds-primary-fg:${onAccent}`);
+        if (accentChanged && t.slug === "pulse-crm") tokens.push(`--accent:${hex}`,`--accent-2:${hex}`,`--accent-deep:${hex}`,`--accent-text:${hex}`,`--rail-a:${hex}`,`--rail-b:${hex}`);
         if (scale !== 1) tokens.push(`font-size:${scale*100}%`);
         return (tokens.length ? `:root, :root[data-theme] { ${tokens.join("; ")}; }\n` : "") + (font ? `body { font-family: ${font} !important; }` : "");
       }

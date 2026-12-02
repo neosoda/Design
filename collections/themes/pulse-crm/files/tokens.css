@@ -1,0 +1,127 @@
+/*
+ * Pulse CRM: tokens et primitives de mouvement
+ * Recréation libre d'une interface vue dans la vidéo « Dashboard V26 » (référence, voir README).
+ * Mêmes noms de variables que files/prototype.html. Préfixer (ex. --pulse-*) en cas de conflit.
+ */
+
+@font-face {
+  font-family: "Pulse Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2"); /* SIL OFL 1.1, voir fonts/OFL.txt */
+}
+
+:root {
+  /* Typographie */
+  --font: "Pulse Sans", "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Accent violet (rail, sélection, actions primaires) */
+  --accent: #5b4cf0;      /* blanc sur accent : 5,62:1 */
+  --accent-2: #7b6dff;    /* reflets, logo */
+  --accent-deep: #4b3cdf; /* bas du dégradé des boutons primaires */
+  --accent-soft: #eeecff;
+  --accent-text: #4c3ee0; /* sur accent-soft : 5,88:1 */
+
+  /* Surfaces : page lavande, coque arrondie, cartes blanches */
+  --page: #e9e9f4;
+  --shell: #f6f6fb;
+  --surface: #ffffff;
+  --surface-2: #f9f9fd;
+  --surface-3: #f1f1f8;
+  --line: #ebebf3;
+  --line-2: #e1e1ec;
+
+  /* Texte */
+  --text: #14132b;   /* 18,1:1 sur surface */
+  --text-2: #45445e; /* 9,4:1 */
+  --muted: #6a6984;  /* 5,3:1 sur surface, 4,7:1 sur surface-3 */
+  --faint: #9897ad;  /* décoratif uniquement (2,85:1) */
+  --ink: #14132b;    /* bouton « Add new board » */
+  --ink-text: #ffffff;
+
+  /* Statuts (texte sur fond doux ≥ 4,5:1) */
+  --green: #0b7a53; --green-soft: #e3f6ee; --green-line: #22b07d;
+  --red: #c0294f;   --red-soft: #fdebf0;   --pink: #e5486b;
+  --amber: #8a5a00; --amber-soft: #fcf3dc; --amber-line: #e6ab22;
+  --blue: #1f5fd1;  --blue-soft: #e6efff;
+  --teal: #14b8a6;  --gray: #8b8aa1;
+
+  /* Rail latéral */
+  --rail-a: #5a4bea;
+  --rail-b: #6d5ff6;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 2px rgba(20,19,43,.04), 0 2px 8px rgba(20,19,43,.04);
+  --shadow: 0 1px 2px rgba(20,19,43,.04), 0 8px 24px -8px rgba(20,19,43,.08);
+  --shadow-lg: 0 2px 4px rgba(20,19,43,.04), 0 24px 48px -16px rgba(20,19,43,.18);
+  --shadow-shell: 0 40px 80px -40px rgba(60,50,140,.35), 0 2px 6px rgba(20,19,43,.04);
+
+  /* Rayons */
+  --r-xs: 8px; --r-sm: 12px; --r: 18px; --r-lg: 22px; --r-xl: 28px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(.22,1,.36,1);   /* entrées, tracés, compteurs */
+  --ease-in: cubic-bezier(.55,0,.75,.25);  /* sorties courtes */
+  --spring: cubic-bezier(.34,1.45,.55,1);  /* pastille du rail, survols, bascules */
+  --ease-io: cubic-bezier(.7,0,.2,1);      /* révélation circulaire */
+  --stagger: 42ms;
+}
+
+[data-theme="dark"] {
+  --accent: #6a5bff; --accent-2: #8b7fff; --accent-deep: #5a4bf0; --accent-soft: #25224a; --accent-text: #b3abff;
+  --page: #08080f; --shell: #0f0e1b; --surface: #17162a; --surface-2: #1b1a30; --surface-3: #211f38;
+  --line: #25233c; --line-2: #2f2d4a;
+  --text: #f2f1fb; --text-2: #c8c6dd; --muted: #a3a1bd; --faint: #76748f;
+  --ink: #f2f1fb; --ink-text: #14132b;
+  --green: #3ccf98; --green-soft: #15302a; --green-line: #3ccf98;
+  --red: #ff7896; --red-soft: #3a1c28; --pink: #ff7896;
+  --amber: #f1c04e; --amber-soft: #352b14; --amber-line: #f1c04e;
+  --blue: #79a6ff; --blue-soft: #1b2747; --teal: #3fd6c4; --gray: #8e8ca8;
+  --rail-a: #4a3ce0; --rail-b: #6152f0;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 24px -10px rgba(0,0,0,.5);
+  --shadow-lg: 0 24px 48px -16px rgba(0,0,0,.7);
+  --shadow-shell: 0 40px 80px -40px rgba(0,0,0,.8), 0 0 0 1px #1f1d33;
+}
+
+/* ───── Primitives de mouvement ─────
+   Appliquer .is-entering sur le conteneur de page ; chaque bloc porte [data-r] et --i (index). */
+.is-entering [data-r] {
+  animation: pulse-blur-in .66s var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 16) * var(--stagger) + 30ms);
+}
+@keyframes pulse-blur-in {
+  from { opacity: 0; filter: blur(12px); translate: 0 12px; scale: .985; }
+  to   { opacity: 1; filter: blur(0); translate: 0 0; scale: 1; }
+}
+/* Les entrées animent translate/scale (propriétés individuelles) : transform reste libre pour les survols. */
+.card.lift { transition: transform .45s var(--spring), box-shadow .35s var(--ease-out); }
+.card.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.view.is-leaving { opacity: 0; filter: blur(8px); translate: 0 -4px;
+  transition: opacity .18s var(--ease-in), filter .18s var(--ease-in), translate .18s var(--ease-in); }
+
+/* Tracé de courbe : <path class="draw" pathLength="1"> (sans vector-effect) */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.is-entering .draw { animation: pulse-draw 1.2s var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 16) * var(--stagger) + 260ms); }
+@keyframes pulse-draw { from { stroke-dashoffset: 1; } }
+
+/* Barres : <rect class="bar" style="--b:n"> */
+.bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.is-entering .bar { animation: pulse-grow .8s var(--spring) both; animation-delay: calc(min(var(--i, 0), 16) * var(--stagger) + 220ms + var(--b, 0) * 28ms); }
+@keyframes pulse-grow { from { transform: scaleY(.04); } }
+
+/* Anneau : <circle class="ring-val" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100-pct"> */
+.is-entering .ring-val { animation: pulse-ring 1.3s var(--ease-out) both; }
+@keyframes pulse-ring { from { stroke-dashoffset: 100; } }
+
+/* Révélation circulaire d'ouverture (depuis le coin du clic) */
+@keyframes pulse-reveal { from { clip-path: circle(0% at 9% 6%); } to { clip-path: circle(150% at 9% 6%); } }
+
+/* Pastille du rail : position calculée en JS (translate), ressort CSS */
+.rail-pill { transition: transform .55s var(--spring), width .4s, height .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
