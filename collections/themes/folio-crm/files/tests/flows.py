@@ -54,7 +54,7 @@ with sync_playwright() as p:
     # Pipeline: pill moves, drag and drop, picker, keyboard
     pill0 = pg.get_attribute("#pill", "style")
     pg.click('.nav a[data-v="pipeline"]'); pg.wait_for_timeout(2400)
-    ok("hash route", pg.evaluate("location.hash") == "#/pipeline")
+    ok("hash route", pg.evaluate("location.hash") == "#pipeline")
     ok("pill moved", pg.get_attribute("#pill", "style") != pill0)
     ok("five columns", pg.locator(".col").count() == 5)
     src = pg.locator('.deal[data-id="d0"]').bounding_box()

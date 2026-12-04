@@ -534,18 +534,18 @@ dialog[open]{animation:card-in .45s var(--spring)}
     <nav class="nav" id="nav">
       <span class="pill" id="pill" aria-hidden="true"></span>
       <h2 style="--n:1">Workspace</h2>
-      <a href="#/dashboard" data-v="dashboard" style="--n:2"><svg class="i"><use href="#i-dashboard"/></svg><span class="fade-label">Dashboard</span></a>
-      <a href="#/pipeline" data-v="pipeline" style="--n:3"><svg class="i"><use href="#i-pipeline"/></svg><span class="fade-label">Pipeline</span></a>
-      <a href="#/inbox" data-v="inbox" style="--n:4"><svg class="i"><use href="#i-inbox"/></svg><span class="fade-label">Inbox</span><span class="badge" id="b-inbox">3</span></a>
+      <a href="#dashboard" data-v="dashboard" style="--n:2"><svg class="i"><use href="#i-dashboard"/></svg><span class="fade-label">Dashboard</span></a>
+      <a href="#pipeline" data-v="pipeline" style="--n:3"><svg class="i"><use href="#i-pipeline"/></svg><span class="fade-label">Pipeline</span></a>
+      <a href="#inbox" data-v="inbox" style="--n:4"><svg class="i"><use href="#i-inbox"/></svg><span class="fade-label">Inbox</span><span class="badge" id="b-inbox">3</span></a>
       <h2 style="--n:5">Relationships</h2>
-      <a href="#/contacts" data-v="contacts" style="--n:6"><svg class="i"><use href="#i-contacts"/></svg><span class="fade-label">Contacts</span></a>
-      <a href="#/companies" data-v="companies" style="--n:7"><svg class="i"><use href="#i-companies"/></svg><span class="fade-label">Companies</span></a>
-      <a href="#/tasks" data-v="tasks" style="--n:8"><svg class="i"><use href="#i-tasks"/></svg><span class="fade-label">Tasks</span><span class="badge" id="b-tasks">5</span></a>
-      <a href="#/calendar" data-v="calendar" style="--n:9"><svg class="i"><use href="#i-calendar"/></svg><span class="fade-label">Calendar</span></a>
+      <a href="#contacts" data-v="contacts" style="--n:6"><svg class="i"><use href="#i-contacts"/></svg><span class="fade-label">Contacts</span></a>
+      <a href="#companies" data-v="companies" style="--n:7"><svg class="i"><use href="#i-companies"/></svg><span class="fade-label">Companies</span></a>
+      <a href="#tasks" data-v="tasks" style="--n:8"><svg class="i"><use href="#i-tasks"/></svg><span class="fade-label">Tasks</span><span class="badge" id="b-tasks">5</span></a>
+      <a href="#calendar" data-v="calendar" style="--n:9"><svg class="i"><use href="#i-calendar"/></svg><span class="fade-label">Calendar</span></a>
       <h2 style="--n:10">Revenue</h2>
-      <a href="#/quotes" data-v="quotes" style="--n:11"><svg class="i"><use href="#i-quotes"/></svg><span class="fade-label">Quotes</span></a>
-      <a href="#/reports" data-v="reports" style="--n:12"><svg class="i"><use href="#i-reports"/></svg><span class="fade-label">Reports</span></a>
-      <a href="#/settings" data-v="settings" style="--n:13"><svg class="i"><use href="#i-settings"/></svg><span class="fade-label">Settings</span></a>
+      <a href="#quotes" data-v="quotes" style="--n:11"><svg class="i"><use href="#i-quotes"/></svg><span class="fade-label">Quotes</span></a>
+      <a href="#reports" data-v="reports" style="--n:12"><svg class="i"><use href="#i-reports"/></svg><span class="fade-label">Reports</span></a>
+      <a href="#settings" data-v="settings" style="--n:13"><svg class="i"><use href="#i-settings"/></svg><span class="fade-label">Settings</span></a>
     </nav>
     <div class="quota" style="--n:14" title="Q4 quota">
       <div class="row"><svg class="i"><use href="#i-trophy"/></svg>
@@ -889,7 +889,7 @@ V.dashboard = () => {
     </article>
   </section>
   <article class="card panel" data-in>
-    <div class="panel-h"><div><h3>Closest to closing</h3><p>Sorted by stage, then value</p></div><a class="btn" href="#/pipeline">Open pipeline</a></div>
+    <div class="panel-h"><div><h3>Closest to closing</h3><p>Sorted by stage, then value</p></div><a class="btn" href="#pipeline">Open pipeline</a></div>
     <div class="list">${rows.map(d => `
       <div class="deal-row">${av(d.owner, 28)}
         <div class="main-cell"><b>${esc(d.title)}</b><small>${esc(d.co)}</small></div>
@@ -1285,7 +1285,7 @@ const EMPTY = {
 };
 for (const [k, [title, text, to, cta]] of Object.entries(EMPTY)) {
   V[k] = () => `<div class="head" data-in><div><h1>${title}</h1></div></div>
-    <div class="empty" data-in><div class="card"><span class="chip-i" style="margin:auto;width:44px;height:44px">${icon(k === "quotes" ? "quotes" : k === "reports" ? "reports" : "settings")}</span><h3>Nothing filed here yet</h3><p>${text}</p><a class="btn go" href="#/${to}">${cta}</a></div></div>`;
+    <div class="empty" data-in><div class="card"><span class="chip-i" style="margin:auto;width:44px;height:44px">${icon(k === "quotes" ? "quotes" : k === "reports" ? "reports" : "settings")}</span><h3>Nothing filed here yet</h3><p>${text}</p><a class="btn go" href="#${to}">${cta}</a></div></div>`;
 }
 
 /* ───────── Router & transitions ───────── */
@@ -1365,7 +1365,7 @@ function placePill() {
   pill.style.transform = `translate(${ra.left - rn.left + nav.scrollLeft}px, ${ra.top - rn.top + nav.scrollTop}px)`;
   if (nav.scrollWidth > nav.clientWidth + 4) nav.scrollTo({left:a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior:reduced ? "auto" : "smooth"});
 }
-function fromHash() { return (location.hash.match(/^#\/(\w+)/) || [])[1] || "dashboard"; }
+function fromHash() { return (location.hash.match(/^#\/?(\w+)/) || [])[1] || "dashboard"; }
 addEventListener("hashchange", () => go(fromHash()));
 let rz;
 addEventListener("resize", () => { placePill(); placeThumbs($("#view")); clearTimeout(rz); rz = setTimeout(() => { if (current === "dashboard") drawChart(chartName); }, 150); });
@@ -1374,8 +1374,8 @@ addEventListener("resize", () => { placePill(); placeThumbs($("#view")); clearTi
 function act(a) {
   closePops();
   if (a === "deal") openDeal();
-  if (a === "task") { if (current !== "tasks") { location.hash = "#/tasks"; setTimeout(() => $("#jot-in")?.focus(), reduced ? 50 : 500); } else $("#jot-in")?.focus(); }
-  if (a === "company") location.hash = "#/companies";
+  if (a === "task") { if (current !== "tasks") { location.hash = "#tasks"; setTimeout(() => $("#jot-in")?.focus(), reduced ? 50 : 500); } else $("#jot-in")?.focus(); }
+  if (a === "company") location.hash = "#companies";
 }
 function openDeal() {
   $("#f-co").innerHTML = COMPANIES.map(c => `<option>${esc(c.name)}</option>`).join("");
@@ -1391,7 +1391,7 @@ $("#deal-form").addEventListener("submit", e => {
   const d = {id:"d" + Date.now() % 100000, title:f.get("title").trim(), co:f.get("co"), value:v, stage:f.get("stage"), owner:"AH", age:0, rot:.6};
   DEALS.unshift(d);
   toast(`Deal added to ${stageOf(d.stage).name}`);
-  if (current === "pipeline") go("pipeline", true); else location.hash = "#/pipeline";
+  if (current === "pipeline") go("pipeline", true); else location.hash = "#pipeline";
 });
 const pops = [["#add", "#add-pop"], ["#bell", "#bell-pop"]];
 function closePops() { pops.forEach(([b, p]) => { $(p).hidden = true; $(b).setAttribute("aria-expanded", "false"); }); }
@@ -1423,7 +1423,7 @@ function pick(i) {
   const h = hits[i]; if (!h) return;
   res.classList.remove("open"); q.value = ""; q.blur();
   if (h.q) { coTier = "all"; }
-  location.hash = "#/" + h.to;
+  location.hash = "#" + h.to;
   if (h.to === current) go(h.to, true);
   if (h.q) setTimeout(() => { const f = $("#c-q"); if (f) { f.value = h.q; renderCompanies(false); } }, reduced ? 60 : 420);
 }
