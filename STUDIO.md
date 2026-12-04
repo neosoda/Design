@@ -7,7 +7,7 @@ Bibliothèque de directions artistiques originales, transférables entre produit
 | Identité | Terrain | Composition distinctive | État |
 |---|---|---|---|
 | Velora | CRM, SaaS | Rail flottant, rythme organique, V4 Studio | Validé (V4 fusionnée, WCAG AA ≥ 4,86:1, smoke Chromium) |
-| Lumera | Portails | Bento éditorial, verre chaud | Existant |
+| Lumera | Exploitation, portails | Bento éditorial, verre chaud, synoptique vivant (V2) | V2 : Playwright 69/69, contraste mesuré ≥ 4,54:1 |
 
 Les noms sont des noms de travail, pas des marques vérifiées juridiquement. Les ressources existantes restent intactes.
 
