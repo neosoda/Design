@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Grès UI : tokens
+   Une coque SaaS pensée comme un atelier de céramique : des pièces émaillées
+   posées sur une planche. Deux faces, « Porcelaine » (céladon et biscuit,
+   claire) et « Raku » (terre enfumée, sombre). Un émail de marque
+   interchangeable, un rouge de fer réservé à ce qui demande une action.
+   Ordre d'inclusion : tokens.css, puis components.css.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Émail de marque (interchangeable) ----------
+     Changer de marque = changer ces valeurs, ou poser
+     data-glaze="aubergine|cobalt|tenmoku|sarcelle|ardoise" sur <html>.   */
+  --g-h: 335;          /* teinte OKLCH */
+  --g-c: 0.11;         /* chroma */
+  --g-l: 0.42;         /* luminance en face Porcelaine */
+  --g-l-dark: 0.8;     /* luminance en face Raku */
+
+  /* ---------- Face « Porcelaine » ---------- */
+  --ground:     #C6D5CB;   /* la planche : céladon profond, couleur de fond assumée */
+  --ground-2:   #B9CABF;   /* creux de la planche */
+  --tile:       #F6F6F1;   /* biscuit de porcelaine : les pièces posées */
+  --tile-2:     #EDEEE7;   /* survol, pièce secondaire */
+  --well:       #E3E6DE;   /* creux dans une pièce : champs, pistes */
+  --ink:        #16221D;
+  --ink-2:      #34443D;   /* texte secondaire */
+  --ink-3:      #4A5A53;   /* légendes */
+  --rule:       rgb(22 34 29 / 0.12);
+  --rule-2:     rgb(22 34 29 / 0.24);
+  --speck:      rgb(52 40 30 / 0.16);   /* chamotte : points de grès du fond */
+
+  --glaze:      oklch(var(--g-l) var(--g-c) var(--g-h));
+  --glaze-ink:  oklch(calc(var(--g-l) - 0.03) var(--g-c) var(--g-h));
+  --glaze-hi:   oklch(calc(var(--g-l) + 0.12) calc(var(--g-c) * 0.9) var(--g-h));   /* reflet */
+  --glaze-deep: oklch(calc(var(--g-l) - 0.09) var(--g-c) var(--g-h));               /* émail accumulé au pied */
+  --glaze-wash: oklch(0.92 calc(var(--g-c) * 0.32) var(--g-h));
+  --on-glaze:   #FFFFFF;
+
+  --signal:      #A3261E;  /* rouge de fer : retard, erreur, suppression */
+  --signal-wash: #F4DCD6;
+  --on-signal:   #FFFFFF;
+
+  /* Relief : les pièces sont posées (ombre de contact), seules les pièces
+     qu'on presse ont l'épaisseur et le reflet de l'émail. */
+  --rest:   0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(30 50 40 / 0.10), 0 14px 28px -20px rgb(30 50 40 / 0.45);
+  --press:  inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -3px 0 rgb(0 0 0 / 0.16), 0 6px 14px -8px rgb(30 30 40 / 0.5);
+  --lift:   0 2px 4px rgb(30 50 40 / 0.08), 0 28px 60px -24px rgb(20 40 30 / 0.55);
+  --scrim:  rgb(24 38 32 / 0.42);
+
+  /* ---------- Typographie ---------- */
+  --font-sans: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+  --font-soft: "Fraunces", "Iowan Old Style", Georgia, serif;   /* axe SOFT au maximum */
+
+  --fs-xs: 0.75rem;     /* 12 */
+  --fs-sm: 0.8125rem;   /* 13 */
+  --fs-md: 0.9375rem;   /* 15 */
+  --fs-lg: 1.125rem;    /* 18 */
+  --fs-xl: 2.75rem;     /* 44 : titres de page */
+  --fs-2xl: 3.5rem;     /* 56 : chiffre focal */
+
+  /* ---------- Espace ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --row: 52px;
+  --ctl: 42px;
+  --dock: 232px;
+
+  /* ---------- Galbe (forme) ---------- */
+  --r-ctl: 14px;
+  --r-tile: 22px;
+  --r-layer: 28px;
+
+  /* ---------- Mouvement ---------- */
+  --t-fast: 160ms;
+  --t-mid: 320ms;
+  --t-slow: 700ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-clay: cubic-bezier(.3, 1.45, .45, 1);    /* la terre reprend sa forme après pression */
+  --ease-pour: cubic-bezier(.65, 0, .25, 1);      /* émail qui coule */
+}
+
+/* ---------- Face « Raku » ---------- */
+:root[data-theme="raku"] {
+  color-scheme: dark;
+  --ground:     #1A1F1D;
+  --ground-2:   #141816;
+  --tile:       #252C29;
+  --tile-2:     #2C3431;
+  --well:       #1C2220;
+  --ink:        #EEF1EC;
+  --ink-2:      #C3CCC6;
+  --ink-3:      #A2ADA7;
+  --rule:       rgb(238 241 236 / 0.10);
+  --rule-2:     rgb(238 241 236 / 0.22);
+  --speck:      rgb(238 241 236 / 0.07);
+
+  --glaze:      oklch(var(--g-l-dark) var(--g-c) var(--g-h));
+  --glaze-ink:  oklch(var(--g-l-dark) var(--g-c) var(--g-h));
+  --glaze-hi:   oklch(calc(var(--g-l-dark) + 0.08) calc(var(--g-c) * 0.8) var(--g-h));
+  --glaze-deep: oklch(calc(var(--g-l-dark) - 0.12) var(--g-c) var(--g-h));
+  --glaze-wash: oklch(0.32 calc(var(--g-c) * 0.5) var(--g-h));
+  --on-glaze:   #16120F;
+
+  --signal:      #FF8B7C;
+  --signal-wash: #43231F;
+  --on-signal:   #16120F;
+
+  --rest:   0 1px 0 rgb(255 255 255 / 0.05) inset, 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 30px -18px rgb(0 0 0 / 0.8);
+  --press:  inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -3px 0 rgb(0 0 0 / 0.25), 0 8px 16px -8px rgb(0 0 0 / 0.7);
+  --lift:   0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -20px rgb(0 0 0 / 0.85);
+  --scrim:  rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Émaux livrés ---------- */
+:root[data-glaze="cobalt"]   { --g-h: 262; --g-c: 0.14;  --g-l: 0.43; --g-l-dark: 0.79; }
+:root[data-glaze="tenmoku"]  { --g-h: 52;  --g-c: 0.095; --g-l: 0.44; --g-l-dark: 0.8; }
+:root[data-glaze="sarcelle"] { --g-h: 205; --g-c: 0.085; --g-l: 0.42; --g-l-dark: 0.8; }
+:root[data-glaze="ardoise"]  { --g-h: 250; --g-c: 0.03;  --g-l: 0.4;  --g-l-dark: 0.82; }
+
+/* ---------- Galbes livrés ---------- */
+:root[data-form="moule"]  { --r-ctl: 9px; --r-tile: 14px; --r-layer: 18px; }
+:root[data-form="taille"] { --r-ctl: 4px; --r-tile: 6px;  --r-layer: 10px; }
+
+/* ---------- Densité ---------- */
+:root[data-density="compacte"] {
+  --row: 44px; --ctl: 38px;
+  --s-5: 20px; --s-6: 26px; --s-7: 38px;
+}

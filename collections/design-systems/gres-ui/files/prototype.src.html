@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cadran UI · coque SaaS</title>
-<meta name="description" content="Cadran UI : coque d'application SaaS générique, deux faces Opaline et Nuit, métal de marque interchangeable.">
+<title>Grès UI · coque SaaS</title>
+<meta name="description" content="Grès UI : coque d'application SaaS générique en matière douce, deux faces Porcelaine et Raku, émail de marque interchangeable.">
 <script>
   /* Face et réglages posés avant le premier rendu (pas de flash). */
   (function () {
     try {
-      var p = JSON.parse(localStorage.getItem("cadran.prefs") || "{}"), d = document.documentElement;
-      d.dataset.theme = p.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "nuit" : "opaline");
-      if (p.metal && p.metal !== "bronze") d.dataset.metal = p.metal;
-      if (p.case && p.case !== "coussin") d.dataset.case = p.case;
+      var p = JSON.parse(localStorage.getItem("gres.prefs") || "{}"), d = document.documentElement;
+      d.dataset.theme = p.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "raku" : "porcelaine");
+      if (p.glaze && p.glaze !== "aubergine") d.dataset.glaze = p.glaze;
+      if (p.form && p.form !== "tourne") d.dataset.form = p.form;
       if (p.density === "compacte") d.dataset.density = "compacte";
-    } catch (e) { document.documentElement.dataset.theme = "opaline"; }
+    } catch (e) { document.documentElement.dataset.theme = "porcelaine"; }
   })();
 </script>
 <style>
@@ -25,46 +25,48 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <!-- Jeu d'icônes dessiné pour Cadran : traits fins à bouts carrés, comme une gravure de cadran. -->
-  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
-  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-export" viewBox="0 0 20 20"><path d="M10 3v9m-3.5-3.5L10 12l3.5-3.5M4 14.5V17h12v-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
-  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M6 4.5h3v11H6zM11 4.5h3v11h-3z" fill="currentColor"/></symbol>
-  <symbol id="i-reset" viewBox="0 0 20 20"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4 3.5V7h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-archive" viewBox="0 0 20 20"><path d="M3.5 4.5h13v3h-13zM5 7.5V16h10V7.5M8 10.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-shift" viewBox="0 0 20 20"><path d="M3 10h12m-3.5-3.5L15 10l-3.5 3.5M17 5v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-chrono" viewBox="0 0 20 20"><circle cx="10" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 11V7.5M8 2.5h4M15 5l1.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 20 20"><path d="M7 7h9v9H7zM4 13V4h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l.8 10h6.4L14 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  <!-- Jeu d'icônes dessiné pour Grès : traits pleins à bouts ronds, formes de pièces tournées. -->
+  <symbol id="i-atelier" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 7.5c0-1.5 1.2-2 2-3M13 7.5c0-1.5 1.2-2 2-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-missions" viewBox="0 0 24 24"><rect x="4" y="13.5" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="4.5" width="12" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-temps" viewBox="0 0 24 24"><path d="M4 18.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 18.5a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 16.5V19h14v-2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.8l9-6.2a1 1 0 0 0 0-1.6l-9-6.2c-.7-.5-1.6 0-1.6.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5.5 12a6.5 6.5 0 1 0 2.2-4.9M5 4v4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 9.5v7a2.5 2.5 0 0 0 2.5 2.5h7a2.5 2.5 0 0 0 2.5-2.5v-7M10 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-shift" viewBox="0 0 24 24"><path d="M4 12h13m-4-4 4 4-4 4M20 6v12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 5.5A2 2 0 0 0 13.5 4.5h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 1 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l.8 11a2 2 0 0 0 2 1.8h4.4a2 2 0 0 0 2-1.8L17 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Aller au contenu</a>
 
 <div class="app">
-  <aside class="rail" aria-label="Navigation principale">
+  <aside class="dock" aria-label="Navigation principale">
     <div class="brand">
-      <span class="brand-clock" id="brandClock" role="img" aria-label="Heure locale">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" class="bc-ring"/><g class="bc-ticks"></g><line class="bc-h" x1="20" y1="20" x2="20" y2="11"/><line class="bc-m" x1="20" y1="20" x2="20" y2="6"/><circle cx="20" cy="20" r="1.8" class="bc-hub"/></svg>
-      </span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-text"><strong>Votre marque</strong><span>Espace de démonstration</span></span>
     </div>
 
     <nav class="nav" aria-label="Rubriques">
+      <span class="pebble" id="pebble" aria-hidden="true"></span>
       <ul>
-        <li><a href="#cadran" data-route="cadran"><span class="idx" aria-hidden="true">12</span><span class="lbl">Cadran</span></a></li>
-        <li><a href="#missions" data-route="missions"><span class="idx" aria-hidden="true">3</span><span class="lbl">Missions</span><span class="nav-late" id="navLate" hidden><span class="vh">, en retard : </span><b></b></span></a></li>
-        <li><a href="#chrono" data-route="chrono"><span class="idx" aria-hidden="true">6</span><span class="lbl">Chronographe</span><span class="nav-run" id="navRun" hidden><span class="vh">, en marche : <b></b></span></span></a></li>
-        <li><a href="#reglages" data-route="reglages"><span class="idx" aria-hidden="true">9</span><span class="lbl">Réglages</span></a></li>
+        <li><a href="#atelier" data-route="atelier"><svg class="ic" aria-hidden="true"><use href="#i-atelier"/></svg><span class="lbl">Atelier</span></a></li>
+        <li><a href="#missions" data-route="missions"><svg class="ic" aria-hidden="true"><use href="#i-missions"/></svg><span class="lbl">Missions</span><span class="nav-late" id="navLate" hidden><span class="vh">, en retard : </span><b></b></span></a></li>
+        <li><a href="#temps" data-route="temps"><svg class="ic" aria-hidden="true"><use href="#i-temps"/></svg><span class="lbl">Temps</span><span class="nav-run" id="navRun" hidden><span class="vh">, minuteur en marche : <b></b></span></span></a></li>
+        <li><a href="#reglages" data-route="reglages"><svg class="ic" aria-hidden="true"><use href="#i-reglages"/></svg><span class="lbl">Réglages</span></a></li>
       </ul>
-      <span class="hand" id="navHand" aria-hidden="true"><svg viewBox="0 0 44 14"><circle cx="7" cy="7" r="5"/><circle cx="7" cy="7" r="1.6" class="pin"/><path d="M11 5.6 42 7 11 8.4z"/></svg></span>
     </nav>
 
-    <div class="reserve" id="reserve">
-      <svg viewBox="0 0 120 64" aria-hidden="true" class="reserve-arc"><g id="reserveTicks"></g><line id="reserveNeedle" x1="60" y1="58" x2="60" y2="16"/><circle cx="60" cy="58" r="3.5"/></svg>
-      <p><strong id="reserveVal">0 h</strong> <span>de capacité libre cette semaine</span></p>
+    <div class="spare" id="reserve">
+      <p class="spare-lbl">Capacité libre cette semaine</p>
+      <p class="spare-val"><strong id="reserveVal">0 h</strong> <span id="reserveOf">sur 133 h</span></p>
+      <span class="tube" aria-hidden="true"><span class="tube-fill" id="reserveFill"></span></span>
     </div>
 
     <button class="me" id="meBtn" type="button">
@@ -74,51 +76,49 @@
   </aside>
 
   <header class="top">
-    <p class="crumb"><span class="crumb-idx" id="crumbIdx" aria-hidden="true">12</span><span id="crumbLbl">Cadran</span></p>
+    <p class="crumb" id="crumbLbl">Atelier</p>
     <button class="search" id="openPalette" type="button" aria-keyshortcuts="Control+K /">
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <span class="search-lbl">Rechercher ou aller à</span><kbd>Ctrl K</kbd>
     </button>
-    <button class="phase" id="faceBtn" type="button">
-      <span class="phase-win" aria-hidden="true"><span class="phase-disc"><i class="sun"></i><i class="moon"></i></span></span>
-      <span class="vh">Face </span><span class="phase-lbl" id="faceLbl">Opaline</span><span class="vh" id="faceNext">, passer en face Nuit</span>
+    <button class="face" id="faceBtn" type="button">
+      <span class="face-track" aria-hidden="true"><span class="face-knob"></span></span>
+      <span class="vh">Face </span><span class="face-lbl" id="faceLbl">Porcelaine</span><span class="vh" id="faceNext">, passer en face Raku</span>
     </button>
     <button class="btn primary" id="newBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="new-lbl">Nouvelle mission</span></button>
   </header>
 
   <main id="main" tabindex="-1">
 
-    <!-- ===================== 12 · CADRAN ===================== -->
-    <section class="view" id="v-cadran" data-view="cadran" aria-labelledby="h-cadran">
+    <!-- ===================== ATELIER ===================== -->
+    <section class="view" id="v-atelier" data-view="atelier" aria-labelledby="h-atelier">
       <header class="page-head" data-set>
         <div class="ph-title">
-          <h1 id="h-cadran" class="dial-title">Semaine <span id="weekNo">49</span></h1>
-          <p class="ph-sub" id="weekSpan">du lundi au dimanche</p>
+          <h1 id="h-atelier" class="soft-title" tabindex="-1">Cette semaine</h1>
+          <p class="ph-sub" id="weekSpan">Semaine 49</p>
         </div>
-        <div class="daydate" id="dayDate" role="img" aria-label="Aujourd'hui">
-          <span class="dd-win dd-day" id="ddDay">jeu.</span><span class="dd-win dd-num" id="ddNum">4</span>
-        </div>
-        <p class="caseback">Données fictives<br><span>calibre de démonstration</span></p>
+        <p class="specimen"><span class="specimen-dot" aria-hidden="true"></span>Pièces d'exposition : données fictives</p>
       </header>
 
       <section class="focal" aria-labelledby="h-next" data-set>
         <div class="focal-head">
           <div class="next">
-            <h2 id="h-next" class="lbl-cap">Prochain jalon</h2>
-            <p class="next-name" id="nextName"><button type="button" class="link-quiet" id="nextOpen">…</button></p>
+            <h2 id="h-next" class="lbl">Prochain jalon</h2>
+            <p class="next-name"><button type="button" class="link-quiet" id="nextOpen">…</button></p>
             <p class="next-meta" id="nextMeta"></p>
           </div>
-          <div class="countdown" id="countdown" role="group" aria-labelledby="h-next">
-            <span class="cd"><span class="guichet" id="cdD" data-pad="2"></span><span class="cd-u">jours</span></span>
-            <span class="cd"><span class="guichet" id="cdH" data-pad="2"></span><span class="cd-u">heures</span></span>
-            <span class="cd"><span class="guichet" id="cdM" data-pad="2"></span><span class="cd-u">minutes</span></span>
-            <p class="vh" id="cdText" aria-live="off"></p>
-          </div>
+          <p class="countdown" id="countdown">
+            <span class="cd-pre">dans</span>
+            <span class="cd"><span class="cd-n" id="cdD">0</span><span class="cd-u">j</span></span>
+            <span class="cd"><span class="cd-n" id="cdH">0</span><span class="cd-u">h</span></span>
+            <span class="cd"><span class="cd-n" id="cdM">0</span><span class="cd-u">min</span></span>
+            <span class="vh" id="cdText"></span>
+          </p>
         </div>
         <div class="week" id="week">
           <svg class="week-svg" id="weekSvg" aria-hidden="true"></svg>
           <div class="week-ms" id="weekMs" role="group" aria-label="Jalons de la semaine"></div>
-          <div class="now-hand" id="nowHand" aria-hidden="true"><span class="now-lbl" id="nowLbl">00:00</span></div>
+          <div class="now" id="nowHand" aria-hidden="true"><span class="now-lbl" id="nowLbl">00:00</span></div>
           <div class="ms-tip" id="msTip" role="tooltip" hidden></div>
         </div>
         <ul class="legend" aria-label="Légende">
@@ -130,11 +130,18 @@
       </section>
 
       <div class="instruments">
-        <section class="plate capa" aria-labelledby="h-capa" data-set>
+        <section class="tile capa" aria-labelledby="h-capa" data-set>
           <h2 id="h-capa" class="blk-title">Charge de l'équipe</h2>
-          <div class="subdial" id="capaDial" role="img" aria-label="Charge">
-            <svg viewBox="0 0 200 200" aria-hidden="true"><g id="capaTicks"></g><g class="needle" id="capaNeedle"><path d="M100 104 98.6 100 100 30 101.4 100z"/><circle cx="100" cy="100" r="6"/><circle cx="100" cy="100" r="2" class="pin"/></g></svg>
-            <p class="sd-val"><span id="capaPct">0</span><small> %</small></p>
+          <div class="bowl" id="capaDial" role="img" aria-label="Charge">
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <defs><clipPath id="bowlClip"><path d="M18 30h184a92 92 0 0 1-184 0Z"/></clipPath></defs>
+              <path class="bowl-in" d="M18 30h184a92 92 0 0 1-184 0Z"/>
+              <g clip-path="url(#bowlClip)"><g class="bowl-liquid" id="bowlLiquid"><path id="bowlWave" d="M-40 0h300v200H-40Z"/></g></g>
+              <path class="bowl-rim" d="M10 30h200"/>
+              <path class="bowl-out" d="M18 30a92 92 0 0 0 184 0"/>
+              <path class="bowl-foot" d="M86 120.5h48"/>
+            </svg>
+            <p class="bowl-val"><span id="capaPct">0</span><small> %</small></p>
           </div>
           <p class="capa-cap" id="capaCap"></p>
         </section>
@@ -144,7 +151,7 @@
             <h2 id="h-hours" class="blk-title">Temps saisi par jour</h2>
             <p class="blk-aside" id="hoursTotal"></p>
           </div>
-          <div class="batons" id="batons" tabindex="0" role="group" aria-roledescription="graphique" aria-label="Temps saisi par jour, flèches pour parcourir"></div>
+          <div class="stacks" id="batons" tabindex="0" role="group" aria-roledescription="graphique" aria-label="Temps saisi par jour"></div>
           <p class="vh" id="batonsLive" aria-live="polite"></p>
         </section>
 
@@ -156,7 +163,7 @@
       </div>
 
       <div class="lower">
-        <section class="bare team" aria-labelledby="h-team" data-set>
+        <section class="tile team" aria-labelledby="h-team" data-set>
           <h2 id="h-team" class="blk-title">Équipe, semaine en cours</h2>
           <ul class="team-list" id="teamList"></ul>
         </section>
@@ -167,11 +174,11 @@
       </div>
     </section>
 
-    <!-- ===================== 3 · MISSIONS ===================== -->
+    <!-- ===================== MISSIONS ===================== -->
     <section class="view" id="v-missions" data-view="missions" aria-labelledby="h-missions" hidden>
       <header class="page-head" data-set>
         <div class="ph-title">
-          <h1 id="h-missions" class="dial-title" tabindex="-1">Missions</h1>
+          <h1 id="h-missions" class="soft-title" tabindex="-1">Missions</h1>
           <p class="ph-sub" id="mSub"></p>
         </div>
         <div class="ph-actions">
@@ -219,7 +226,7 @@
               <th scope="col" class="c-client">Client</th>
               <th scope="col" class="c-owner">Responsable</th>
               <th scope="col" aria-sort="ascending"><button type="button" class="sort" data-sort="due">Prochain jalon</button></th>
-              <th scope="col" class="c-prog">Avancement</th>
+              <th scope="col" class="c-prog">Jalons</th>
               <th scope="col" class="c-num" aria-sort="none"><button type="button" class="sort" data-sort="hours">Temps</button></th>
               <th scope="col">État</th>
             </tr>
@@ -230,41 +237,32 @@
       </div>
     </section>
 
-    <!-- ===================== 6 · CHRONOGRAPHE ===================== -->
-    <section class="view" id="v-chrono" data-view="chrono" aria-labelledby="h-chrono" hidden>
+    <!-- ===================== TEMPS ===================== -->
+    <section class="view" id="v-temps" data-view="temps" aria-labelledby="h-temps" hidden>
       <header class="page-head" data-set>
         <div class="ph-title">
-          <h1 id="h-chrono" class="dial-title" tabindex="-1">Chronographe</h1>
+          <h1 id="h-temps" class="soft-title" tabindex="-1">Temps</h1>
           <p class="ph-sub">Mesurer le temps passé sur une mission, puis l'enregistrer.</p>
         </div>
       </header>
 
-      <div class="chrono-grid">
-        <section class="chrono" aria-labelledby="h-chrono-i" data-set>
-          <h2 id="h-chrono-i" class="vh">Instrument</h2>
-          <div class="chrono-body">
-            <div class="chrono-case">
-            <svg class="chrono-dial" viewBox="0 0 320 320" aria-hidden="true">
-              <g id="chTicks"></g>
-              <g class="ch-sub" transform="translate(160 214)">
-                <circle r="38" class="sub-face"/>
-                <g id="chSubTicks"></g>
-                <line id="chMinHand" x1="0" y1="4" x2="0" y2="-30" class="sub-hand"/>
-                <circle r="3"/>
-              </g>
-              <g id="chSec" class="sec-hand"><line x1="160" y1="186" x2="160" y2="22"/><circle cx="160" cy="160" r="7"/><circle cx="160" cy="160" r="2.2" class="pin"/></g>
+      <div class="timer-grid">
+        <section class="timer" aria-labelledby="h-timer" data-set>
+          <h2 id="h-timer" class="vh">Minuteur</h2>
+          <div class="dome-wrap">
+            <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+              <circle class="ring-track" cx="150" cy="150" r="136"/>
+              <g id="ringTicks"></g>
+              <circle class="ring-fill" id="ringFill" cx="150" cy="150" r="136" pathLength="60"/>
             </svg>
-            <p class="chrono-read"><span class="guichet g-sm" id="chH" data-pad="2"></span><b aria-hidden="true">:</b><span class="guichet g-sm" id="chM" data-pad="2"></span><b aria-hidden="true">:</b><span class="guichet g-sm" id="chS" data-pad="2"></span></p>
-            <p class="vh" id="chText" aria-live="polite"></p>
-            </div>
-            <div class="chrono-pushers">
-              <button class="pusher p-start" id="chStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Démarrer</span></button>
-              <button class="pusher p-reset" id="chReset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span>Remettre à zéro</span></button>
-            </div>
+            <button class="dome" id="chStart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="dome-lbl">Démarrer</span></button>
           </div>
+          <p class="read" aria-hidden="true"><span id="chH" data-v="00">00</span><i>:</i><span id="chM" data-v="00">00</span><i>:</i><span id="chS" data-v="00" class="sec">00</span></p>
+          <p class="vh" id="chText" aria-live="polite"></p>
+          <button class="btn ghost" id="chReset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>Remettre à zéro</button>
         </section>
 
-        <form class="plate log-form" id="logForm" novalidate aria-labelledby="h-log" data-set>
+        <form class="tile log-form" id="logForm" novalidate aria-labelledby="h-log" data-set>
           <h2 id="h-log" class="blk-title">Relevé</h2>
           <div class="fld">
             <label for="logMission">Mission</label>
@@ -283,7 +281,7 @@
               <button type="button" class="btn sm" data-add="60">+ 1 h</button>
             </div>
           </div>
-          <p class="err" id="logTimeErr" hidden>Le chronographe est à zéro : démarrez-le ou ajoutez du temps.</p>
+          <p class="err" id="logTimeErr" hidden>Le minuteur est à zéro : démarrez-le ou ajoutez du temps.</p>
           <button class="btn primary" type="submit" id="logSave">Enregistrer <span id="logAmount">0 min</span></button>
         </form>
       </div>
@@ -303,34 +301,34 @@
       </section>
     </section>
 
-    <!-- ===================== 9 · RÉGLAGES ===================== -->
+    <!-- ===================== RÉGLAGES ===================== -->
     <section class="view" id="v-reglages" data-view="reglages" aria-labelledby="h-reglages" hidden>
       <header class="page-head" data-set>
         <div class="ph-title">
-          <h1 id="h-reglages" class="dial-title" tabindex="-1">Réglages</h1>
+          <h1 id="h-reglages" class="soft-title" tabindex="-1">Réglages</h1>
           <p class="ph-sub">Habiller la coque aux couleurs d'un produit, et régler votre profil.</p>
         </div>
       </header>
 
       <div class="settings">
-        <section class="plate brandset" aria-labelledby="h-brand" data-set>
+        <section class="tile brandset" aria-labelledby="h-brand" data-set>
           <h2 id="h-brand" class="blk-title">Marque</h2>
           <fieldset class="opt-set">
-            <legend>Métal</legend>
-            <div class="swatches" id="metalSet">
-              <label class="sw"><input type="radio" name="metal" value="bronze" checked><span class="sw-chip" style="--sw: oklch(.47 .105 62)"></span><span>Bronze</span></label>
-              <label class="sw"><input type="radio" name="metal" value="acier"><span class="sw-chip" style="--sw: oklch(.46 .13 255)"></span><span>Acier bleui</span></label>
-              <label class="sw"><input type="radio" name="metal" value="or-rose"><span class="sw-chip" style="--sw: oklch(.48 .1 28)"></span><span>Or rose</span></label>
-              <label class="sw"><input type="radio" name="metal" value="rhodium"><span class="sw-chip" style="--sw: oklch(.44 .015 200)"></span><span>Rhodium</span></label>
-              <label class="sw"><input type="radio" name="metal" value="email"><span class="sw-chip" style="--sw: oklch(.45 .09 165)"></span><span>Émail vert</span></label>
+            <legend>Émail</legend>
+            <div class="swatches" id="glazeSet">
+              <label class="sw"><input type="radio" name="glaze" value="aubergine" checked><span class="sw-chip" style="--sw: oklch(.42 .11 335)"></span><span>Aubergine</span></label>
+              <label class="sw"><input type="radio" name="glaze" value="cobalt"><span class="sw-chip" style="--sw: oklch(.43 .14 262)"></span><span>Cobalt</span></label>
+              <label class="sw"><input type="radio" name="glaze" value="tenmoku"><span class="sw-chip" style="--sw: oklch(.44 .095 52)"></span><span>Tenmoku</span></label>
+              <label class="sw"><input type="radio" name="glaze" value="sarcelle"><span class="sw-chip" style="--sw: oklch(.42 .085 205)"></span><span>Sarcelle</span></label>
+              <label class="sw"><input type="radio" name="glaze" value="ardoise"><span class="sw-chip" style="--sw: oklch(.4 .03 250)"></span><span>Ardoise</span></label>
             </div>
           </fieldset>
           <fieldset class="opt-set">
-            <legend>Boîte</legend>
-            <div class="radios" id="caseSet">
-              <label class="rd"><input type="radio" name="case" value="arete"><span class="rd-shape s-arete" aria-hidden="true"></span><span>Arête</span></label>
-              <label class="rd"><input type="radio" name="case" value="coussin" checked><span class="rd-shape s-coussin" aria-hidden="true"></span><span>Coussin</span></label>
-              <label class="rd"><input type="radio" name="case" value="galet"><span class="rd-shape s-galet" aria-hidden="true"></span><span>Galet</span></label>
+            <legend>Galbe</legend>
+            <div class="radios" id="formSet">
+              <label class="rd"><input type="radio" name="form" value="tourne" checked><span class="rd-shape s-tourne" aria-hidden="true"></span><span>Tourné</span></label>
+              <label class="rd"><input type="radio" name="form" value="moule"><span class="rd-shape s-moule" aria-hidden="true"></span><span>Moulé</span></label>
+              <label class="rd"><input type="radio" name="form" value="taille"><span class="rd-shape s-taille" aria-hidden="true"></span><span>Taillé</span></label>
             </div>
           </fieldset>
           <fieldset class="opt-set">
@@ -348,7 +346,7 @@
         </section>
 
         <div class="settings-side">
-          <form class="plate" id="profForm" novalidate aria-labelledby="h-prof" data-set>
+          <form class="tile" id="profForm" novalidate aria-labelledby="h-prof" data-set>
             <h2 id="h-prof" class="blk-title">Profil</h2>
             <div class="fld">
               <label for="pName">Nom affiché</label>
@@ -391,7 +389,7 @@
     </header>
     <div class="d-facts" id="dFacts"></div>
     <div class="d-actions">
-      <button class="btn primary" type="button" id="dChrono"><svg class="ic" aria-hidden="true"><use href="#i-chrono"/></svg>Chronométrer</button>
+      <button class="btn primary" type="button" id="dChrono"><svg class="ic" aria-hidden="true"><use href="#i-temps"/></svg>Chronométrer</button>
       <button class="btn" type="button" id="dDeliver"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Marquer livrée</button>
       <button class="btn ghost" type="button" id="dArchive"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg>Archiver</button>
     </div>
