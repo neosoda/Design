@@ -1,0 +1,34 @@
+/* Bosquet Estates : tokens extraits de prototype.html (clair par défaut, sombre via [data-theme="dark"]). */
+:root{
+  --font:"Bosquet Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  /* matière */
+  --page:#dcdcd9; --shell:#ebebe8; --card:#f9f9f7; --card-2:#f1f1ee; --sunk:#e4e4e0;
+  --ink:#141915; --ink-2:#2b322d; --muted:#5a625c; --faint:#9aa29c; --line:rgba(22,32,26,.09); --line-2:rgba(22,32,26,.16);
+  /* marque */
+  --forest:#2b5640; --forest-2:#1d3d2c; --forest-soft:#dcebe0; --on-forest:#fff;
+  --sage:#93c39f; --lavender:#aaa7de; --mist:#c3d1dc; --sand:#e6d197;
+  --up:#24603b; --up-bg:#e1efe4; --down:#9b2f2f; --down-bg:#f6e3e1; --warn:#7a5a0c; --warn-bg:#f5ecd1;
+  --alert:#d8443c;
+  --rail:#fbfbf9; --chip:#141915; --on-chip:#fff;
+  --tip:#1b211d; --on-tip:#f2f4f2;
+  --shadow-1:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(20,30,24,.05);
+  --shadow-2:0 18px 40px -22px rgba(25,45,33,.35),0 2px 6px rgba(20,30,24,.06);
+  --shadow-shell:0 30px 80px -40px rgba(20,40,28,.45);
+  --r-shell:30px; --r-card:20px; --r-in:12px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.5,0,.75,0); --ease-io:cubic-bezier(.7,0,.2,1);
+  --spring:cubic-bezier(.34,1.42,.5,1);
+  --intro-a:#33503f; --intro-b:#101c15;
+}
+[data-theme="dark"]{
+  --page:#0b0f0c; --shell:#121814; --card:#19201b; --card-2:#1f2722; --sunk:#151b17;
+  --ink:#edf1ee; --ink-2:#d3dad5; --muted:#a2aca5; --faint:#6b756e; --line:rgba(220,235,225,.08); --line-2:rgba(220,235,225,.15);
+  --forest:#7cc093; --forest-2:#a6dab5; --forest-soft:#20352a; --on-forest:#0c1510;
+  --sage:#6fae82; --lavender:#8d8ad0; --mist:#6f8596; --sand:#c7af69;
+  --up:#94d6a8; --up-bg:#1f3428; --down:#f0a49c; --down-bg:#3a2220; --warn:#ecd08a; --warn-bg:#342b16;
+  --rail:#19201b; --chip:#edf1ee; --on-chip:#101511;
+  --tip:#edf1ee; --on-tip:#101511;
+  --shadow-1:0 1px 0 rgba(255,255,255,.03) inset;
+  --shadow-2:0 18px 40px -22px rgba(0,0,0,.7);
+  --shadow-shell:0 30px 80px -40px rgba(0,0,0,.8);
+}
