@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="opaline">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveau produit · Cadran UI</title>
+<!-- Coque de départ Cadran UI, sans données.
+     Polices : Archivo et Bodoni Moda (fonts/, SIL OFL 1.1), ou les replis système.
+     Marque : poser data-metal / data-case / data-density sur <html>, ou coller les tokens
+     copiés depuis Réglages > Marque du prototype. -->
+<style>
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 900; font-display: swap; src: url(fonts/bodoni-moda.woff2) format("woff2"); }
+</style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="app">
+  <aside class="rail" aria-label="Navigation principale">
+    <div class="brand">
+      <span class="avatar" aria-hidden="true">[L]</span>
+      <span class="brand-text"><strong>[Nom du produit]</strong><span>[Espace]</span></span>
+    </div>
+    <nav class="nav" aria-label="Rubriques">
+      <ul>
+        <!-- Jusqu'à quatre rubriques, posées aux quarts du cadran : 12, 3, 6, 9. -->
+        <li><a href="#accueil" data-route="accueil" aria-current="page"><span class="idx" aria-hidden="true">12</span><span class="lbl">Accueil</span></a></li>
+        <li><a href="#reglages" data-route="reglages"><span class="idx" aria-hidden="true">3</span><span class="lbl">Réglages</span></a></li>
+      </ul>
+      <span class="hand" id="navHand" aria-hidden="true"><svg viewBox="0 0 44 14"><circle cx="7" cy="7" r="5"/><circle cx="7" cy="7" r="1.6" class="pin"/><path d="M11 5.6 42 7 11 8.4z"/></svg></span>
+    </nav>
+  </aside>
+
+  <header class="top">
+    <p class="crumb"><span class="crumb-idx" id="crumbIdx" aria-hidden="true">12</span><span id="crumbLbl">Accueil</span></p>
+    <button class="phase" id="faceBtn" type="button">
+      <span class="phase-win" aria-hidden="true"><span class="phase-disc"><i class="sun"></i><i class="moon"></i></span></span>
+      <span class="vh">Face </span><span class="phase-lbl" id="faceLbl">Opaline</span><span class="vh" id="faceNext">, passer en face Nuit</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="view" data-view="accueil" aria-labelledby="h-accueil">
+      <header class="page-head">
+        <div class="ph-title">
+          <h1 id="h-accueil" class="dial-title" tabindex="-1">Accueil</h1>
+          <p class="ph-sub">Le premier écran utile du produit.</p>
+        </div>
+      </header>
+      <!-- Un seul élément focal par écran : .focal (guilloché et rehaut). -->
+      <section class="focal" aria-labelledby="h-focal">
+        <h2 id="h-focal" class="lbl-cap">Élément focal</h2>
+        <p class="next-name">Remplacez ce bloc par l'information qui compte le plus ici.</p>
+      </section>
+      <div class="lower">
+        <section class="plate" aria-labelledby="h-a"><h2 id="h-a" class="blk-title">Ce qu'on manipule</h2><p class="ph-sub">.plate : formulaires, listes d'actions.</p></section>
+        <section class="bare" aria-labelledby="h-b"><h2 id="h-b" class="blk-title">Ce qu'on lit</h2><p class="ph-sub">.bare : annoncé par un chemin de fer, sans fiche.</p></section>
+      </div>
+    </section>
+    <section class="view" data-view="reglages" aria-labelledby="h-reglages" hidden>
+      <header class="page-head"><div class="ph-title"><h1 id="h-reglages" class="dial-title" tabindex="-1">Réglages</h1></div></header>
+      <div class="plate state">
+        <h2>Rien à régler pour l'instant</h2>
+        <p>Chaque vue de données prévoit quatre états : chargement, vide, aucun résultat, erreur.</p>
+        <a class="btn primary" href="#accueil">Revenir à l'accueil</a>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, $ = s => document.querySelector(s);
+  const saved = localStorage.getItem("starter.face");
+  const setFace = f => { root.dataset.theme = f; $("#faceLbl").textContent = f === "nuit" ? "Nuit" : "Opaline"; $("#faceNext").textContent = f === "nuit" ? ", passer en face Opaline" : ", passer en face Nuit"; };
+  setFace(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "nuit" : "opaline"));
+  $("#faceBtn").addEventListener("click", () => {
+    const f = root.dataset.theme === "nuit" ? "opaline" : "nuit"; localStorage.setItem("starter.face", f);
+    document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(() => setFace(f)) : setFace(f);
+  });
+  const LBL = { accueil: ["12", "Accueil"], reglages: ["3", "Réglages"] };
+  function route(focus) {
+    const r = LBL[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
+    document.querySelectorAll(".view").forEach(v => { v.hidden = v.dataset.view !== r; });
+    document.querySelectorAll(".nav a").forEach(a => a.dataset.route === r ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    $("#crumbIdx").textContent = LBL[r][0]; $("#crumbLbl").textContent = LBL[r][1];
+    const a = $(".nav a[aria-current]"), h = $("#navHand");
+    if (matchMedia("(max-width: 760px)").matches) { const n = $(".nav").getBoundingClientRect(), b = a.getBoundingClientRect(); h.style.setProperty("--hx", `${b.left - n.left + b.width / 2 - 6}px`); }
+    else h.style.setProperty("--hy", `${a.offsetTop + a.offsetHeight / 2 - 7}px`);
+    if (focus) $(`[data-view="${r}"] h1`).focus();
+  }
+  addEventListener("hashchange", () => route(true)); addEventListener("resize", () => route(false)); route(false);
+})();
+</script>
+</body>
+</html>

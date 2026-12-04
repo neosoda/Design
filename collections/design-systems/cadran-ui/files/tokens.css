@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Cadran UI : tokens
+   Une coque SaaS pensée comme un cadran de montre : deux faces, « Opaline »
+   (cadran argenté, clair) et « Nuit » (cadran noir, index luminescents).
+   Un métal de marque interchangeable (aiguilles, index, action principale),
+   un rouge de cadran réservé à ce qui demande une action.
+   Ordre d'inclusion : tokens.css, puis components.css.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Métal de marque (interchangeable) ----------
+     Changer de marque = changer ces valeurs, ou poser
+     data-metal="bronze|acier|or-rose|rhodium|email" sur <html>.        */
+  --m-h: 62;            /* teinte OKLCH */
+  --m-c: 0.105;         /* chroma */
+  --m-l: 0.47;          /* luminance en face Opaline */
+  --m-l-dark: 0.8;      /* luminance en face Nuit */
+
+  /* ---------- Face « Opaline » ---------- */
+  --dial:        #E6E9E6;   /* fond de page : cadran opaline argenté, froid */
+  --plate:       #F7F8F6;   /* platine : fiches posées sur le cadran */
+  --plate-2:     #EFF1EE;   /* survol de ligne, platine secondaire */
+  --recess:      #D9DEDA;   /* creux : guichets, pistes, champs */
+  --ink:         #101614;   /* impression du cadran */
+  --ink-2:       #3B4441;   /* texte secondaire */
+  --ink-3:       #535C58;   /* légendes, index secondaires */
+  --rule:        rgb(16 22 20 / 0.12);
+  --rule-2:      rgb(16 22 20 / 0.26);
+  --track:       #A9B1AD;   /* graduations mineures */
+
+  --metal:       oklch(var(--m-l) var(--m-c) var(--m-h));
+  --metal-ink:   oklch(calc(var(--m-l) - 0.05) var(--m-c) var(--m-h));     /* texte en métal */
+  --metal-wash:  oklch(0.92 calc(var(--m-c) * 0.3) var(--m-h));            /* aplat très clair */
+  --metal-hi:    oklch(calc(var(--m-l) + 0.14) var(--m-c) var(--m-h));     /* arête polie */
+  --on-metal:    #FFFFFF;
+
+  --signal:      #B0222C;   /* rouge de cadran : retard, erreur, suppression */
+  --signal-wash: #F5DCDB;
+  --on-signal:   #FFFFFF;
+
+  --lume:        var(--ink);  /* aiguille « maintenant » ; luminescente en face Nuit */
+  --lume-glow:   none;
+
+  /* Élévation : les fiches sont posées (filet), seuls les calques flottent. */
+  --lift:   0 1px 0 rgb(16 22 20 / 0.05), 0 18px 40px -20px rgb(16 22 20 / 0.38);
+  --bevel:  inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(16 22 20 / 0.12);
+  --scrim:  rgb(10 15 13 / 0.45);
+
+  /* Guilloché : motif rayonnant gravé, uniquement derrière l'élément focal */
+  --guilloche-ink: rgb(16 22 20 / 0.055);
+
+  /* ---------- Typographie ---------- */
+  --font-sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;     /* axe de chasse 62 à 125 % */
+  --font-dial:  "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif; /* chiffres de cadran, titres */
+
+  --fs-xs: 0.75rem;     /* 12 : légendes, index */
+  --fs-sm: 0.8125rem;   /* 13 : tableaux, aides */
+  --fs-md: 0.9375rem;   /* 15 : texte courant */
+  --fs-lg: 1.125rem;    /* 18 : titres de bloc */
+  --fs-xl: 1.75rem;     /* 28 : titres de page (Bodoni) */
+  --fs-2xl: 2.75rem;    /* 44 : guichets du focal */
+  --fs-3xl: 4.5rem;     /* 72 : chiffre de page */
+
+  --stretch-narrow: 78%;   /* index, guichets, en-têtes de colonnes */
+  --stretch-wide:   112%;  /* gravures du cadran (une seule par écran) */
+
+  /* ---------- Espace ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
+  --row: 48px;           /* hauteur de ligne de tableau */
+  --ctl: 40px;           /* hauteur de contrôle */
+  --rail: 236px;
+
+  /* ---------- Boîte (forme) ---------- */
+  --r-ctl: 6px;
+  --r-card: 10px;
+  --r-layer: 14px;
+
+  /* ---------- Mouvement ---------- */
+  --t-fast: 140ms;
+  --t-mid: 280ms;
+  --t-slow: 620ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-wheel: cubic-bezier(.25, .9, .25, 1);   /* disque de guichet */
+  --ease-beat: cubic-bezier(.34, 1.56, .5, 1);   /* battement : léger dépassement puis arrêt */
+}
+
+/* ---------- Face « Nuit » ---------- */
+:root[data-theme="nuit"] {
+  color-scheme: dark;
+  --dial:        #0C1210;
+  --plate:       #131B18;
+  --plate-2:     #18221E;
+  --recess:      #090E0C;
+  --ink:         #E6ECE8;
+  --ink-2:       #B7C1BC;
+  --ink-3:       #929C97;
+  --rule:        rgb(230 236 232 / 0.11);
+  --rule-2:      rgb(230 236 232 / 0.24);
+  --track:       #4C5752;
+
+  --metal:       oklch(var(--m-l-dark) var(--m-c) var(--m-h));
+  --metal-ink:   oklch(var(--m-l-dark) var(--m-c) var(--m-h));
+  --metal-wash:  oklch(0.27 calc(var(--m-c) * 0.45) var(--m-h));
+  --metal-hi:    oklch(calc(var(--m-l-dark) + 0.08) var(--m-c) var(--m-h));
+  --on-metal:    #0C1210;
+
+  --signal:      #FF7D74;
+  --signal-wash: #3A1A1A;
+  --on-signal:   #0C1210;
+
+  --lume:        #BDF2CF;   /* luminescence : aiguille « maintenant », chiffre focal */
+  --lume-glow:   0 0 10px rgb(189 242 207 / 0.45);
+
+  --lift:   0 1px 0 rgb(255 255 255 / 0.04) inset, 0 22px 48px -18px rgb(0 0 0 / 0.75);
+  --bevel:  inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.35);
+  --scrim:  rgb(0 0 0 / 0.6);
+  --guilloche-ink: rgb(230 236 232 / 0.05);
+}
+
+/* ---------- Métaux livrés ---------- */
+:root[data-metal="acier"]   { --m-h: 255; --m-c: 0.13;  --m-l: 0.46; --m-l-dark: 0.79; } /* acier bleui */
+:root[data-metal="or-rose"] { --m-h: 28;  --m-c: 0.1;   --m-l: 0.48; --m-l-dark: 0.81; }
+:root[data-metal="rhodium"] { --m-h: 200; --m-c: 0.015; --m-l: 0.44; --m-l-dark: 0.82; }
+:root[data-metal="email"]   { --m-h: 165; --m-c: 0.09;  --m-l: 0.45; --m-l-dark: 0.8; }  /* émail vert */
+
+/* ---------- Boîtes livrées ---------- */
+:root[data-case="arete"] { --r-ctl: 2px;  --r-card: 3px;  --r-layer: 6px; }
+:root[data-case="galet"] { --r-ctl: 10px; --r-card: 18px; --r-layer: 24px; }
+
+/* ---------- Densité ---------- */
+:root[data-density="compacte"] {
+  --row: 40px; --ctl: 36px;
+  --s-5: 20px; --s-6: 26px; --s-7: 38px;
+}

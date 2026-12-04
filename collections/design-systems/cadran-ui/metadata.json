@@ -1,0 +1,17 @@
+{
+  "title": "Cadran UI",
+  "description": "Coque SaaS générique inspirée de l'horlogerie : faces Opaline et Nuit, aiguille de navigation, guichets à disques, chronographe, métal de marque interchangeable.",
+  "tags": [
+    "design-system",
+    "saas",
+    "dashboard",
+    "tokens",
+    "motion",
+    "dark-mode",
+    "accessibility"
+  ],
+  "source": "Création originale pour ce dépôt (Claude, à la demande de Neo, décembre 2026)",
+  "license": "MIT (code, tokens et prototype) · polices SIL OFL 1.1",
+  "usage": "reusable",
+  "preview": "preview.webp"
+}
