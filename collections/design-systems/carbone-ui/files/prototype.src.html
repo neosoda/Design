@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="copie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Carbone UI · Atelier Démo</title>
+<script>
+  /* Face et marque restaurées avant le premier rendu (évite le flash). */
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem("carbone-ui") || "{}"), r = document.documentElement;
+      if (!s.theme && matchMedia("(prefers-color-scheme: dark)").matches) s.theme = "carbone";
+      if (s.theme) r.dataset.theme = s.theme;
+      if (s.pigment && s.pigment !== "carbone") r.dataset.pigment = s.pigment;
+      if (s.shape && s.shape !== "net") r.dataset.shape = s.shape;
+      if (s.density && s.density !== "confortable") r.dataset.density = s.density;
+    } catch (e) {}
+  })();
+</script>
+<style>
+/*@fonts*/
+/*@tokens*/
+/*@components*/
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--pigment)" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="hatch-ink" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--ink)" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.1" style="fill:var(--pigment)"/>
+    </pattern>
+  </defs>
+  <symbol id="i-apercu" viewBox="0 0 20 20"><path d="M3 3h6v8H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 13h6v4H3z"/></symbol>
+  <symbol id="i-clients" viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 8h14M7 8v8"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 20 20"><path d="M5 3v14M5 5h10M5 10h7M5 15h9"/><path d="M3 5h0M3 10h0M3 15h0"/></symbol>
+  <symbol id="i-reglages" viewBox="0 0 20 20"><path d="M3 6h9M15 6h2M3 14h2M8 14h9"/><path d="M12 4v4h3V4zM5 12v4h3v-4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><path d="M8.5 3.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM12.2 12.2 17 17"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5 8 14.5 16 5.5"/></symbol>
+  <symbol id="i-face" viewBox="0 0 20 20"><path d="M10 3a7 7 0 1 0 0 14z" fill="currentColor"/><path d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></symbol>
+  <symbol id="i-reg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5"/><path d="M10 1v18M1 10h18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><path d="M7 7h10v10H7zM3 13V3h10"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+
+<div class="app">
+  <!-- ======================= Tranche (navigation) ======================= -->
+  <aside class="rail" aria-label="Espace de travail">
+    <div class="ws">
+      <span class="ws-mark" aria-hidden="true">AD</span>
+      <p class="ws-name"><strong>Atelier Démo</strong><span>Démonstration</span></p>
+    </div>
+
+    <nav class="tabs" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#apercu" data-route="apercu"><svg class="ic"><use href="#i-apercu"/></svg><span class="tl">Vue d'ensemble</span><span class="folio" aria-hidden="true">01</span></a></li>
+        <li><a href="#clients" data-route="clients"><svg class="ic"><use href="#i-clients"/></svg><span class="tl">Clients</span><span class="due" id="navDue" title="Factures en retard"></span><span class="folio" aria-hidden="true">02</span></a></li>
+        <li><a href="#journal" data-route="journal"><svg class="ic"><use href="#i-journal"/></svg><span class="tl">Journal</span><span class="folio" aria-hidden="true">03</span></a></li>
+        <li><a href="#reglages" data-route="reglages"><svg class="ic"><use href="#i-reglages"/></svg><span class="tl">Réglages</span><span class="folio" aria-hidden="true">04</span></a></li>
+      </ul>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </nav>
+
+    <div class="rail-foot">
+      <button class="find" type="button" data-palette><svg class="ic"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+      <div class="face" role="group" aria-label="Face de l'interface">
+        <button type="button" data-face="copie">Copie</button>
+        <button type="button" data-face="carbone">Carbone</button>
+      </div>
+      <a class="me" href="#reglages" data-goto-profile>
+        <span class="avatar" id="meInit" aria-hidden="true">AM</span>
+        <span class="me-txt"><strong id="meName">Alex Morel</strong><span id="meRole">Administration</span></span>
+      </a>
+      <p class="sig"><svg class="ic"><use href="#i-reg"/></svg>Carbone UI</p>
+    </div>
+  </aside>
+
+  <!-- ======================= Colonne principale ======================= -->
+  <div class="col">
+    <header class="bar">
+      <p class="crumb"><span class="crumb-ws">Atelier Démo</span><span class="crumb-sep" aria-hidden="true">/</span><strong id="crumbHere">Vue d'ensemble</strong></p>
+      <div class="bar-act">
+        <button class="btn ghost icon-only m-only" type="button" data-palette aria-label="Chercher"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button class="btn ghost icon-only m-only" type="button" id="faceFlip" aria-label="Changer de face (Copie ou Carbone)"><svg class="ic"><use href="#i-face"/></svg></button>
+        <button class="btn primary" type="button" data-new><svg class="ic"><use href="#i-plus"/></svg><span>Nouvelle fiche</span></button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ============ 01 · Vue d'ensemble ============ -->
+      <section class="view" data-view="apercu" aria-labelledby="h-apercu">
+        <header class="page-head" data-print>
+          <p class="folio-line"><span class="folio">Fo. 01</span><time id="today"></time></p>
+          <h1 id="h-apercu" class="page-title">Vue d'ensemble</h1>
+          <p class="stamp" title="Les chiffres, noms et adresses de cette démonstration sont fictifs">Spécimen</p>
+        </header>
+
+        <div class="ov">
+          <div class="focal-wrap" data-print>
+          <article class="sheet focal crop" aria-labelledby="h-mrr">
+            <div class="focal-head">
+              <div>
+                <h2 id="h-mrr" class="eyebrow-title">Revenu récurrent mensuel</h2>
+                <p class="hero-fig" id="mrr" data-print-type>0 €</p>
+                <p class="delta" id="mrrDelta"></p>
+              </div>
+              <div class="seg" role="group" aria-label="Période du graphique">
+                <button type="button" data-range="6" aria-pressed="false">6 mois</button>
+                <button type="button" data-range="12" aria-pressed="true">12 mois</button>
+              </div>
+            </div>
+            <figure class="chart" id="chart" tabindex="0" aria-describedby="chartHelp">
+              <svg id="chartSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="chart-tip" id="chartTip" hidden></div>
+              <figcaption class="sr" id="chartHelp">Graphique du revenu mensuel. Flèches gauche et droite pour parcourir les mois.</figcaption>
+            </figure>
+            <p class="sr" aria-live="polite" id="chartLive"></p>
+          </article>
+          </div>
+
+          <article class="sheet bare ledger" data-print aria-labelledby="h-ledger">
+            <h2 id="h-ledger" class="sheet-title">Registre</h2>
+            <dl class="ledger-rows">
+              <div><dt>Comptes actifs</dt><dd class="num" id="lgActive">0</dd></div>
+              <div><dt>Essais en cours</dt><dd class="num" id="lgTrial">0</dd></div>
+              <div><dt>Panier moyen</dt><dd class="num" id="lgAvg">0 €</dd></div>
+              <div class="is-signal"><dt>Factures en retard</dt><dd class="num" id="lgLate">0</dd></div>
+            </dl>
+            <a class="link-ink" href="#clients?f=retard" id="lateLink">Voir les retards</a>
+          </article>
+
+          <article class="sheet queue" data-print aria-labelledby="h-queue">
+            <header class="sheet-head">
+              <h2 id="h-queue" class="sheet-title">À traiter</h2>
+              <p class="count" id="queueCount" aria-live="polite"></p>
+            </header>
+            <ul class="tasks" id="tasks"></ul>
+            <div class="empty-state small" id="queueEmpty" hidden>
+              <p class="empty-title">La pile est vide.</p>
+              <p>Tout ce qui attendait une action a été traité.</p>
+              <button class="btn" type="button" id="queueReset">Remettre les tâches de démonstration</button>
+            </div>
+          </article>
+
+          <article class="sheet bare mix" data-print aria-labelledby="h-mix">
+            <h2 id="h-mix" class="sheet-title">Répartition par offre</h2>
+            <div class="stack" id="stack" role="img"></div>
+            <ul class="legend" id="legend"></ul>
+          </article>
+
+          <article class="sheet recent" data-print aria-labelledby="h-recent">
+            <header class="sheet-head">
+              <h2 id="h-recent" class="sheet-title">Derniers mouvements</h2>
+              <a class="link-ink" href="#journal">Ouvrir le journal</a>
+            </header>
+            <ol class="mini-log" id="recent"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 02 · Clients ============ -->
+      <section class="view" data-view="clients" aria-labelledby="h-clients" hidden>
+        <header class="page-head" data-print>
+          <p class="folio-line"><span class="folio">Fo. 02</span><span id="clientsSum"></span></p>
+          <h1 id="h-clients" class="page-title">Clients</h1>
+        </header>
+
+        <div class="toolbar" data-print>
+          <label class="field search">
+            <span class="sr">Rechercher un client</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="q" placeholder="Nom, e-mail, offre" autocomplete="off">
+          </label>
+          <div class="seg" role="group" aria-label="Filtrer par statut" id="filters">
+            <button type="button" data-f="tous" aria-pressed="true">Tous</button>
+            <button type="button" data-f="actif" aria-pressed="false">Actifs</button>
+            <button type="button" data-f="essai" aria-pressed="false">Essai</button>
+            <button type="button" data-f="retard" aria-pressed="false">En retard</button>
+          </div>
+          <span class="toolbar-gap"></span>
+          <label class="field select inline">
+            <span class="lbl">Simuler</span>
+            <select id="simulate">
+              <option value="data">Données</option>
+              <option value="loading">Chargement</option>
+              <option value="empty">Base vide</option>
+              <option value="error">Erreur réseau</option>
+            </select>
+          </label>
+          <button class="btn" type="button" id="exportCsv"><svg class="ic"><use href="#i-down"/></svg><span>Exporter CSV</span></button>
+        </div>
+
+        <div class="sheet table-sheet" data-print>
+          <div class="bulk" id="bulk" hidden>
+            <p><strong id="bulkN">0</strong> sélectionné(s)</p>
+            <button class="btn on-ink" type="button" id="bulkSettle">Marquer à jour</button>
+            <button class="btn on-ink" type="button" id="bulkArchive">Archiver</button>
+            <button class="btn on-ink ghost" type="button" id="bulkClear">Désélectionner</button>
+          </div>
+          <table class="grid" id="grid" aria-describedby="gridCap">
+            <caption class="sr" id="gridCap">Liste des clients. Les en-têtes de colonne permettent de trier.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="c-check"><input type="checkbox" id="checkAll" aria-label="Tout sélectionner"></th>
+                <th scope="col" aria-sort="ascending" data-sort="name"><button type="button">Client</button></th>
+                <th scope="col" data-sort="plan" aria-sort="none" class="c-plan"><button type="button">Offre</button></th>
+                <th scope="col" data-sort="status" aria-sort="none"><button type="button">Statut</button></th>
+                <th scope="col" data-sort="mrr" aria-sort="none" class="c-num"><button type="button">Mensuel</button></th>
+                <th scope="col" data-sort="seen" aria-sort="none" class="c-seen"><button type="button">Activité</button></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="state" id="stLoading" hidden aria-busy="true">
+            <p class="sr" role="status">Chargement des clients</p>
+            <div class="press-rows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="empty-state" id="stNoMatch" hidden>
+            <p class="empty-title">Aucun client ne correspond.</p>
+            <p id="noMatchTxt"></p>
+            <button class="btn" type="button" id="clearFilters">Effacer la recherche et les filtres</button>
+          </div>
+          <div class="empty-state" id="stEmpty" hidden>
+            <p class="empty-title">Pas encore de client.</p>
+            <p>Créez une première fiche, elle apparaîtra ici avec son statut et son revenu mensuel.</p>
+            <button class="btn primary" type="button" data-new><svg class="ic"><use href="#i-plus"/></svg><span>Créer la première fiche</span></button>
+          </div>
+          <div class="empty-state is-error" id="stError" hidden role="alert">
+            <p class="empty-title">Le chargement a échoué.</p>
+            <p>Le serveur de démonstration n'a pas répondu (erreur simulée). Vos données ne sont pas perdues.</p>
+            <button class="btn" type="button" id="retry">Réessayer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · Journal ============ -->
+      <section class="view" data-view="journal" aria-labelledby="h-journal" hidden>
+        <header class="page-head" data-print>
+          <p class="folio-line"><span class="folio">Fo. 03</span><span>Ce qui s'est passé dans l'espace</span></p>
+          <h1 id="h-journal" class="page-title">Journal</h1>
+        </header>
+        <div class="seg chips" role="group" aria-label="Type d'événement" id="logFilters" data-print>
+          <button type="button" data-k="tout" aria-pressed="true">Tout</button>
+          <button type="button" data-k="paiement" aria-pressed="false">Paiements</button>
+          <button type="button" data-k="compte" aria-pressed="false">Comptes</button>
+          <button type="button" data-k="equipe" aria-pressed="false">Équipe</button>
+        </div>
+        <div class="log" id="log" data-print></div>
+        <div class="log-more">
+          <button class="btn" type="button" id="logMore">Charger les jours précédents</button>
+          <p class="log-end" id="logEnd" hidden>Début du journal de démonstration.</p>
+        </div>
+      </section>
+
+      <!-- ============ 04 · Réglages ============ -->
+      <section class="view" data-view="reglages" aria-labelledby="h-reglages" hidden>
+        <header class="page-head" data-print>
+          <p class="folio-line"><span class="folio">Fo. 04</span><span>Marque, profil et données de la démo</span></p>
+          <h1 id="h-reglages" class="page-title">Réglages</h1>
+        </header>
+
+        <div class="settings">
+          <nav class="toc" aria-label="Sections des réglages" data-print>
+            <a href="#reglages/marque">Marque</a>
+            <a href="#reglages/profil">Profil</a>
+            <a href="#reglages/donnees">Données</a>
+          </nav>
+
+          <div class="settings-body">
+            <section class="sheet set-block" id="set-marque" aria-labelledby="h-marque" data-print>
+              <h2 id="h-marque" class="sheet-title">Marque</h2>
+              <p class="help">Carbone UI se rhabille pour chaque produit : un pigment, une forme, une densité. Tout le reste suit.</p>
+
+              <div class="brand-grid">
+                <div class="brand-ctl">
+                  <fieldset class="opt">
+                    <legend>Pigment</legend>
+                    <div class="swatches">
+                      <label><input type="radio" name="pigment" value="carbone" checked><span class="sw" style="--h:268;--c:.19;--l:.47"></span><span>Carbone</span></label>
+                      <label><input type="radio" name="pigment" value="sapin"><span class="sw" style="--h:165;--c:.11;--l:.45"></span><span>Sapin</span></label>
+                      <label><input type="radio" name="pigment" value="prune"><span class="sw" style="--h:345;--c:.16;--l:.46"></span><span>Prune</span></label>
+                      <label><input type="radio" name="pigment" value="ocre"><span class="sw" style="--h:62;--c:.12;--l:.48"></span><span>Ocre</span></label>
+                      <label><input type="radio" name="pigment" value="graphite"><span class="sw" style="--h:255;--c:.03;--l:.36"></span><span>Graphite</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="opt">
+                    <legend>Forme</legend>
+                    <div class="seg radios">
+                      <label><input type="radio" name="shape" value="net" checked><span>Net</span></label>
+                      <label><input type="radio" name="shape" value="doux"><span>Doux</span></label>
+                      <label><input type="radio" name="shape" value="franc"><span>Franc</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="opt">
+                    <legend>Densité</legend>
+                    <div class="seg radios">
+                      <label><input type="radio" name="density" value="confortable" checked><span>Confortable</span></label>
+                      <label><input type="radio" name="density" value="compacte"><span>Compacte</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="opt">
+                    <legend>Face</legend>
+                    <div class="seg radios">
+                      <label><input type="radio" name="theme" value="copie" checked><span>Copie</span></label>
+                      <label><input type="radio" name="theme" value="carbone"><span>Carbone</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="specimen crop" aria-label="Aperçu de la marque">
+                  <p class="spec-folio">Épreuve</p>
+                  <p class="spec-fig">Aa 0123</p>
+                  <div class="spec-row">
+                    <span class="btn primary as-chip">Bouton principal</span>
+                    <span class="btn as-chip">Secondaire</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="pill actif">Actif</span><span class="pill essai">Essai</span><span class="pill retard">En retard</span>
+                  </div>
+                  <svg class="spec-bars" viewBox="0 0 120 40" aria-hidden="true">
+                    <rect x="0" y="16" width="22" height="24" style="fill:var(--pigment)"/>
+                    <rect x="32" y="6" width="22" height="34" fill="url(#hatch)"/>
+                    <rect x="64" y="22" width="22" height="18" fill="url(#dots)"/>
+                    <rect x="96" y="12" width="22" height="28" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="set-actions">
+                <button class="btn" type="button" id="copyTokens"><svg class="ic"><use href="#i-copy"/></svg><span>Copier les tokens de cette marque</span></button>
+                <pre class="tokens-out" id="tokensOut" tabindex="0" aria-label="Tokens de la marque choisie"></pre>
+              </div>
+            </section>
+
+            <section class="sheet set-block" id="set-profil" aria-labelledby="h-profil" data-print>
+              <h2 id="h-profil" class="sheet-title">Profil</h2>
+              <form id="profileForm" class="form" novalidate>
+                <div class="form-row">
+                  <label class="field">
+                    <span class="lbl">Nom affiché</span>
+                    <input name="name" id="pName" required minlength="2" autocomplete="name" aria-describedby="pNameErr">
+                    <span class="err" id="pNameErr"></span>
+                  </label>
+                  <label class="field">
+                    <span class="lbl">E-mail</span>
+                    <input name="email" id="pMail" type="email" required autocomplete="email" aria-describedby="pMailErr">
+                    <span class="err" id="pMailErr"></span>
+                  </label>
+                </div>
+                <label class="field select">
+                  <span class="lbl">Rôle</span>
+                  <select name="role" id="pRole">
+                    <option>Administration</option>
+                    <option>Finance</option>
+                    <option>Support</option>
+                    <option>Lecture seule</option>
+                  </select>
+                </label>
+                <div class="form-foot">
+                  <button class="btn primary" type="submit">Enregistrer le profil</button>
+                  <p class="help" id="profileSaved" aria-live="polite"></p>
+                </div>
+              </form>
+            </section>
+
+            <section class="sheet set-block is-danger" id="set-donnees" aria-labelledby="h-donnees" data-print>
+              <h2 id="h-donnees" class="sheet-title">Données de la démo</h2>
+              <p class="help">Clients, tâches, profil et marque sont gardés dans ce navigateur. La réinitialisation remet l'espace dans son état d'origine.</p>
+              <button class="btn danger" type="button" id="askReset">Réinitialiser l'espace</button>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ======================= Calques ======================= -->
+<dialog class="drawer" id="drawer" aria-labelledby="dTitle">
+  <div class="drawer-in">
+    <header class="drawer-head">
+      <p class="folio" id="dFolio"></p>
+      <h2 id="dTitle"></h2>
+      <p id="dMail" class="help"></p>
+      <button class="btn ghost icon-only close" type="button" data-close aria-label="Fermer la fiche"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="tabset" role="tablist" aria-label="Sections de la fiche">
+      <button role="tab" id="t-res" aria-controls="p-res" aria-selected="true">Résumé</button>
+      <button role="tab" id="t-fac" aria-controls="p-fac" aria-selected="false" tabindex="-1">Factures</button>
+      <button role="tab" id="t-not" aria-controls="p-not" aria-selected="false" tabindex="-1">Notes</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-res" aria-labelledby="t-res">
+      <dl class="facts" id="dFacts"></dl>
+      <div class="drawer-act" id="dAct"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-fac" aria-labelledby="t-fac" hidden>
+      <table class="mini-table">
+        <caption class="sr">Factures du client</caption>
+        <thead><tr><th scope="col">N°</th><th scope="col">Mois</th><th scope="col" class="c-num">Montant</th><th scope="col">État</th></tr></thead>
+        <tbody id="dInv"></tbody>
+      </table>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-not" aria-labelledby="t-not" hidden>
+      <ol class="notes" id="dNotes"></ol>
+      <form class="note-form" id="noteForm" novalidate>
+        <label class="field">
+          <span class="lbl">Ajouter une note</span>
+          <textarea id="noteTxt" rows="3" required aria-describedby="noteErr"></textarea>
+          <span class="err" id="noteErr"></span>
+        </label>
+        <button class="btn" type="submit">Ajouter la note</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="newDlg" aria-labelledby="nTitle">
+  <form id="newForm" class="form" novalidate>
+    <header class="modal-head">
+      <p class="folio">Nouvelle fiche</p>
+      <h2 id="nTitle">Ajouter un client</h2>
+      <button class="btn ghost icon-only close" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <label class="field">
+      <span class="lbl">Raison sociale</span>
+      <input name="name" id="nName" required minlength="2" autocomplete="organization" aria-describedby="nNameErr">
+      <span class="err" id="nNameErr"></span>
+    </label>
+    <label class="field">
+      <span class="lbl">E-mail de facturation</span>
+      <input name="email" id="nMail" type="email" required aria-describedby="nMailErr">
+      <span class="err" id="nMailErr"></span>
+    </label>
+    <div class="form-row">
+      <label class="field select">
+        <span class="lbl">Offre</span>
+        <select name="plan" id="nPlan">
+          <option value="Essentiel">Essentiel, 290 € / mois</option>
+          <option value="Pro" selected>Pro, 690 € / mois</option>
+          <option value="Équipe">Équipe, 1 450 € / mois</option>
+        </select>
+      </label>
+      <label class="field select">
+        <span class="lbl">Démarrage</span>
+        <select name="status" id="nStatus">
+          <option value="essai">Essai de 14 jours</option>
+          <option value="actif">Abonnement direct</option>
+        </select>
+      </label>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn ghost" type="button" data-close>Annuler</button>
+      <button class="btn primary" type="submit">Créer la fiche</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal" id="resetDlg" aria-labelledby="rTitle">
+  <form method="dialog" class="form">
+    <header class="modal-head">
+      <p class="folio">Données</p>
+      <h2 id="rTitle">Réinitialiser l'espace ?</h2>
+    </header>
+    <p>Les fiches créées, les notes, le profil et la marque choisie seront remplacés par l'état d'origine de la démonstration.</p>
+    <footer class="modal-foot">
+      <button class="btn ghost" value="cancel" autofocus>Garder mes données</button>
+      <button class="btn danger" value="ok" id="confirmReset">Réinitialiser</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="palette" id="palette" aria-label="Chercher ou aller à">
+  <div class="pal-in">
+    <label class="pal-field">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <span class="sr">Chercher une page, une action ou un client</span>
+      <input id="palQ" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" autocomplete="off" placeholder="Page, action, client">
+      <kbd>Échap</kbd>
+    </label>
+    <ul class="pal-list" id="palList" role="listbox" aria-label="Résultats"></ul>
+    <p class="pal-empty" id="palEmpty" hidden>Rien ne correspond. Essayez un nom de client ou « réglages ».</p>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+//@js
+</script>
+</body>
+</html>
