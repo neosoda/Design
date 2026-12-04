@@ -1,14 +1,17 @@
 {
   "title": "Lumera UI",
-  "description": "Design system Bento éditorial : verre chaud, sable et sauge, surfaces accessibles et prototype interactif.",
+  "description": "Design system Bento en verre chaud, V2 : synoptique réseau vivant, lever de lumière, reflet spéculaire, faisceau d'audit, états partagés.",
   "tags": [
     "bento",
     "glassmorphism",
     "tokens",
-    "editorial"
+    "editorial",
+    "motion",
+    "dashboard",
+    "network"
   ],
   "source": "charte Bento.txt + prompt charte bento.md (collection personnelle)",
   "license": "Inconnue",
   "usage": "reference",
-  "preview": "preview.svg"
+  "preview": "preview.webp"
 }

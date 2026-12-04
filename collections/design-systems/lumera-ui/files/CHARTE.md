@@ -432,3 +432,5 @@ Locked design system. All UI work must read and apply these tokens, typography r
 ## Évolution Lumera UI
 
 **Light, with purpose.** Monogramme L, trait de lumière, vert sapin. Le prototype autonome et les tokens CSS traduisent la charte en interface manipulable. Surfaces opaques mémorisées, fallback sans backdrop-filter, préférence de contraste et reduced motion. Le texte corail petit utilise #a83d28, réservé à la lecture sur fond clair ; #e8664a reste un accent graphique. Les filtres Bento exposent leur état via aria-pressed et annoncent le nombre de cartes. La démo ne dépend pas de polices distantes : les fallbacks système restent utilisables. Valider les contrastes sur les fonds réellement composés et tester chaque breakpoint avant production.
+
+**V2 (décembre 2026)** : prototype refondu autour d'un synoptique réseau, hero terracotta assombri pour tenir 4,5:1 sous le texte blanc, mot serif en `#b4472b`, motion de niveau 3. Détails et raisons dans [DESIGN.md](DESIGN.md).

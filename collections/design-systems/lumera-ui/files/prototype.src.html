@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lumera UI · Synoptique d'un réseau de lycée</title>
+<style>
+/*@fonts*/
+/*@tokens*/
+/*@components*/
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="aura" aria-hidden="true"></div>
+
+<div class="mobilebar glass rise" style="--i:0">
+  <a class="brand" href="#apercu"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M8 6v19h17" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="ray" d="M12 21 25 8" stroke="#ffe3d3" stroke-width="2.4" stroke-linecap="round"/><circle class="sun" cx="25.5" cy="7.5" r="3" fill="#fff"/></svg></span>Lumera</a>
+  <div class="acts"><button class="btn sm" type="button" data-cmd-open aria-label="Rechercher (Ctrl K)">Rechercher</button><button class="btn sm dark" type="button" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button></div>
+</div>
+
+<div class="app">
+  <aside class="side glass rise" id="side" style="--i:0" aria-label="Navigation principale">
+    <a class="brand" href="#apercu"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M8 6v19h17" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="ray" d="M12 21 25 8" stroke="#ffe3d3" stroke-width="2.4" stroke-linecap="round"/><circle class="sun" cx="25.5" cy="7.5" r="3" fill="#fff"/></svg></span><span>Lumera<small>synoptique · démo</small></span></a>
+    <nav>
+      <p class="navlbl" id="navlbl">Lycée des Tilleuls</p>
+      <div class="menu" aria-labelledby="navlbl">
+        <span class="menu-pill" aria-hidden="true"></span>
+        <a href="#apercu" data-spy="apercu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 13h7V4H4zM13 20h7v-9h-7zM13 4h7v4h-7zM4 20h7v-4H4z"/></svg>Vue d'ensemble</a>
+        <a href="#synoptique" data-spy="synoptique"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M7.2 11 16.8 6M7.2 13l9.6 5"/></svg>Synoptique</a>
+        <a href="#equipements" data-spy="equipements"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>Équipements</a>
+        <a href="#constats" data-spy="constats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>Constats<span class="count" id="navCount">4</span></a>
+        <a href="#plan" data-spy="plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Plan réseau</a>
+      </div>
+    </nav>
+    <div class="side-tools">
+      <p class="navlbl">Réglages</p>
+      <button class="tool" type="button" data-cmd-open>Rechercher<kbd>Ctrl K</kbd></button>
+      <button class="tool" type="button" id="surfaceBtn" aria-pressed="false">Surfaces opaques<span class="sw" aria-hidden="true"></span></button>
+      <button class="tool" type="button" id="motionBtn" aria-pressed="false">Figer les flux<span class="sw" aria-hidden="true"></span></button>
+    </div>
+    <div class="hostrow" aria-live="off"><span class="dot live" aria-hidden="true"></span><b>Collecte active</b><span id="since">dernier relevé à l'instant</span></div>
+  </aside>
+
+  <main id="contenu" tabindex="-1">
+    <header class="top rise" style="--i:1" id="apercu">
+      <div>
+        <h1 id="greet">Bonjour</h1>
+        <p id="context">Lycée des Tilleuls (établissement fictif) · audit de 14:02 → 14:09 · 4 points demandent ton attention</p>
+      </div>
+      <div class="acts">
+        <button class="btn" type="button" data-cmd-open>Rechercher <span class="kbd">Ctrl K</span></button>
+        <button class="btn dark" type="button" id="auditBtn"><span class="spin" aria-hidden="true"></span><span>Lancer un audit</span></button>
+      </div>
+    </header>
+
+    <section class="bento" aria-label="Vue d'ensemble">
+      <article class="hero s8 rise" style="--i:2" aria-labelledby="heroTitle">
+        <div>
+          <span class="tagpill" id="heroPill">Audit du jour · 11 équipements</span>
+          <h2 id="heroTitle">Le réseau est <em>au vert</em>, un lien à réparer</h2>
+          <p id="heroText">L'uplink du bâtiment C perd des trames depuis 13:40. Le reste du parc répond normalement.</p>
+          <div class="nums">
+            <div><b data-count id="nEquip">11</b><span>équipements</span></div>
+            <div><b data-count id="nDeg">1</b><span>dégradé</span></div>
+            <div><b data-count id="nAlert">4</b><span>points ouverts</span></div>
+          </div>
+          <div class="acts">
+            <button class="btn" type="button" id="heroLink">Voir le lien en panne</button>
+            <a class="btn ghost" href="#constats">Ouvrir les constats</a>
+          </div>
+        </div>
+        <div class="ring" role="img" aria-labelledby="ringLbl">
+          <svg viewBox="0 0 248 248" aria-hidden="true">
+            <circle cx="124" cy="124" r="92" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="14"/>
+            <circle class="val" id="ringVal" cx="124" cy="124" r="92" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="578.05"/>
+          </svg>
+          <div class="ring-mid"><b id="score">0</b><span id="ringLbl">indice de santé sur 100</span></div>
+        </div>
+      </article>
+
+      <article class="sched s4 glass rise" style="--i:3" aria-labelledby="schedTitle">
+        <div class="sched-head"><span class="day" id="dayNum">04</span><div><h2 class="sr" id="schedTitle">Agenda de la semaine</h2><b id="dayName">vendredi</b><span id="daySub">2 interventions prévues</span></div></div>
+        <div class="week" id="week" role="group" aria-label="Choisir un jour"></div>
+        <div class="evts" id="evts" aria-live="polite"></div>
+      </article>
+
+      <article class="stat s3 glass rise" style="--i:4" aria-labelledby="wanT">
+        <div class="stat-top"><span class="ic" style="--c:var(--cat-blue-ink)" aria-hidden="true">WAN</span><span class="badge">Nominal</span></div>
+        <p class="big"><span data-count id="wan">412</span><small>Mb/s</small></p>
+        <div><p class="ttl" id="wanT">Débit internet</p><p class="sub">Lien fibre 1 Gb/s · pic à 10:20</p></div>
+        <div class="meters">
+          <div class="meter" style="--c:var(--cat-blue)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Entrant</span><i style="--v:.41"></i><span>41 %</span></div>
+          <div class="meter" style="--c:var(--cat-teal)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Sortant</span><i style="--v:.12"></i><span>12 %</span></div>
+        </div>
+      </article>
+      <article class="stat s3 glass rise" style="--i:5" aria-labelledby="wifiT">
+        <div class="stat-top"><span class="ic" style="--c:var(--cat-violet-ink)" aria-hidden="true">WI</span><span class="badge warn">Bât. C chargé</span></div>
+        <p class="big"><span data-count>638</span><small>clients</small></p>
+        <div><p class="ttl" id="wifiT">Wi-Fi pédagogique</p><p class="sub">34 bornes · capacité par bâtiment</p></div>
+        <div class="meters">
+          <div class="meter" style="--c:var(--cat-violet)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Bât. A</span><i style="--v:.54"></i><span>54 %</span></div>
+          <div class="meter" style="--c:var(--cat-violet)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Bât. B</span><i style="--v:.22"></i><span>22 %</span></div>
+          <div class="meter" style="--c:var(--warn)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Bât. C</span><i style="--v:.71"></i><span>71 %</span></div>
+        </div>
+      </article>
+      <article class="stat s3 glass rise" style="--i:6" aria-labelledby="bakT">
+        <div class="stat-top"><span class="ic" style="--c:var(--cat-emerald-ink)" aria-hidden="true">NAS</span><span class="badge warn">Hors site en retard</span></div>
+        <p class="big">02:14<small>cette nuit</small></p>
+        <div><p class="ttl" id="bakT">Dernière sauvegarde</p><p class="sub">Copie locale complète · 1,8 To</p></div>
+        <div class="meters">
+          <div class="meter" style="--c:var(--ok)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Locale</span><i style="--v:1"></i><span>100 %</span></div>
+          <div class="meter" style="--c:var(--warn)"><span style="text-align:left;font-family:var(--display);color:var(--muted)">Hors site</span><i style="--v:.35"></i><span>J-3</span></div>
+        </div>
+      </article>
+      <a class="stat s3 glass alert rise" style="--i:7" href="#constats" aria-labelledby="alertT">
+        <div class="stat-top"><span class="ic" aria-hidden="true">!</span><span class="badge" id="alertBadge">4 ouverts</span></div>
+        <p class="ttl" id="alertT">Points à traiter</p>
+        <ul id="alertList"></ul>
+        <p class="sub">Ouvrir la liste des constats</p>
+      </a>
+    </section>
+
+    <section class="card glass rise" style="--i:8" id="synoptique" aria-labelledby="synT">
+      <div class="card-head">
+        <div><h2 id="synT">Synoptique <em>réseau</em></h2><p>Survolez ou parcourez au clavier un équipement pour isoler ses liaisons. Entrée ouvre sa fiche.</p></div>
+        <div class="syn-tools"><div class="seg" role="group" aria-label="Calques affichés" id="layers"></div></div>
+      </div>
+      <div class="syn-wrap" id="synWrap">
+        <div>
+          <div class="scroller"><svg class="syn" id="syn" viewBox="0 0 1200 470" role="group" aria-label="Schéma du réseau du lycée"></svg></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <aside class="panel" id="panel" hidden aria-labelledby="pTitle"></aside>
+      </div>
+    </section>
+
+    <section class="bento" aria-label="Équipements et constats">
+      <article class="card glass s7 rise" style="--i:9" id="equipements" aria-labelledby="eqT">
+        <div class="card-head"><div><h2 id="eqT">Parc <em>surveillé</em></h2><p id="eqSub">11 équipements</p></div></div>
+        <div class="table-tools">
+          <label class="sr" for="q">Filtrer les équipements</label>
+          <input class="field" id="q" type="search" placeholder="Nom, adresse, VLAN…" autocomplete="off">
+          <div class="seg" role="group" aria-label="Type d'équipement" id="eqFilter">
+            <button class="tg dk" type="button" data-f="all" aria-pressed="true">Tous</button>
+            <button class="tg dk" type="button" data-f="net" aria-pressed="false">Réseau</button>
+            <button class="tg dk" type="button" data-f="srv" aria-pressed="false">Services</button>
+            <button class="tg dk" type="button" data-f="alert" aria-pressed="false">En alerte</button>
+          </div>
+        </div>
+        <div class="tablebox">
+          <table>
+            <caption class="sr">Équipements du réseau, triables</caption>
+            <thead><tr>
+              <th aria-sort="ascending" data-k="name"><button type="button">Équipement</button></th>
+              <th data-k="cat"><button type="button">Rôle</button></th>
+              <th data-k="ip"><button type="button">Adresse</button></th>
+              <th data-k="state"><button type="button">État</button></th>
+              <th data-k="load"><button type="button">Charge</button></th>
+            </tr></thead>
+            <tbody id="tb"></tbody>
+          </table>
+          <div class="empty" id="tbEmpty" hidden><b>Aucun équipement ne correspond.</b><span>Essayez une adresse partielle, par exemple « 10.0.3 ».</span><button class="btn sm" type="button" id="tbReset">Effacer le filtre</button></div>
+        </div>
+      </article>
+
+      <article class="card glass s5 rise" style="--i:10" id="constats" aria-labelledby="fT">
+        <div class="card-head"><div><h2 id="fT">Points <em>d'attention</em></h2><p id="fSub">Classés par gravité</p></div></div>
+        <ul class="findings" id="findings"></ul>
+      </article>
+    </section>
+
+    <section class="bento" id="plan" aria-label="Plan réseau">
+      <article class="card glass s6 rise" style="--i:11" aria-labelledby="mxT">
+        <div class="card-head"><div><h2 id="mxT">Règles de <em>filtrage</em></h2><p>Ce que chaque VLAN peut joindre, selon le pare-feu.</p></div></div>
+        <div class="seg tabs" role="tablist" aria-label="Vue des règles">
+          <button class="tg" role="tab" id="tab-vlan" aria-controls="tp-vlan" aria-selected="true">Par VLAN</button>
+          <button class="tg" role="tab" id="tab-bak" aria-controls="tp-bak" aria-selected="false" tabindex="-1">Sauvegardes</button>
+          <button class="tg" role="tab" id="tab-acc" aria-controls="tp-acc" aria-selected="false" tabindex="-1">Accès admin</button>
+        </div>
+        <div class="tabpanel" id="tp-vlan" role="tabpanel" aria-labelledby="tab-vlan" tabindex="0">
+          <div class="tablebox" style="max-height:none;background:transparent">
+          <table class="matrix">
+            <caption class="sr">Autorisations par VLAN : ✓ autorisé, ~ partiel, – refusé</caption>
+            <thead><tr><th scope="col">VLAN</th><th scope="col">Internet</th><th scope="col">Serveurs</th><th scope="col">Impression</th><th scope="col">Gestion</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="mono">10</span> Administration</th><td><span class="cell y" title="Autorisé">✓</span></td><td><span class="cell y" title="Autorisé">✓</span></td><td><span class="cell y" title="Autorisé">✓</span></td><td><span class="cell n" title="Refusé">–</span></td></tr>
+              <tr><th scope="row"><span class="mono">20</span> Pédagogie</th><td><span class="cell p" title="Filtré">~</span></td><td><span class="cell y" title="Autorisé">✓</span></td><td><span class="cell y" title="Autorisé">✓</span></td><td><span class="cell n" title="Refusé">–</span></td></tr>
+              <tr><th scope="row"><span class="mono">30</span> Wi-Fi élèves</th><td><span class="cell p" title="Filtré">~</span></td><td><span class="cell n" title="Refusé">–</span></td><td><span class="cell n" title="Refusé">–</span></td><td><span class="cell n" title="Refusé">–</span></td></tr>
+              <tr><th scope="row"><span class="mono">40</span> Invités</th><td><span class="cell p" title="Filtré">~</span></td><td><span class="cell n" title="Refusé">–</span></td><td><span class="cell n" title="Refusé">–</span></td><td><span class="cell n" title="Refusé">–</span></td></tr>
+              <tr><th scope="row"><span class="mono">99</span> Gestion</th><td><span class="cell n" title="Refusé">–</span></td><td><span class="cell y" title="Autorisé">✓</span></td><td><span class="cell n" title="Refusé">–</span></td><td><span class="cell y" title="Autorisé">✓</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="note" style="margin-top:10px">✓ autorisé · ~ filtré par le proxy · – refusé</p>
+        </div>
+        <div class="tabpanel" id="tp-bak" role="tabpanel" aria-labelledby="tab-bak" tabindex="0" hidden aria-live="polite"></div>
+        <div class="tabpanel" id="tp-acc" role="tabpanel" aria-labelledby="tab-acc" tabindex="0" hidden>
+          <ul class="refs">
+            <li class="ref"><span class="tag" style="--bgc:var(--cat-coral-bg,#fff4ef);--ink-c:var(--coral-text)">Région</span><span>Prestataire de maintenance : pare-feu, cœur, bornes</span><span class="mono">MFA</span></li>
+            <li class="ref"><span class="tag" style="--bgc:var(--cat-blue-bg);--ink-c:var(--cat-blue-ink)">Lycée</span><span>Référent numérique : annuaire, impression</span><span class="mono">MFA</span></li>
+            <li class="ref"><span class="tag" style="--bgc:var(--cat-amber-bg);--ink-c:var(--cat-amber-ink)">Éditeur</span><span>Support ENT : accès ponctuel sur ticket</span><span class="mono">VPN</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card glass s6 rise" style="--i:12" aria-labelledby="refT">
+        <div class="card-head"><div><h2 id="refT">Plan <em>d'adressage</em></h2><p>Copiez un sous-réseau sans le retaper.</p></div></div>
+        <ul class="refs" id="refs"></ul>
+      </article>
+    </section>
+
+    <footer class="rise" style="--i:13">Lumera UI V2 · démonstration autonome, sans réseau ni dépendance. Établissement, équipements, adresses et mesures sont fictifs. Non représentés : téléphonie, vidéoprotection, postes clients. Polices Manrope, Instrument Serif et JetBrains Mono sous licence SIL OFL 1.1.</footer>
+  </main>
+</div>
+
+<dialog class="cmd" id="cmd" aria-label="Recherche rapide">
+  <input id="cmdQ" type="text" placeholder="Aller à une section, un équipement, une action…" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list" autocomplete="off">
+  <ul id="cmdList" role="listbox" aria-label="Résultats"></ul>
+  <p class="hint"><span><span class="kbd">↑ ↓</span> parcourir</span><span><span class="kbd">Entrée</span> ouvrir</span><span><span class="kbd">Échap</span> fermer</span></p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct" hidden>Annuler</button></div>
+<script>
+//@js
+</script>
+</body>
+</html>

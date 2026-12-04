@@ -1,5 +1,74 @@
-/* Lumera UI — semantic tokens, independent of framework. */
-:root{color-scheme:light;--bg-1:#f4e9e1;--bg-2:#e6efe9;--bg-aura-warm:#f7d6c4;--bg-aura-cool:#d4e8dc;--ink:#1d2b29;--muted-strong:#576662;--pine:#1f4d44;--coral:#e8664a;--coral-text:#a83d28;--glass:rgba(255,255,255,.72);--glass-solid:#fafbf8;--line:rgba(31,77,68,.22);--focus:#1f4d44;--radius:24px;--blur:18px;--shadow:0 12px 32px rgba(31,77,68,.08);--font:Manrope,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",monospace;--motion:220ms;--ease:cubic-bezier(.2,.8,.2,1)}
-:root[data-surface="solid"]{--glass:var(--glass-solid);--blur:0px}
-@media(prefers-reduced-motion:reduce){:root{--motion:0ms}}
-@media(prefers-contrast:more){:root{--glass:#fff;--line:#576662;--blur:0px}}
+/* Lumera UI V2 · tokens sémantiques, indépendants du framework.
+   Source de vérité : ce fichier. prototype.html l'embarque via build.py. */
+:root {
+  color-scheme: light;
+
+  /* Toile bi-température */
+  --bg-1: #f4e9e1;            /* sable argileux, pôle chaud */
+  --bg-2: #e6efe9;            /* sauge brumeuse, pôle frais */
+  --bg-aura-warm: #f7d6c4;    /* halo pêche */
+  --bg-aura-cool: #d4e8dc;    /* halo menthe sauge */
+
+  /* Verre chaud */
+  --glass: rgba(255, 255, 255, .62);
+  --glass-strong: rgba(255, 255, 255, .86);
+  --glass-subtle: rgba(255, 255, 255, .45);
+  --glass-solid: #fbf8f5;
+  --table-head-bg: rgba(250, 246, 243, .97);
+  --edge: rgba(255, 255, 255, .9);
+  --line: rgba(31, 52, 48, .1);
+  --line-strong: rgba(31, 77, 68, .22);
+  --track: rgba(31, 77, 68, .08);
+  --blur: 18px;
+
+  /* Encre et structure (ratios mesurés dans DESIGN.md) */
+  --ink: #1d2b29;
+  --muted: #576662;
+  --pine: #1f4d44;
+  --pine-2: #2a6457;
+
+  /* Accent corail */
+  --coral: #e8664a;           /* graphique uniquement (traits, points, anneaux) */
+  --coral-ink: #b4472b;       /* texte corail sur fond clair, 4,54:1 sur sable */
+  --coral-text: #a83d28;      /* petit texte corail, 5,23:1 sur sable */
+  --hero-gradient:
+    radial-gradient(420px 320px at 92% 4%, rgba(255, 214, 190, .34), transparent 62%),
+    linear-gradient(135deg, #c44a30 0%, #a83d28 58%, #8f3322 100%);
+  --alert-gradient: linear-gradient(150deg, #c44a30, #9e3925);
+
+  /* Catégories : vif / fond / texte */
+  --cat-blue: #3d6fd6;    --cat-blue-bg: #eef3ff;    --cat-blue-ink: #2b54a8;
+  --cat-violet: #7b57d6;  --cat-violet-bg: #f4f0ff;  --cat-violet-ink: #5b3ba8;
+  --cat-emerald: #2e9a68; --cat-emerald-bg: #eaf6ef; --cat-emerald-ink: #23795a;
+  --cat-teal: #178e88;    --cat-teal-bg: #e8f5f4;    --cat-teal-ink: #116b66;
+  --cat-amber: #c38a1c;   --cat-amber-bg: #fdf6e6;   --cat-amber-ink: #946610;
+
+  /* États */
+  --ok: #2e9a68;   --ok-bg: #e1f3e9;   --ok-ink: #23795a;
+  --warn: #d9901f; --warn-bg: #fdf0d9; --warn-ink: #8a5a0f;
+  --crit: #d8433a; --crit-bg: #fde4e2; --crit-ink: #b23a2f;
+  --info: #3d6fd6; --info-bg: #e5edff; --info-ink: #2b54a8;
+
+  /* Typographie 2+1 */
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Rayons par profondeur */
+  --r-lg: 26px; --r-md: 18px; --r-sm: 14px; --r-xs: 10px; --r-bar: 4px; --r-pill: 999px;
+
+  /* Ombres chaudes */
+  --shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 18px 40px -22px rgba(60, 40, 30, .28);
+  --shadow-sm: 0 6px 16px -10px rgba(60, 40, 30, .45);
+  --shadow-hero: 0 30px 60px -30px rgba(143, 51, 34, .75);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .5, 1);
+  --t-fast: 160ms; --t: 240ms; --t-slow: 520ms;
+  --dawn: 1400ms;            /* durée totale du lever de lumière */
+}
+
+:root[data-surface="solid"] { --glass: var(--glass-solid); --glass-strong: #fff; --glass-subtle: #f7f3ef; --blur: 0px; }
+@media (prefers-contrast: more) { :root { --glass: #fff; --glass-strong: #fff; --line: #576662; --edge: #576662; --blur: 0px; } }
+@media (prefers-reduced-motion: reduce) { :root { --t-fast: 0ms; --t: 0ms; --t-slow: 0ms; --dawn: 0ms; } }

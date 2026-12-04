@@ -11,7 +11,7 @@ Identités, tokens, règles. Cette collection accueille les ressources de cette 
 <!-- gallery:start -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="lumera-ui/README.md"><img src="lumera-ui/preview.svg" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento éditorial : verre chaud, sable et sauge, surfaces accessibles et prototype interactif.<br><sub>Référence · bento · glassmorphism · tokens · editorial</sub></td>
+<td width="50%" valign="top"><a href="lumera-ui/README.md"><img src="lumera-ui/preview.webp" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento en verre chaud, V2 : synoptique réseau vivant, lever de lumière, reflet spéculaire, faisceau d&#x27;audit, états partagés.<br><sub>Référence · bento · glassmorphism · tokens · editorial · motion · dashboard · network</sub></td>
 <td width="50%" valign="top"><a href="velora-ui/README.md"><img src="velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
 </tr>
 </table>

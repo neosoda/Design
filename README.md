@@ -45,7 +45,7 @@ Un aperçu pour chaque ressource, une fiche dédiée et les fichiers associés l
 <td width="50%" valign="top"><a href="collections/themes/pulse-crm/README.md"><img src="collections/themes/pulse-crm/preview.webp" alt="Aperçu : Pulse CRM" width="100%"><br><strong>Pulse CRM</strong></a><br>Recréation animée d&#x27;un dashboard CRM : intro circulaire, entrées floues décalées, rail violet à pastille, pipeline glisser-déposer, contacts, analytics.<br><sub>Référence · dashboard · crm · motion · kanban · html</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="collections/design-systems/lumera-ui/README.md"><img src="collections/design-systems/lumera-ui/preview.svg" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento éditorial : verre chaud, sable et sauge, surfaces accessibles et prototype interactif.<br><sub>Référence · bento · glassmorphism · tokens · editorial</sub></td>
+<td width="50%" valign="top"><a href="collections/design-systems/lumera-ui/README.md"><img src="collections/design-systems/lumera-ui/preview.webp" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento en verre chaud, V2 : synoptique réseau vivant, lever de lumière, reflet spéculaire, faisceau d&#x27;audit, états partagés.<br><sub>Référence · bento · glassmorphism · tokens · editorial · motion · dashboard · network</sub></td>
 <td width="50%" valign="top"><a href="collections/design-systems/velora-ui/README.md"><img src="collections/design-systems/velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
 </tr>
 <tr>
@@ -57,7 +57,7 @@ Un aperçu pour chaque ressource, une fiche dédiée et les fichiers associés l
 
 ## Des identités pour chaque usage
 
-**Lumera UI** pour les interfaces éditoriales et Bento, **Velora UI** pour les expériences CRM fluides. Les thèmes **Pulse CRM** et **Bosquet Estates** recréent des dashboards animés de référence. Chaque identité conserve son propre langage visuel.
+**Lumera UI** pour les interfaces éditoriales et les consoles d'exploitation en Bento, **Velora UI** pour les expériences CRM fluides. Les thèmes **Pulse CRM** et **Bosquet Estates** recréent des dashboards animés de référence. Chaque identité conserve son propre langage visuel.
 
 [Design Studio : feuille de route et méthode de création](STUDIO.md)
 
