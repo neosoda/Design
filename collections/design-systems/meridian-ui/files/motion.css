@@ -1,9 +1,0 @@
-/* Meridian UI — Motion (crisp ledger transitions) */
-:root { --mer-dur: 120ms; --mer-ease: cubic-bezier(0.2, 0, 0, 1); }
-.mer-btn, .mer-tab {
-  transition: background-color var(--mer-dur) var(--mer-ease), color var(--mer-dur) var(--mer-ease), border-color var(--mer-dur) var(--mer-ease);
-}
-@media (prefers-reduced-motion: reduce) {
-  :root { --mer-dur: 0ms; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}

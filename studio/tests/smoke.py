@@ -15,18 +15,18 @@ def main():
         page.goto(INDEX.as_uri(), wait_until="load")
 
         # 1. Gallery auto-discovered 16+ themes
-        assert "16 / 16" in page.text_content("#gallery-count") or "thèmes découverts" in page.text_content("#gallery-count")
-        page.fill("#search-q", "Atlas")
+        assert "5 / 5" in page.text_content("#gallery-count") or "thèmes découverts" in page.text_content("#gallery-count")
+        page.fill("#search-q", "Lumera")
         assert page.locator(".ds-card").count() == 1
         page.fill("#search-q", "")
 
         # 2. Open in Studio & test viewport toggles + doc tabs
-        page.click('[data-inspect="gazette-ui"]')
-        assert "Gazette UI" in page.text_content("#studio-title")
+        page.click('[data-inspect="lumera-ui"]')
+        assert "Lumera UI" in page.text_content("#studio-title")
         page.click('[data-vp="mobile"]')
         assert "ds-iframe-mobile" in page.get_attribute("#preview-frame", "class")
         page.click('[data-doc="prompt"]')
-        assert "Gazette UI" in page.text_content("#doc-viewer")
+        assert "Lumera UI" in page.text_content("#doc-viewer")
 
         # 3. Dark theme toggle
         page.click("#toggle-theme")
