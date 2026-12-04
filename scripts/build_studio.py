@@ -40,7 +40,6 @@ def discover_themes() -> list[dict]:
             files_dir = theme_dir / "files"
             canonical = {
                 "velora-ui": ("v4/index.html", "v4/core/velora-tokens.css", "v4/core/tokens.json", "PROMPT.md"),
-                "axiom-ui": ("preview-users.html", "tokens.css", "tokens.json", "PROMPT_CODEX.md"),
                 "glassy-otp": ("preview.html", "tokens.css", "tokens.json", "PROMPT.md"),
             }.get(slug, ("prototype.html", "tokens.css", "tokens.json", "PROMPT.md"))
             demo, css_path, json_path, prompt_path = canonical
@@ -443,7 +442,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       let accentChanged = false;
       function buildOverrideCss() {
         const t = getActiveTheme();
-        const prefixes = {"atlas-ui":"atl","bloom-ui":"blm","canvas-ui":"cnv","forma-ui":"forma","gazette-ui":"gaz","habitat-ui":"hab","meridian-ui":"mer","monolith-ui":"mon","opaline-ui":"opa","orbit-ui":"orb","tempo-ui":"tmp"};
+        const prefixes = {};
         const prefix = prefixes[t.slug];
         const scale = Number(custDensity.value);
         const font = custFont.value;
@@ -453,7 +452,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const onAccent = luminance > .179 ? "#000" : "#fff";
         const tokens = [];
         if (accentChanged && prefix) tokens.push(`--${prefix}-accent:${hex}`, `--${prefix}-accent-hover:${hex}`, `--${prefix}-focus:${hex}`, `--${prefix}-on-accent:${onAccent}`);
-        if (accentChanged && t.slug === "nexora-ui") tokens.push(`--ds-primary:${hex}`,`--ds-primary-hover:${hex}`,`--ds-focus:${hex}`,`--ds-primary-fg:${onAccent}`);
         if (accentChanged && t.slug === "pulse-crm") tokens.push(`--accent:${hex}`,`--accent-2:${hex}`,`--accent-deep:${hex}`,`--accent-text:${hex}`,`--rail-a:${hex}`,`--rail-b:${hex}`);
         if (scale !== 1) tokens.push(`font-size:${scale*100}%`);
         return (tokens.length ? `:root, :root[data-theme] { ${tokens.join("; ")}; }\n` : "") + (font ? `body { font-family: ${font} !important; }` : "");
@@ -491,7 +489,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         link.hidden = !t.prototype;
         if (t.prototype) { frame.src = t.prototype; link.href = t.prototype; }
         else { frame.removeAttribute("src"); link.removeAttribute("href"); }
-        custAccent.disabled = ["velora-ui","lumera-ui","vector-ui","axiom-ui","glassy-otp"].includes(t.slug);
+        custAccent.disabled = ["velora-ui","lumera-ui","glassy-otp"].includes(t.slug);
         custAccent.title = custAccent.disabled ? "Utiliser les réglages natifs de cette démo." : "";
         renderDoc();
       }

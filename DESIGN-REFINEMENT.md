@@ -1,27 +1,15 @@
 # Révision transversale du catalogue — 2026-11-29
 
+> **Mise à jour du 2026-12-04 :** Atlas, Bloom, Canvas, Forma, Gazette, Habitat, Meridian, Monolith, Nexora, Opaline, Orbit, Tempo, Vector et Axiom ont été retirés du dépôt. Le tableau ci-dessous ne garde que les ressources encore présentes ; le reste du texte décrit la révision telle qu'elle a été menée.
+
 ## Périmètre et décisions
 
 Les 15 design systems, le thème Axiom et le composant Glassy OTP sont concernés. Les versions historiques de Velora ne sont pas modifiées : la V4 modulaire est la version de référence. Aucun changement de licence, aucune dépendance nouvelle et aucune modification des données métier des démonstrations. Les identités et les interactions existantes sont conservées.
 
 | Ressource | Intervention |
 |---|---|
-| Atlas | Priorité spatiale à la carte, fiche terrain, sélection et listes |
-| Bloom | Lecture, progression, contenu de cours, focus des exercices |
-| Canvas | Distinction de la planche et de l'établi, inspecteur et calques |
-| Forma | Composition suisse, mesure de lecture et index |
-| Gazette | Hiérarchie de la Une, lecture longue et citations |
-| Habitat | Cibles tactiles, température, états des commandes |
-| Meridian | Alignement des valeurs, lignes comptables et simulation |
-| Monolith | Lisibilité du diff, navigation de fichiers et console |
-| Nexora | File de tickets, navigation, focus et chiffres |
-| Opaline | Composition de galerie, matières, configuration et panier |
-| Orbit | Graphe, budget, inspecteur et traces |
-| Tempo | Sélection des tâches, Gantt et document de travail |
-| Vector | Télémétrie, chronologie et détail d'incident |
 | Lumera | Priorité éditoriale, hiérarchie Bento et CSS réutilisable |
 | Velora | V4 : rail, tableaux, graphiques et typographie |
-| Axiom | Lisibilité analytique, états sombres et petits écrans |
 | Glassy OTP | Lisibilité, focus, cibles tactiles et contraste renforcé |
 | Studio | 17 ressources, accès Velora V4, plein écran, réglages d'aperçu explicites et réinitialisation |
 

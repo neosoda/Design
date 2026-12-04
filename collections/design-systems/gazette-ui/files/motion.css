@@ -1,7 +1,0 @@
-/* Gazette UI — Motion (restrained editorial transitions) */
-:root { --gaz-dur: 140ms; --gaz-ease: cubic-bezier(0.2, 0, 0, 1); }
-.gaz-btn, .gaz-tab, .gaz-brief-btn { transition: background-color var(--gaz-dur) var(--gaz-ease), color var(--gaz-dur) var(--gaz-ease), border-color var(--gaz-dur) var(--gaz-ease); }
-@media (prefers-reduced-motion: reduce) {
-  :root { --gaz-dur: 0ms; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
