@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 VIEWPORTS = [(1440, 900), (768, 1024), (390, 844)]
-EXPECTED = {"lumera-ui", "velora-ui", "glassy-otp", "pulse-crm", "bosquet-estates"}
+EXPECTED = {"lumera-ui", "velora-ui", "carbone-ui", "glassy-otp", "pulse-crm", "bosquet-estates"}
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_):

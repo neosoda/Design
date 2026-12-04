@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="copie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveau produit · Carbone UI</title>
+<!-- Squelette de départ : coque d'application Carbone sans données.
+     Polices : déclarer Schibsted Grotesk et IBM Plex Mono (fonts/, OFL) ou laisser les replis système.
+     Marque : poser data-pigment / data-shape / data-density sur <html>, ou coller les tokens
+     copiés depuis Réglages > Marque du prototype. -->
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-500.woff2) format("woff2"); }
+</style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-apercu" viewBox="0 0 20 20"><path d="M3 3h6v8H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 13h6v4H3z"/></symbol>
+  <symbol id="i-reglages" viewBox="0 0 20 20"><path d="M3 6h9M15 6h2M3 14h2M8 14h9"/><path d="M12 4v4h3V4zM5 12v4h3v-4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+</svg>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="app">
+  <aside class="rail" aria-label="Espace de travail">
+    <div class="ws">
+      <span class="ws-mark" aria-hidden="true">[L]</span>
+      <p class="ws-name"><strong>[Nom du produit]</strong><span>[Espace]</span></p>
+    </div>
+    <nav class="tabs" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil" data-route="accueil" aria-current="page"><svg class="ic"><use href="#i-apercu"/></svg><span class="tl">Accueil</span><span class="folio" aria-hidden="true">01</span></a></li>
+        <li><a href="#reglages" data-route="reglages"><svg class="ic"><use href="#i-reglages"/></svg><span class="tl">Réglages</span><span class="folio" aria-hidden="true">02</span></a></li>
+      </ul>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </nav>
+    <div class="rail-foot">
+      <div class="face" role="group" aria-label="Face de l'interface">
+        <button type="button" data-face="copie" aria-pressed="true">Copie</button>
+        <button type="button" data-face="carbone" aria-pressed="false">Carbone</button>
+      </div>
+    </div>
+  </aside>
+  <div class="col">
+    <header class="bar">
+      <p class="crumb"><strong id="crumbHere">Accueil</strong></p>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="view" data-view="accueil" aria-labelledby="h1">
+        <header class="page-head">
+          <p class="folio-line"><span class="folio">Fo. 01</span><span>Premier écran</span></p>
+          <h1 id="h1" class="page-title">Accueil</h1>
+        </header>
+        <div class="sheet">
+          <div class="empty-state">
+            <p class="empty-title">Rien ici pour l'instant.</p>
+            <p>Remplacez ce bloc par le premier écran utile du produit.</p>
+          </div>
+        </div>
+      </section>
+      <section class="view" data-view="reglages" aria-labelledby="h2" hidden>
+        <header class="page-head">
+          <p class="folio-line"><span class="folio">Fo. 02</span></p>
+          <h1 id="h2" class="page-title">Réglages</h1>
+        </header>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+  // Navigation par ancre + intercalaire d'encre + face. Rien d'autre.
+  const nav = document.querySelector(".tabs");
+  function route() {
+    const v = location.hash.slice(1) || "accueil";
+    document.querySelectorAll(".view").forEach(s => s.hidden = s.dataset.view !== v);
+    document.querySelectorAll(".tabs a").forEach(a => a.dataset.route === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    const a = document.querySelector(".tabs a[aria-current]");
+    if (a) { nav.classList.add("has-active"); nav.style.setProperty("--tab-y", a.offsetTop + "px"); nav.style.setProperty("--tab-x", a.parentElement.offsetLeft + "px"); nav.style.setProperty("--tab-w", a.parentElement.offsetWidth + "px"); document.getElementById("crumbHere").textContent = a.textContent.replace(/\d+$/, "").trim(); }
+  }
+  addEventListener("hashchange", route); addEventListener("resize", route); route();
+  document.querySelectorAll(".face button").forEach(b => b.addEventListener("click", () => {
+    document.documentElement.dataset.theme = b.dataset.face;
+    document.querySelectorAll(".face button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+</script>
+</body>
+</html>

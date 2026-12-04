@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Carbone UI : tokens
+   Deux faces d'une même feuille : « Copie » (papier, clair) et « Carbone »
+   (feuille carbone, sombre). Un pigment de marque interchangeable, un signal
+   vermillon réservé à ce qui demande une action.
+   Ordre d'inclusion : tokens.css, puis components.css.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Pigment de marque (interchangeable) ----------
+     Changer de marque = changer ces trois valeurs, ou poser
+     data-pigment="sapin|prune|ocre|graphite" sur <html>.          */
+  --pig-h: 268;          /* teinte OKLCH */
+  --pig-c: 0.19;         /* chroma */
+  --pig-l: 0.47;         /* luminance en face Copie */
+  --pig-l-dark: 0.78;    /* luminance en face Carbone */
+
+  /* ---------- Face « Copie » ---------- */
+  --paper:        #F2EFE7;   /* fond de page : papier vergé chaud */
+  --sheet:        #FBFAF5;   /* fiche posée sur le papier */
+  --sheet-2:      #F7F4EC;   /* fiche secondaire, survol de ligne */
+  --sunken:       #E7E2D6;   /* creux : champs, pistes, rails */
+  --ink:          #15171F;   /* encre principale */
+  --ink-2:        #474A57;   /* texte secondaire (7,7:1 sur papier) */
+  --ink-3:        #5E6170;   /* légendes, folios (5,3:1 sur papier) */
+  --rule:         rgb(21 23 31 / 0.13);  /* filet fin */
+  --rule-2:       rgb(21 23 31 / 0.24);  /* filet appuyé, bord de champ */
+  --rule-ink:     #15171F;   /* filet d'encre pleine */
+
+  --pigment:      oklch(var(--pig-l) var(--pig-c) var(--pig-h));
+  --pigment-ink:  oklch(calc(var(--pig-l) - 0.06) var(--pig-c) var(--pig-h)); /* texte en pigment */
+  --pigment-wash: oklch(0.93 calc(var(--pig-c) * 0.22) var(--pig-h));       /* aplat très clair */
+  --on-pigment:   #FFFFFF;
+
+  --signal:       #B2311A;   /* vermillon : retard, erreur, tampon (5,5:1 sur papier) */
+  --signal-wash:  #F9E4DC;
+  --on-signal:    #FFFFFF;
+
+  --ok:           #1F6B4A;   /* uniquement pour « réglé / à jour », jamais décoratif */
+  --ok-wash:      #D7EADF;
+
+  /* Ombre « hors registre » : décalage franc, sans flou, comme deux passages
+     d'impression. Réservée à l'élément focal et au bouton principal.     */
+  --offset-x: 3px;
+  --offset-y: 3px;
+  --offset:  var(--offset-x) var(--offset-y) 0 var(--rule-ink);
+  --lift:    0 1px 0 rgb(21 23 31 / 0.04), 0 12px 32px -16px rgb(21 23 31 / 0.28); /* calques flottants seulement */
+  --scrim:   rgb(21 23 31 / 0.42);
+
+  /* Texture papier : bruit très léger, une seule couche, fond de page uniquement */
+  --grain-opacity: 0.38;
+
+  /* ---------- Typographie ---------- */
+  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fs-xs: 0.75rem;     /* 12 : folios, légendes */
+  --fs-sm: 0.8125rem;   /* 13 : tableaux, aides */
+  --fs-md: 0.9375rem;   /* 15 : corps */
+  --fs-lg: 1.125rem;    /* 18 : titres de fiche */
+  --fs-xl: 1.5rem;      /* 24 : titres de section */
+  --fs-2xl: 2.25rem;    /* 36 : titre de page */
+  --fs-hero: clamp(3.25rem, 2rem + 3.6vw, 5.5rem); /* chiffre focal */
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.25;
+  --lh-body: 1.55;
+
+  --tracking-display: -0.035em;
+  --tracking-title: -0.018em;
+
+  /* ---------- Espace (base 4) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --s-12: 48px; --s-16: 64px;
+
+  --density: 1;              /* 1 = confortable, 0.8 = compacte */
+  --row-h: calc(52px * var(--density));
+  --ctl-h: 40px;             /* hauteur des contrôles */
+  --pad-sheet: calc(var(--s-6) * var(--density));
+
+  /* ---------- Forme ---------- */
+  --r-ctl: 3px;      /* boutons, champs */
+  --r-sheet: 4px;    /* fiches */
+  --r-layer: 8px;    /* calques flottants : palette, tiroir, dialogue */
+  --r-mark: 999px;   /* uniquement pastilles d'état et avatars */
+
+  /* ---------- Mise en page ---------- */
+  --rail-w: 244px;
+  --tab-out: 14px;    /* saillie de l'onglet actif hors de la tranche */
+  --content-max: 1360px;
+
+  /* ---------- Mouvement ---------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-press: cubic-bezier(0.5, 0, 0.2, 1);
+  --ease-sheet: cubic-bezier(0.7, 0, 0.15, 1);
+  --t-fast: 140ms;
+  --t-mid: 260ms;
+  --t-slow: 520ms;
+  --t-print: 760ms;
+
+  --z-rail: 20; --z-bar: 30; --z-drawer: 60; --z-dialog: 70; --z-toast: 80;
+
+  --focus: var(--pigment);
+}
+
+/* ---------- Face « Carbone » ---------- */
+:root[data-theme="carbone"] {
+  color-scheme: dark;
+  --paper:   #0E1020;
+  --sheet:   #151A2E;
+  --sheet-2: #1A2037;
+  --sunken:  #0A0C18;
+  --ink:     #EDE9DE;
+  --ink-2:   #B9BACB;
+  --ink-3:   #9C9EB3;
+  --rule:    rgb(237 233 222 / 0.12);
+  --rule-2:  rgb(237 233 222 / 0.24);
+  --rule-ink: #EDE9DE;
+
+  --pigment:      oklch(var(--pig-l-dark) calc(var(--pig-c) * 0.7) var(--pig-h));
+  --pigment-ink:  oklch(calc(var(--pig-l-dark) + 0.03) calc(var(--pig-c) * 0.62) var(--pig-h));
+  --pigment-wash: oklch(0.3 calc(var(--pig-c) * 0.35) var(--pig-h));
+  --on-pigment:   #0E1020;
+
+  --signal:      #FF8A66;
+  --signal-wash: #3A1C1A;
+  --on-signal:   #0E1020;
+  --ok:          #7FD3A8;
+  --ok-wash:     #15302A;
+
+  --offset: var(--offset-x) var(--offset-y) 0 oklch(var(--pig-l-dark) calc(var(--pig-c) * 0.7) var(--pig-h) / 0.55);
+  --lift: 0 0 0 1px rgb(237 233 222 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --scrim: rgb(5 6 14 / 0.62);
+  --grain-opacity: 0.16;
+}
+
+/* ---------- Pigments prêts à l'emploi ---------- */
+:root[data-pigment="sapin"]    { --pig-h: 165; --pig-c: 0.11; --pig-l: 0.45; --pig-l-dark: 0.8; }
+:root[data-pigment="prune"]    { --pig-h: 345; --pig-c: 0.16; --pig-l: 0.46; --pig-l-dark: 0.8; }
+:root[data-pigment="ocre"]     { --pig-h: 62;  --pig-c: 0.12; --pig-l: 0.48; --pig-l-dark: 0.82; }
+:root[data-pigment="graphite"] { --pig-h: 255; --pig-c: 0.03; --pig-l: 0.36; --pig-l-dark: 0.84; }
+
+/* ---------- Formes prêtes à l'emploi ---------- */
+:root[data-shape="doux"]  { --r-ctl: 7px;  --r-sheet: 12px; --r-layer: 16px; }
+:root[data-shape="franc"] { --r-ctl: 0px;  --r-sheet: 0px;  --r-layer: 2px; }
+
+/* ---------- Densité ---------- */
+:root[data-density="compacte"] { --density: 0.8; --ctl-h: 34px; }
