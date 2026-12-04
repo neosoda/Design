@@ -1,0 +1,132 @@
+/*
+ * Orbe CRM : tokens et primitives de mouvement
+ * Recréation libre d'une interface vue dans la vidéo « Admin Dashboard V25 » (référence, voir README).
+ * Mêmes noms de variables que files/prototype.html. Préfixer (ex. --orbe-*) en cas de conflit.
+ */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/geist-latin-wght.woff2") format("woff2"); /* SIL OFL 1.1, voir fonts/OFL.txt */
+}
+
+:root {
+  /* Typographie */
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Pièce derrière le verre (fond flouté à 26 px) */
+  --room-deep: #1f1813;
+  --room-wood: #5a4636;
+  --room-warm: #8a6a4f;
+  --room-plant: #344a27;
+  --room-light: #c9a98a;
+
+  /* Verre fumé : fenêtre, cartes, traits */
+  --window: rgba(58, 48, 40, .76);       /* + backdrop-filter: var(--blur-glass) */
+  --window-edge: rgba(255, 246, 236, .16); /* liseré lumineux haut (inset 0 1px 0) */
+  --glass: rgba(255, 248, 240, .065);    /* carte */
+  --glass-2: rgba(255, 248, 240, .1);    /* survol, champ, bouton */
+  --glass-3: rgba(255, 248, 240, .15);   /* pressé, onglet actif */
+  --line: rgba(255, 248, 240, .09);
+  --line-2: rgba(255, 248, 240, .16);
+  --blur-glass: blur(46px) saturate(1.35);
+
+  /* Texte (contrastes mesurés sur rendu réel, voir QA.md) */
+  --ink: #f7f3ee;
+  --ink-2: rgba(247, 243, 238, .88);
+  --ink-3: rgba(247, 243, 238, .8);
+
+  /* Accents */
+  --blue: #3d5afe;     /* blanc sur bleu : 5,13:1 */
+  --blue-hi: #5a74ff;
+  --blue-soft: rgba(61, 90, 254, .22);
+  --green: #22a55b;    /* carte e-mail : dégradé #25995a → #187a42 */
+  --green-hi: #35c172;
+  --green-soft: rgba(53, 193, 114, .18);
+  --red: #ff4d5e;      /* badges, retard */
+  --red-soft: rgba(255, 77, 94, .18);
+  --amber: #f5b83d;
+  --amber-soft: rgba(245, 184, 61, .18);
+  --teal: #35d3a2;
+  --pink: #ff6b8b;
+  --violet: #8b6cff;
+
+  /* Texte des pastilles de statut sur fond doux */
+  --pill-blue: #dde2ff;
+  --pill-green: #c4f7da;
+  --pill-red: #ffd6da;
+  --pill-amber: #ffebbd;
+
+  /* Forme : la hiérarchie se lit dans les rayons */
+  --r-window: 34px;
+  --r-card: 24px;
+  --r-tile: 18px;
+  --r-pill: 999px;
+  --pad: 18px;
+  --gap: 14px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .25, 1);
+  --spring: cubic-bezier(.34, 1.45, .5, 1);
+  --t-fast: 160ms;
+  --t-mid: 320ms;
+  --t-slow: 680ms;
+  --stagger: 45ms;
+  color-scheme: dark;
+}
+
+/* Environnements (Settings > Appearance) */
+:root[data-env="studio"] { --room-deep: #1b1d22; --room-wood: #3e4450; --room-warm: #6d7480; --room-plant: #2f4234; --room-light: #a9b3c2; --window: rgba(42, 46, 54, .76); }
+:root[data-env="dusk"]   { --room-deep: #170f1c; --room-wood: #3e2740; --room-warm: #9a5a54; --room-plant: #2a3a2e; --room-light: #e39a6e; --window: rgba(50, 36, 44, .76); }
+/* Réduire la transparence */
+:root.solid { --window: rgba(58, 50, 44, .96); --glass: rgba(255, 248, 240, .07); }
+
+/* ---------- Primitives ---------- */
+
+.orbe-window {
+  border-radius: var(--r-window);
+  background: var(--window);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  box-shadow: inset 0 1px 0 var(--window-edge), inset 0 0 0 1px rgba(255, 246, 236, .07),
+              0 40px 80px -20px rgba(10, 6, 3, .55), 0 12px 30px rgba(10, 6, 3, .25);
+}
+
+.orbe-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 240, .08), inset 0 0 0 1px var(--line);
+}
+/* Reflet spéculaire qui suit le pointeur : JS écrit --mx / --my au pointermove */
+.orbe-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, -30%), rgba(255, 250, 244, .13), transparent 70%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.orbe-card:hover::before { opacity: 1; }
+
+/* Entrée floue décalée : poser data-in sur chaque bloc, --i = index, puis .entered sur le parent */
+[data-in] { opacity: 0; filter: blur(12px); translate: 0 10px; scale: .985; }
+.entered [data-in] {
+  opacity: 1; filter: blur(0); translate: 0 0; scale: 1;
+  transition: opacity .62s var(--ease-out), filter .62s var(--ease-out), translate .62s var(--ease-out), scale .62s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+/* Sortie : dissolution floue de 200 ms avant le changement de page */
+.leaving .page { opacity: 0; filter: blur(14px); scale: .985; transition: opacity 200ms var(--ease-io), filter 200ms var(--ease-io), scale 200ms var(--ease-io); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
+  [data-in] { opacity: 1; filter: none; translate: none; scale: none; }
+}
