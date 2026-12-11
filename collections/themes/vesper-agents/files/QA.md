@@ -12,27 +12,42 @@ Vérifications à réaliser dans un navigateur :
 7. Reduced motion : pas de mouvement prolongé.
 8. Inspecter console et focus clavier.
 
-## Résultat des contrôles exécutés
+## V2 — relecture et validation logique
 
-Syntaxe JavaScript compilée et exécutée dans V8, 45 identifiants DOM uniques, références d'identifiants vérifiées. 16 assertions fonctionnelles réussies sur un DOM simulé :
+29 assertions réussies dans V8 sur DOM simulé, 51 identifiants statiques uniques. Le test utilise le script du prototype lui-même. Rejouer avec `node files/tests/logic.mjs` depuis la fiche de collection.
 
-- Initial queue shows five of six decisions
-- Expand all six
-- Approval updates count, total and toast
-- Undo restores decision and metric
-- Review opens modal without approval
-- Review confirm applies approval
-- Already approved review is read-only
-- Navigation filters decisions
-- Search computes answer based on remaining decisions
-- Keyboard updates selected search result
-- Notifications open
-- Urgent tab filters notifications
-- Mark read clears badge
-- Chart updates selected day
-- Mobile nav opens
-- Mobile nav closes
+- Six pending, five visible
+- Expand all
+- Base chart total
+- Approval updates briefing, queue and today chart
+- Two approvals stack
+- Duplicate approval rejected
+- Undo both
+- Empty undo safe
+- Review is non-mutating
+- Confirm review
+- Approved review read-only
+- Cases includes history
+- Approved status filter
+- Domain filter
+- Queue text filter
+- Empty queue
+- Multi-token search
+- Question grounded in pending cases
+- Empty search has no active descendant
+- Empty search keyboard safe
+- Combobox active descendant
+- Notifications visible
+- Unread filter
+- Mark read and empty unread state
+- Notification updates after approval
+- Select chart day
+- Drawer opens and main inert
+- Drawer closes
+- Reset returns all baseline state
 
-Limite : aucun navigateur rendu n'a été connecté à cette exécution ; pas de capture, contrôle visuel, mesure de débordement ni test E2E réel. La recette ci-dessus reste à exécuter dans un navigateur.
+Les anneaux sont calculés sur les effectifs : 41/48 = 85 % (arrondi), 403/420 = 96 %. Le cumul journalier et le total sont dérivés des mêmes valeurs. Le comparatif hebdomadaire est explicitement une base historique.
+
+**Limite :** tests DOM simulé uniquement. Contrôle du rendu, des vrais événements clavier, des contrastes en situation et des débordements à réaliser sous Chromium/Firefox/Safari. L'environnement local ne peut pas récupérer le dépôt par le réseau. Aucune capture réelle ne sert de preuve pour cette version.
 
 final result: blocked (validation visuelle navigateur non réalisée)
