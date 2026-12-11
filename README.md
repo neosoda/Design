@@ -41,24 +41,24 @@ Un aperçu pour chaque ressource, une fiche dédiée et les fichiers associés l
 <!-- gallery:start -->
 <table>
 <tr>
+<td width="50%" valign="top"><a href="collections/themes/bascule-dashboards/README.md"><img src="collections/themes/bascule-dashboards/preview.webp" alt="Aperçu : Bascule Dashboards" width="100%"><br><strong>Bascule Dashboards</strong></a><br>Recréation animée de deux tableaux de bord dans une même coque : Focus (rail noir à encoche, citron et orange, courbes de temps) et Ledger (portefeuille, corail, carte solde noire), reliés par un sélecteur flottant.<br><sub>Référence · dashboard · productivity · finance · motion · html</sub></td>
 <td width="50%" valign="top"><a href="collections/themes/bosquet-estates/README.md"><img src="collections/themes/bosquet-estates/preview.webp" alt="Aperçu : Bosquet Estates" width="100%"><br><strong>Bosquet Estates</strong></a><br>Recréation animée d&#x27;un dashboard immobilier : logo solaire, révélation circulaire, entrées floues décalées, annonces illustrées, portefeuille par quartier, analytics.<br><sub>Référence · dashboard · real-estate · motion · property-management · html</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/themes/folio-crm/README.md"><img src="collections/themes/folio-crm/preview.webp" alt="Aperçu : Folio CRM" width="100%"><br><strong>Folio CRM</strong></a><br>Recréation animée d&#x27;un dashboard CRM skeuomorphe : sidebar en cuir surpiqué, post-it, pipeline sur liège à punaises, bloc-notes jaune, dossiers kraft, jauge à aiguille.<br><sub>Référence · dashboard · crm · skeuomorphism · motion · kanban · html</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/themes/orbe-crm/README.md"><img src="collections/themes/orbe-crm/preview.webp" alt="Aperçu : Orbe CRM" width="100%"><br><strong>Orbe CRM</strong></a><br>Recréation animée d&#x27;un CRM en verre fumé spatial : fenêtre flottante devant une pièce floutée, rail détaché, reflet qui suit le pointeur, transitions floues, douze pages.<br><sub>Référence · dashboard · crm · motion · glassmorphism · spatial · html</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/themes/pulse-crm/README.md"><img src="collections/themes/pulse-crm/preview.webp" alt="Aperçu : Pulse CRM" width="100%"><br><strong>Pulse CRM</strong></a><br>Recréation animée d&#x27;un dashboard CRM : intro circulaire, entrées floues décalées, rail violet à pastille, pipeline glisser-déposer, contacts, analytics.<br><sub>Référence · dashboard · crm · motion · kanban · html</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/carbone-ui/README.md"><img src="collections/design-systems/carbone-ui/preview.webp" alt="Aperçu : Carbone UI" width="100%"><br><strong>Carbone UI</strong></a><br>Coque SaaS générique « papier carbone » : deux faces Copie et Carbone, intercalaire d&#x27;encre, mise en registre, pigment de marque interchangeable.<br><sub>Réutilisable · design-system · saas · dashboard · tokens · motion · dark-mode · accessibility</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/lumera-ui/README.md"><img src="collections/design-systems/lumera-ui/preview.webp" alt="Aperçu : Lumera UI" width="100%"><br><strong>Lumera UI</strong></a><br>Design system Bento en verre chaud, V2 : synoptique réseau vivant, lever de lumière, reflet spéculaire, faisceau d&#x27;audit, états partagés.<br><sub>Référence · bento · glassmorphism · tokens · editorial · motion · dashboard · network</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="collections/design-systems/velora-ui/README.md"><img src="collections/design-systems/velora-ui/preview.webp" alt="Aperçu : Velora UI" width="100%"><br><strong>Velora UI</strong></a><br>Design system éditorial V4 : toile pêche-sauge, surfaces givrées, objets colorés par étape, motion interruptible, Studio et 5 modèles métier.<br><sub>Référence · design-system · tokens · motion · crm · itsm · dashboard · accessibility</sub></td>
-<td width="50%" valign="top"><a href="collections/components/glassy-otp/README.md"><img src="collections/components/glassy-otp/preview.webp" alt="Aperçu : Glassy OTP" width="100%"><br><strong>Glassy OTP</strong></a><br>Composant OTP animé en verre fumé, saisie à quatre chiffres et validation lumineuse.<br><sub>Référence · react · otp · motion · glassmorphism</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="collections/components/glassy-otp/README.md"><img src="collections/components/glassy-otp/preview.webp" alt="Aperçu : Glassy OTP" width="100%"><br><strong>Glassy OTP</strong></a><br>Composant OTP animé en verre fumé, saisie à quatre chiffres et validation lumineuse.<br><sub>Référence · react · otp · motion · glassmorphism</sub></td>
 <td width="50%" valign="top"><a href="collections/assets/loup-cyberpunk/README.md"><img src="collections/assets/loup-cyberpunk/preview.jpg" alt="Aperçu : Loup cyberpunk" width="100%"><br><strong>Loup cyberpunk</strong></a><br>Illustration de loup cyberpunk, atmosphère Matrix et code vert.<br><sub>Référence · avatar · cyberpunk · illustration · matrix</sub></td>
-<td width="50%"></td>
 </tr>
 </table>
 <!-- gallery:end -->

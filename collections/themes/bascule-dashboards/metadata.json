@@ -1,0 +1,15 @@
+{
+  "title": "Bascule Dashboards",
+  "description": "Recréation animée de deux tableaux de bord dans une même coque : Focus (rail noir à encoche, citron et orange, courbes de temps) et Ledger (portefeuille, corail, carte solde noire), reliés par un sélecteur flottant.",
+  "tags": [
+    "dashboard",
+    "productivity",
+    "finance",
+    "motion",
+    "html"
+  ],
+  "source": "Vidéo « Dashboards V2 » (courte démo verticale, auteur non crédité dans l'extrait), collection personnelle ; recréation libre",
+  "license": "Inconnue",
+  "usage": "reference",
+  "preview": "preview.webp"
+}
