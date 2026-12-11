@@ -1,0 +1,70 @@
+/*
+ * Bascule Dashboards : tokens partagés par les deux tableaux de bord (Focus et Ledger).
+ * Recréation libre d'une interface vue dans une courte vidéo « Dashboards V2 » (référence, voir README).
+ * Source de vérité : build.py injecte ce fichier dans prototype.html.
+ */
+
+@font-face {
+  font-family: "Bascule Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2"); /* SIL OFL 1.1, voir fonts/OFL.txt */
+}
+
+:root {
+  --font: "Bascule Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Surfaces */
+  --page: #e6e7ec;          /* fond derrière la fenêtre */
+  --canvas: #f4f4f6;        /* fenêtre, et couleur de l'encoche du rail */
+  --surface: #ffffff;
+  --surface-2: #f6f6f8;     /* pilules, champs */
+  --line: #ececf0;
+  --line-2: #dcdce2;
+
+  /* Encre */
+  --ink: #121316;
+  --ink-2: #3d3f46;         /* 10,5:1 sur blanc */
+  --ink-3: #686b74;         /* 5,3:1 sur blanc, 4,85:1 sur --canvas */
+  --night: #0d0d0f;         /* rail Focus, carte solde, sélecteur bas */
+
+  /* Focus : citron vert et orange */
+  --lime: #c8f04a;          /* encre sur citron : 14,2:1 */
+  --lime-deep: #a9d62a;
+  --lime-soft: #eefbc8;
+  --orange: #ff6a2c;        /* encre sur orange : 6,5:1 */
+  --orange-deep: #f2541a;
+  --orange-soft: #ffe3d4;
+  --peach: #fde1d2;
+
+  /* Ledger : corail et rouge */
+  --coral-a: #d91f41;       /* blanc sur corail : 5,0:1 */
+  --coral-b: #ff7a2f;
+  --coral-line: #e0354f;    /* trait du graphe */
+  --coral-soft: #ffe8ea;
+
+  /* États */
+  --ok: #157a3d;  --ok-bg: #e2f5e9;
+  --wait: #8f5400; --wait-bg: #fff0d6;
+  --bad: #c0262d; --bad-bg: #fde5e6;
+  --info: #3346c7; --info-bg: #e7eaff;
+  --violet: #6c3fd6; --violet-bg: #efe8ff;
+
+  /* Rayons */
+  --r-window: 30px;
+  --r-card: 22px;
+  --r-tile: 16px;
+  --r-pill: 999px;
+
+  /* Ombres */
+  --sh-card: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(18,19,22,.04), 0 10px 30px -18px rgba(18,19,22,.18);
+  --sh-float: 0 18px 40px -16px rgba(13,13,15,.45);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.42, .58, 1);
+  --t-fast: .18s;
+  --t-med: .42s;
+  --t-slow: .7s;
+}
