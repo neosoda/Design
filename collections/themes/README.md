@@ -20,7 +20,7 @@ Interfaces complètes. Cette collection accueille les ressources de cette famill
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="pulse-crm/README.md"><img src="pulse-crm/preview.webp" alt="Aperçu : Pulse CRM" width="100%"><br><strong>Pulse CRM</strong></a><br>Recréation animée d&#x27;un dashboard CRM : intro circulaire, entrées floues décalées, rail violet à pastille, pipeline glisser-déposer, contacts, analytics.<br><sub>Référence · dashboard · crm · motion · kanban · html</sub></td>
-<td width="50%"></td>
+<td width="50%" valign="top"><a href="vesper-agents/README.md"><img src="vesper-agents/preview.svg" alt="Aperçu : Vesper Agents" width="100%"><br><strong>Vesper Agents</strong></a><br>Cockpit immobilier assisté par agents : briefing lumineux, file de décisions, recherche contextuelle, notifications et indicateurs animés.<br><sub>Référence · dashboard · real-estate · agents · motion · html</sub></td>
 </tr>
 </table>
 <!-- gallery:end -->
