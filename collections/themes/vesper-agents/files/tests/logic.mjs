@@ -1,4 +1,3 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const html=readFileSync(fileURLToPath(new URL("../prototype.html",import.meta.url)),"utf8");
@@ -38,7 +37,8 @@ a.navigate("Leasing");t("Domain filter",()=>a.visibleTasks().length===2);
 els.queueFilter.value="Maya";els.queueFilter.oninput();t("Queue text filter",()=>a.visibleTasks().length===1&&a.visibleTasks()[0].id===2);
 els.queueFilter.value="no match";els.queueFilter.oninput();t("Empty queue",()=>a.visibleTasks().length===0);
 a.openSearch();els.query.value="Maya Chen";a.search();t("Multi-token search",()=>a.state.searchMatches.length===1&&a.state.searchMatches[0].title.includes("Maya"));
-els.query.value="how many repairs";a.search();t("Question grounded in pending cases",()=>els.answerText.textContent.includes("1 pending maintenance decision"));
+els.query.value="how many repairs";a.search();t("Repair question excludes legal notices",()=>els.answerText.textContent.includes("0 pending repair decisions"));
+els.query.value="how many maintenance decisions";a.search();t("Maintenance question includes pending legal notice",()=>els.answerText.textContent.includes("1 pending maintenance decision"));
 els.query.value="zzzzzz";a.search();t("Empty search has no active descendant",()=>a.state.searchMatches.length===0&&!els.query.attributes["aria-activedescendant"]);
 els.query.onkeydown({key:"ArrowDown",preventDefault(){}});t("Empty search keyboard safe",()=>a.state.searchIndex===0);
 els.query.value="maintenance";a.search();els.query.onkeydown({key:"ArrowDown",preventDefault(){}});t("Combobox active descendant",()=>els.query.attributes["aria-activedescendant"]==="search-option-1");

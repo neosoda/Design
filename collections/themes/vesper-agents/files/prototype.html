@@ -6,7 +6,7 @@
 /* V2: readable hierarchy, accurate data encoding, keyboard and touch affordances. */
 :root{--muted:#625e73;--line:#e9e6ef;--focus:#5734b5;--purple:#6644c8}
 [hidden]{display:none!important}
-button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.toast button:focus-visible{outline-color:white}
 .sidebar button:focus-visible,.hero button:focus-visible{outline-color:#fff}
 .main h1:focus{outline:none}
 .sub,.time,.link,.legend,.event time{font-size:12px}
@@ -90,7 +90,6 @@ function avatar(txt,i){const el=node("div","avatar a"+(i%5),txt);el.setAttribute
 function action(label,fn,cls="secondary"){const b=node("button",cls,label);b.type="button";b.addEventListener("click",fn);return b}
 function focusKey(key){const el=document.querySelector('[data-focus-key="'+key+'"]');if(el)el.focus({preventScroll:true});else $("greeting").focus({preventScroll:true})}
 function focusAfterRender(key){if(key)focusKey(key)}
-function activeKey(){return document.activeElement?.dataset?.focusKey||""}
 function show(dialog){
   closeDrawer(false);
   document.querySelectorAll("dialog[open]").forEach(d=>{if(d!==dialog)d.close()});
@@ -111,14 +110,15 @@ function flash(message,offerUndo=false){
   $("undo").hidden=!offerUndo||!state.undoStack.length;
   $("undo").textContent=state.undoStack.length>1?"Undo ("+state.undoStack.length+")":"Undo";
   $("toast").hidden=false;
-  timer=setTimeout(()=>{$("toast").hidden=true},8000);
+  timer=setTimeout(()=>{if($("toast").contains(document.activeElement))$("greeting").focus({preventScroll:true});$("toast").hidden=true},8000);
 }
 function approve(id){
   if(!byId(id)||state.approved.has(id))return false;
   const before=visibleTasks(),index=before.findIndex(t=>t.id===id);
   state.approved.add(id);state.undoStack.push(id);
   render();renderNotices();
-  const next=visibleTasks()[Math.max(0,Math.min(index,visibleTasks().length-1))];
+  const visible=visibleTasks(),shown=state.expanded||state.view!=="Today"?visible:visible.slice(0,5);
+  const next=shown[Math.max(0,Math.min(index,shown.length-1))];
   if(next)focusKey("decision-"+next.id);else $("greeting").focus({preventScroll:true});
   flash("Decision approved in the demo.",true);return true;
 }
@@ -223,11 +223,12 @@ function search(){
   const q=normalize($("query").value);state.searchIndex=0;
   const question=/^(how many|what|which|show me|are there|who)\b/.test(q);
   const maintenanceQuestion=question&&/\b(repair|repairs|maintenance|plumber)\b/.test(q);
-  const found=maintenanceQuestion?pending().filter(t=>t.area==="Maintenance"&&!t.safe):q?tasks.filter(t=>matches(t,q)):pending().slice(0,3);
+  const repairQuestion=maintenanceQuestion&&/\b(repair|repairs|plumber)\b/.test(q)&&!/\bmaintenance\b/.test(q);
+  const found=maintenanceQuestion?pending().filter(t=>t.area==="Maintenance"&&!t.safe&&(!repairQuestion||matches(t,"repair")||matches(t,"plumber"))):q?tasks.filter(t=>matches(t,q)):pending().slice(0,3);
   const pageMatches=q?allViews.filter(v=>normalize(v).includes(q)):["Approvals","Cases","Maintenance"];
   state.searchMatches=[...found.map(t=>({title:t.title,kind:state.approved.has(t.id)?"Approved":"Case",fn:()=>review(t)})),...pageMatches.map(v=>({title:v,kind:"Page",fn:()=>{$("searchDialog").close();navigate(v)}}))];
   $("answer").hidden=!q;
-  $("answerText").textContent=maintenanceQuestion?found.length+" pending maintenance decision"+(found.length===1?"":"s")+(found.length?": "+found.map(t=>t.title).join("; "):".") : state.searchMatches.length?state.searchMatches.length+" matching result"+(state.searchMatches.length===1?"":"s")+" in demo data.":"No match. Try “repair”, “Maya” or “Riverside”.";
+  $("answerText").textContent=maintenanceQuestion?found.length+(repairQuestion?" pending repair decision":" pending maintenance decision")+(found.length===1?"":"s")+(found.length?": "+found.map(t=>t.title).join("; "):".") : state.searchMatches.length?state.searchMatches.length+" matching result"+(state.searchMatches.length===1?"":"s")+" in demo data.":"No match. Try “repair”, “Maya” or “Riverside”.";
   paintSearch();
 }
 function paintSearch(){

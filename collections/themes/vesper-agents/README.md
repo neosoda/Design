@@ -18,7 +18,7 @@ Cockpit d'exploitation immobilière inspiré d'une courte vidéo de démonstrati
 
 ## Design
 
-[Charte, tokens et comportement](files/DESIGN.md) · [Recette de validation](files/QA.md) · [Tests logiques Node.js](files/tests/logic.mjs)
+[Charte, tokens et comportement](files/DESIGN.md) · [Recette de validation](files/QA.md) · [Tests logiques Node.js](files/tests/logic.mjs) · [Recette Playwright](files/tests/browser.py)
 
 Le nom, les initiales, les icônes de navigation et les données ont été recréés. Les portraits de la vidéo sont remplacés par des monogrammes. Le visuel de galerie est une illustration originale, pas une capture du prototype ni une image de la vidéo. Les écrans non visibles sont limités à des vues filtrées. Aucun backend, véritable agent IA, envoi ni persistance : les interactions sont simulées dans le navigateur. Les réglages permettent de réinitialiser la session.
 

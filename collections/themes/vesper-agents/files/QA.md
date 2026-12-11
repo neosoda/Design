@@ -14,7 +14,7 @@ Vérifications à réaliser dans un navigateur :
 
 ## V2 — relecture et validation logique
 
-29 assertions réussies dans V8 sur DOM simulé, 51 identifiants statiques uniques. Le test utilise le script du prototype lui-même. Rejouer avec `node files/tests/logic.mjs` depuis la fiche de collection.
+30 assertions réussies dans V8 sur DOM simulé, 51 identifiants statiques uniques. Le test utilise le script du prototype lui-même. Rejouer avec `node files/tests/logic.mjs` depuis la fiche de collection.
 
 - Six pending, five visible
 - Expand all
@@ -33,7 +33,8 @@ Vérifications à réaliser dans un navigateur :
 - Queue text filter
 - Empty queue
 - Multi-token search
-- Question grounded in pending cases
+- Repair question excludes legal notices
+- Maintenance question includes pending legal notice
 - Empty search has no active descendant
 - Empty search keyboard safe
 - Combobox active descendant
@@ -48,6 +49,6 @@ Vérifications à réaliser dans un navigateur :
 
 Les anneaux sont calculés sur les effectifs : 41/48 = 85 % (arrondi), 403/420 = 96 %. Le cumul journalier et le total sont dérivés des mêmes valeurs. Le comparatif hebdomadaire est explicitement une base historique.
 
-**Limite :** tests DOM simulé uniquement. Contrôle du rendu, des vrais événements clavier, des contrastes en situation et des débordements à réaliser sous Chromium/Firefox/Safari. L'environnement local ne peut pas récupérer le dépôt par le réseau. Aucune capture réelle ne sert de preuve pour cette version.
+**Limite :** tests DOM simulé uniquement. Contrôle du rendu, des vrais événements clavier, des contrastes en situation et des débordements à réaliser sous Chromium/Firefox/Safari. L'environnement local ne peut pas récupérer le dépôt par le réseau. Aucune capture réelle ne sert de preuve pour cette version. Un scénario Playwright reproductible est fourni dans `files/tests/browser.py` (non exécuté ici). Depuis le dossier de collection : `python files/tests/browser.py`, après installation de Playwright et Chromium.
 
 final result: blocked (validation visuelle navigateur non réalisée)
