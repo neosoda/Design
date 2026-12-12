@@ -1,0 +1,18 @@
+{
+  "title": "SentinelFlow — Iris Edition",
+  "description": "Prototype ITSM interactif : palette iris et graphite, onze écrans métier, thèmes clair et sombre, files opérationnelles, recherche globale et micro-interactions.",
+  "tags": [
+    "design-system",
+    "itsm",
+    "saas",
+    "tokens",
+    "motion",
+    "dark-mode",
+    "responsive",
+    "html"
+  ],
+  "source": "Création originale pour SentinelFlow (ChatGPT, à la demande de Neo, décembre 2026)",
+  "license": "Inconnue",
+  "usage": "reference",
+  "preview": "preview.webp"
+}
