@@ -32,6 +32,18 @@ Les [surcharges CSS des palettes](files/design-system/SentinelFlow-Variants.css)
 
 **Qualification :** HTML importé à l'identique du comparateur fourni (empreinte Git vérifiée), 7 options et 12 surcharges alternatives contrôlées, syntaxe JavaScript vérifiée avec Node. Nouvelle recette Chromium bloquée par les restrictions de l'environnement ; accessibilité complète, rendu et intégration en production restent à vérifier.
 
+## Navigation latérale — 3 modes
+
+Les deux prototypes proposent un bouton de mode sous la marque. Chaque clic fait défiler **Compact → Dynamique → Épinglé → Compact** ; son infobulle indique le mode actuel et le suivant.
+
+- Compact : rail de 66 px, pictogrammes et infobulles, libellés accessibles.
+- Dynamique : rail de 66 px, déploiement à 248 px au survol ou à la navigation clavier ; superposition sans déplacement du contenu.
+- Épinglé : menu de 248 px et contenu décalé, même à largeur intermédiaire.
+- Jusqu'à 920 px : tiroir mobile existant, fermeture par Échap, clic extérieur ou navigation. La préférence desktop reste mémorisée.
+- Préférences locales distinctes pour Iris et le comparateur ; sans préférence, épinglé à partir de 1241 px, compact en dessous. Respect de la réduction de mouvement.
+
+**Recette du 12 décembre 2026 :** les deux scripts passent `node --check`. Chromium : transitions, trois modes, infobulles, navigation, focus clavier, largeur intermédiaire, tiroir mobile et écriture de préférence vérifiés sur les deux prototypes. Sur le comparateur : 14 combinaisons palette/thème × 3 modes vérifiées (42 combinaisons), avec réduction de mouvement. Captures réelles des trois modes en Iris clair. Aucun événement `pageerror` dans les scénarios réussis. Les URL locales étant bloquées dans l'environnement de test, le HTML a été injecté dans Chromium avec un stockage simulé : la persistance réelle après rechargement et la conformité WCAG complète restent à confirmer en navigation normale. Les fichiers publiés sont contrôlés par empreinte Git contre les fichiers testés.
+
 ## Direction artistique
 
 Iris `#5945C8`, lavande `#B3A5FF`, graphite `#242334`, porcelaine `#F6F6F9`, obsidienne `#14131B`. Navigation contextuelle, densité maîtrisée, modes clair et sombre, animations courtes.
