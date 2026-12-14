@@ -23,6 +23,22 @@ Espace de travail IA collaboratif en mode sombre : une question, des réponses r
 
 Contraste : `--text-4` atteint 5,0:1 sur `--app` et 4,7:1 sur la modale. Les légendes très sombres de la vidéo ont été éclaircies pour rester lisibles.
 
+### Thème clair
+
+`<html data-theme="light">`. Même structure, papier chaud ; toutes les couleurs passent par des tokens (`--fg` est le canal RVB des filets et voiles, `--surface*`, `--primary*`, `--bar-fill`, `--sh-*`).
+
+| Rôle | Sombre | Clair |
+|---|---|---|
+| Application | `#141414` | `#fafaf8` |
+| Surfaces (compositeur, modale, menus) | `#1a1a1a` à `#232323` | `#ffffff` + ombre chaude |
+| Texte 1 / 2 / 3 / 4 | `#ededeb` / `#a3a3a0` / `#9b9b97` / `#858580` | `#181816` / `#4a4a46` / `#575752` / `#6b6b66` |
+| Bouton principal, interrupteur actif | os `#e9e6df` | encre `#1b1b1a` |
+| Barres concurrentes / piste | os / `#2a2a2a` | `#3b3b38` / `#e3e2dc` |
+| Nous | `#ff6a1f` | `#e8590c` (3,4:1, graphique) |
+| Liseré « is editing », focus | `rgb(132 205 242)` | `rgb(40 146 204)` |
+
+Contraste clair : texte 4 à 5,1:1 sur `#fafaf8`, 4,7:1 sur `#f1f0ec`. Choix : bouton soleil/lune (barre haute), menu « … » → Appearance, Settings → Appearance (Dark, Light, System). Mémorisé dans `localStorage` (`teera-theme`), appliqué avant le premier rendu pour éviter le flash ; « System » suit `prefers-color-scheme` en direct. Le changement fait un fondu de 220 ms limité aux couleurs (fond, texte, bordures, ombres).
+
 ## Typographie
 
 - **Geist** (variable 100-900) pour tout le texte. Corps 13 px, message 15 px, titre de canvas 18 px, chiffres clés 32 px / 600 / -0,03 em.
