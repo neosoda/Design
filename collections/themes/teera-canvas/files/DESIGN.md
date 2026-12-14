@@ -31,8 +31,8 @@ Contraste : `--text-4` atteint 5,0:1 sur `--app` et 4,7:1 sur la modale. Les lé
 ## Composition
 
 - Coque : barre latérale 248 px (repliable en rail de 64 px), barre haute 56 px, colonne 720 px centrée, compositeur flottant en bas avec fondu.
-- Présentation : la coque est posée dans un cadre de tablette (rayon 40 px, lunette 13 px) au milieu d'un **champ de pixels** orange, os et gris, dense en haut et en bas, vide au centre. Touche F ou bouton « Full screen » pour passer en plein cadre ; sous 1180 px le cadre disparaît.
-- Échelle : l'interface est composée sur un plan de 1480 × 920 px puis réduite (CSS `zoom`, entre 0,66 et 1) pour tenir dans le cadre, dense comme dans la vidéo. Le champ de pixels n'est pas réduit. Sous 860 px de large, échelle 1 pour garder des cibles tactiles confortables.
+- Présentation : toujours en plein écran, sans cadre ni fond décoratif.
+- Échelle : l'interface est composée sur un plan de 1680 × 1000 px puis réduite (CSS `zoom`, entre 0,66 et 1) pour tenir dans la fenêtre, dense comme dans la vidéo. Sous 860 px de large, échelle 1 pour garder des cibles tactiles confortables.
 - Blocs : rayon 16 px, en-tête (icône, titre, auteur IA, menu), corps, note d'une phrase, pied (source, actions).
 - Dispositions : **Stream** (fil), **Board** (grille de deux colonnes, sans la conversation), **Doc** (lecture : sans cadres, sans compositeur, question en grand titre).
 
@@ -47,7 +47,7 @@ Contraste : `--text-4` atteint 5,0:1 sur `--app` et 4,7:1 sur la modale. Les lé
 
 | Geste | Durée | Courbe | Pourquoi |
 |---|---|---|---|
-| Arrivée de la tablette | 700-900 ms | `cubic-bezier(.23,1,.32,1)` + flou 10 → 0 px | Installe la scène, une fois |
+| Arrivée de l'application | 600 ms | `cubic-bezier(.23,1,.32,1)` + flou 6 → 0 px | Installe la scène, une fois |
 | Entrées décalées (sidebar, fil) | 520 ms, pas de 18 à 90 ms | même courbe, flou 4 px | Ordre de lecture |
 | Remplissage des barres | 1100 ms, 90 ms par ligne | ease-out fort, `clip-path` | Montre le classement |
 | Curseurs live | 1700 ms | `cubic-bezier(.77,0,.175,1)` | Mouvement d'une main réelle |
@@ -57,7 +57,7 @@ Contraste : `--text-4` atteint 5,0:1 sur `--app` et 4,7:1 sur la modale. Les lé
 | Pression | 140 ms, échelle 0,97 | ease-out | Retour immédiat |
 | Toasts | 400 ms, pile façon Sonner | ease | Interruptibles (transitions, pas de keyframes) |
 
-Aucune animation sur les raccourcis clavier. Le champ de pixels tourne à 15 i/s, s'arrête onglet caché, en plein cadre ou sous 1180 px. `prefers-reduced-motion` (ou Settings → Reduce motion) garde les fondus et supprime déplacements, flou, curseurs animés et scintillement.
+Aucune animation sur les raccourcis clavier. `prefers-reduced-motion` (ou Settings → Reduce motion) garde les fondus et supprime déplacements, flou, et curseurs animés.
 
 ## États
 
@@ -68,4 +68,4 @@ Aucune animation sur les raccourcis clavier. Le champ de pixels tourne à 15 i/s
 
 ## Accessibilité
 
-Boutons et menus natifs, `aria-pressed`, `aria-checked`, `role="switch"`, `aria-sort` sur le tableau, focus visible bleu glacier, piège de focus dans la modale, Échap ferme menu, modale, page publiée, tiroir puis sélection. Menus navigables aux flèches. Raccourcis : ⌘/Ctrl N nouveau canvas, ⌘/Ctrl K compositeur, F cadre.
+Boutons et menus natifs, `aria-pressed`, `aria-checked`, `role="switch"`, `aria-sort` sur le tableau, focus visible bleu glacier, piège de focus dans la modale, Échap ferme menu, modale, page publiée, tiroir puis sélection. Menus navigables aux flèches. Raccourcis : ⌘/Ctrl N nouveau canvas, ⌘/Ctrl K compositeur.

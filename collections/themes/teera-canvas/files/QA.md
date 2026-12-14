@@ -18,4 +18,4 @@ Chargement (2 blocs, curseurs live, barre Teera remplie), Refine d'un bloc, nouv
 - Avatars en initiales : la vidéo montre des photos, non reproduites.
 - Les rubriques Home, Compare, Library, Boards, Models & keys, Usage, Integrations, Team et Settings ne figurent pas dans la vidéo : elles sont extrapolées et volontairement sobres.
 - Les réponses de l'IA sont simulées localement (texte calculé à partir des données du tableau). Aucun appel réseau.
-- Les zooms de caméra de la vidéo (cadrages serrés sur la barre latérale et les blocs) ne sont pas reproduits ; l'interface reste à l'échelle 1.
+- Le cadre de tablette, le fond de pixels animé et les zooms de caméra de la vidéo ne sont pas reproduits : l'interface est toujours en plein écran.

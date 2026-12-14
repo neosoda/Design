@@ -2,7 +2,7 @@
 
 # Teera Canvas
 
-Recréation animée d'un espace de travail IA collaboratif : tablette sur champ de pixels, blocs tableau et barres segmentées, curseurs live, modale de partage, page publiée.
+Recréation animée d'un espace de travail IA collaboratif en plein écran : blocs tableau et barres segmentées, curseurs live, compositeur, modale de partage, page publiée.
 
 ![Aperçu de Teera Canvas](preview.webp)
 
@@ -15,7 +15,7 @@ Recréation animée d'un espace de travail IA collaboratif : tablette sur champ 
 - **La présence a des couleurs, pas des fenêtres.** Lina est bleu glacier (liseré du bloc qu'elle édite, pastille « is editing », curseur nommé), Noah est menthe (curseur, « is writing a follow-up »). « Follow Lina » suit sa main.
 - **Barres segmentées.** Des graduations de 3 px révélées par `clip-path`, une piste sombre jusqu'au maximum, un repère de médiane. Plus lisible qu'une barre pleine pour comparer cinq prix proches.
 - **Du canvas à la page.** « Publish as page » transforme le même contenu en page en lecture seule, avec synthèse en trois chiffres et mention de provenance.
-- **Mise en scène.** La tablette arrive floue sur un champ de pixels qui scintille en haut et en bas ; touche F pour passer en plein cadre.
+- **Dense et plein écran.** L'application occupe toute la fenêtre et se réduit à l'échelle (0,66 à 1) pour garder la densité de la vidéo.
 
 ## Ressources
 
@@ -35,7 +35,7 @@ Recréation animée d'un espace de travail IA collaboratif : tablette sur champ 
 
 ## Interactions
 
-Stream, Board et Doc ; tri du tableau ; Refine ciblé ; nouvelles questions (réponses simulées à partir des données) ; dictée simulée ; mentions ; menu de bloc (dupliquer, lien, supprimer avec Undo) ; renommage du canvas ; historique ; choix du modèle ; modale de partage complète (invitation validée, rôles, accès général, expiration, mot de passe, copie du lien) ; publication ; barre latérale repliable et tiroir mobile ; onze rubriques ; raccourcis ⌘N, ⌘K, F, Échap.
+Stream, Board et Doc ; tri du tableau ; Refine ciblé ; nouvelles questions (réponses simulées à partir des données) ; dictée simulée ; mentions ; menu de bloc (dupliquer, lien, supprimer avec Undo) ; renommage du canvas ; historique ; choix du modèle ; modale de partage complète (invitation validée, rôles, accès général, expiration, mot de passe, copie du lien) ; publication ; barre latérale repliable et tiroir mobile ; onze rubriques ; raccourcis ⌘N, ⌘K, Échap.
 
 Il s'agit d'une recréation libre, pas du code source original de la vidéo de référence. Code, logo, données et textes ont été écrits pour ce dépôt ; les noms (Teera, BayFi Studio, Northwind, Quilla…) reprennent ceux de la vidéo et sont fictifs. Home, Compare, Library, Boards, Models & keys, Usage, Integrations, Team et Settings ne sont pas montrés dans la vidéo : ils sont extrapolés. Miniatures : captures Chromium du prototype, aucune image de la vidéo n'est reproduite.
 
