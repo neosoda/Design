@@ -32,6 +32,7 @@ Contraste : `--text-4` atteint 5,0:1 sur `--app` et 4,7:1 sur la modale. Les lé
 
 - Coque : barre latérale 248 px (repliable en rail de 64 px), barre haute 56 px, colonne 720 px centrée, compositeur flottant en bas avec fondu.
 - Présentation : la coque est posée dans un cadre de tablette (rayon 40 px, lunette 13 px) au milieu d'un **champ de pixels** orange, os et gris, dense en haut et en bas, vide au centre. Touche F ou bouton « Full screen » pour passer en plein cadre ; sous 1180 px le cadre disparaît.
+- Échelle : l'interface est composée sur un plan de 1480 × 920 px puis réduite (CSS `zoom`, entre 0,66 et 1) pour tenir dans le cadre, dense comme dans la vidéo. Le champ de pixels n'est pas réduit. Sous 860 px de large, échelle 1 pour garder des cibles tactiles confortables.
 - Blocs : rayon 16 px, en-tête (icône, titre, auteur IA, menu), corps, note d'une phrase, pied (source, actions).
 - Dispositions : **Stream** (fil), **Board** (grille de deux colonnes, sans la conversation), **Doc** (lecture : sans cadres, sans compositeur, question en grand titre).
 

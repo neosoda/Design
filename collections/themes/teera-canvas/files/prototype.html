@@ -126,7 +126,7 @@ svg.i { width: 16px; height: 16px; flex: none; stroke-width: 1.6; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(60% 55% at 50% 50%, rgb(11 11 11 / 0.95) 35%, rgb(11 11 11 / 0) 75%);
 }
-@media (max-height: 780px) { .stage { --pad-y: 46px; } .stage-ctl { bottom: 6px; } }
+@media (max-height: 780px) { .stage { --pad-y: 50px; } .stage-ctl { bottom: 6px; } }
 .device {
   position: relative; z-index: 1;
   flex: none;
@@ -187,6 +187,7 @@ body.full .stage-ctl { bottom: 14px; left: auto; right: 14px; transform: none; }
   transition: grid-template-columns var(--t-mid) var(--ease-out);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.035);
   isolation: isolate;
+  zoom: var(--z, 1); /* UI scale, set in JS from the frame size; the pixel field is not scaled */
 }
 .app.collapsed { grid-template-columns: 64px minmax(0, 1fr); }
 
@@ -972,6 +973,22 @@ const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
 const reduced = () => mq.matches || document.documentElement.classList.contains("rm");
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
+/* ------------------------------------------------------------------ UI scale
+   The app is laid out on a ~1480 x 920 desktop canvas and scaled down to fit its
+   frame, like the dense dashboard in the reference video. Phones and small
+   tablets keep 1:1 for touch targets. */
+const REF_W = 1480, REF_H = 920, Z_MIN = 0.66;
+const uiZoom = () => parseFloat(getComputedStyle($("#app")).getPropertyValue("--z")) || 1;
+function applyZoom() {
+  const app = $("#app"), dev = $("#device");
+  if (window.innerWidth <= 860) { app.style.setProperty("--z", "1"); return; }
+  const cs = getComputedStyle(dev);
+  const w = dev.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const h = dev.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const z = Math.max(Z_MIN, Math.min(1, w / REF_W, h / REF_H));
+  app.style.setProperty("--z", z.toFixed(3));
+}
+
 /* ------------------------------------------------------------------ data */
 const TOOLS = [
   { name: "Teera Team", you: true, price: 18, credits: 2000, seats: 3 },
@@ -1336,13 +1353,15 @@ function openPop(trigger, items, { align = "start", onPick } = {}) {
     return `<button role="${it.checked !== undefined ? "menuitemradio" : "menuitem"}" data-i="${i}" ${it.checked !== undefined ? `aria-checked="${it.checked}"` : ""} class="${it.danger ? "danger" : ""}">${it.icon ? icon(it.icon) : ""}${it.lead || ""}<span>${esc(it.text)}</span>${it.checked !== undefined ? icon("check", "i ck") : ""}</button>`;
   }).join("");
   pop.hidden = false;
-  const app = $("#app").getBoundingClientRect(), r = trigger.getBoundingClientRect();
-  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const z = uiZoom(), app = $("#app").getBoundingClientRect(), r = trigger.getBoundingClientRect();
+  pop.style.transition = "none"; pop.style.transform = "none";
+  const pr = pop.getBoundingClientRect(), pw = pr.width, ph = pr.height;
+  pop.style.transform = ""; void pop.offsetWidth; pop.style.transition = "";
   let x = align === "end" ? r.right - app.left - pw : r.left - app.left;
   x = Math.max(8, Math.min(x, app.width - pw - 8));
   let y = r.bottom - app.top + 6, up = false;
   if (y + ph > app.height - 8) { y = r.top - app.top - ph - 6; up = true; }
-  pop.style.left = x + "px"; pop.style.top = y + "px";
+  pop.style.left = x / z + "px"; pop.style.top = y / z + "px";
   pop.style.setProperty("--origin", `${align === "end" ? "right" : "left"} ${up ? "bottom" : "top"}`);
   trigger.setAttribute("aria-expanded", "true");
   requestAnimationFrame(() => pop.classList.add("open"));
@@ -1652,7 +1671,7 @@ scroll.addEventListener("wheel", () => { if (S.following) $("#followBtn").click(
 /* ------------------------------------------------------------------ live cursors */
 const curL = $("#curL"), curN = $("#curN"), stream = $("#stream");
 let curTimer;
-function rel(el) { const a = stream.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; }
+function rel(el) { const z = uiZoom(), a = stream.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: (b.left - a.left) / z, y: (b.top - a.top) / z, w: b.width / z, h: b.height / z }; }
 function moveCursor(c, el, instant) {
   if (!el || !S.cursors || S.layout === "doc" || main.dataset.view !== "canvas") { c.classList.add("off"); return; }
   const r = rel(el);
@@ -1663,7 +1682,7 @@ function moveCursor(c, el, instant) {
   if (instant || reduced()) { void c.offsetWidth; c.style.transition = ""; }
   if (c === curL && S.following && !reduced()) {
     const sr = scroll.getBoundingClientRect(), cr = c.getBoundingClientRect();
-    if (cr.top < sr.top + 60 || cr.bottom > sr.bottom - 160) scroll.scrollBy({ top: cr.top - sr.top - sr.height / 3, behavior: "smooth" });
+    if (cr.top < sr.top + 60 || cr.bottom > sr.bottom - 160) scroll.scrollBy({ top: (cr.top - sr.top - sr.height / 3) / uiZoom(), behavior: "smooth" });
   }
 }
 function tickCursors(instant) {
@@ -1836,6 +1855,7 @@ function setFull(on) {
   const b = $("#fullBtn");
   b.innerHTML = `${icon(on ? "minimize-2" : "maximize-2")}<span>${on ? "Device frame" : "Full screen"}</span><kbd>F</kbd>`;
   try { localStorage.setItem("teera-full", on ? "1" : "0"); } catch (e) {}
+  applyZoom(); setTimeout(applyZoom, 300);
   field.resize();
   setTimeout(placeCursorsSoon, 300);
 }
@@ -1923,6 +1943,8 @@ async function intro(replay) {
 /* ------------------------------------------------------------------ boot */
 let full = false;
 try { full = localStorage.getItem("teera-full") === "1"; } catch (e) {}
+applyZoom();
+window.addEventListener("resize", applyZoom);
 renderNav();
 main.classList.add("layout-stream");
 if (full) setFull(true);
