@@ -2,7 +2,8 @@
    Teera Canvas : tokens
    Graphite presque noir, une braise orange réservée à « nous », des couleurs
    de collaborateurs (Lina bleu glacier, Noah menthe) qui ne servent qu'à la
-   présence. Extraits du prototype ; les polices sont embarquées dans
+   présence. Thème sombre par défaut, thème clair via
+   <html data-theme="light">. Extraits du prototype ; les polices sont embarquées dans
    prototype.html (Geist et JetBrains Mono, SIL OFL 1.1).
    ========================================================================== */
 
@@ -12,11 +13,39 @@
   --app-2: #181818;
   --raised: #1c1c1c;
   --sunken: #101010;
-  --line: rgb(255 255 255 / 0.065);
-  --line-2: rgb(255 255 255 / 0.11);
-  --line-3: rgb(255 255 255 / 0.18);
-  --hover: rgb(255 255 255 / 0.045);
-  --active: rgb(255 255 255 / 0.075);
+  --fg: 255 255 255;            /* channel for translucent ink: lines, washes */
+  --line: rgb(var(--fg) / 0.065);
+  --line-2: rgb(var(--fg) / 0.11);
+  --line-3: rgb(var(--fg) / 0.18);
+  --hover: rgb(var(--fg) / 0.045);
+  --active: rgb(var(--fg) / 0.075);
+
+  --surface: #1a1a1a;           /* composer, modal */
+  --surface-pop: #1e1e1e;       /* menus */
+  --surface-toast: #232323;
+  --surface-2: #222;            /* tooltips, pressed fills */
+  --thumb: #262626;             /* segmented thumb, neutral avatar */
+  --glass: rgb(20 20 20 / 0.82);
+  --fade: rgb(20 20 20 / 0);
+  --scrim: rgb(8 8 8 / 0.62);
+  --scrollbar: #2c2c2c;
+  --toggle-off: #2b2b2b;
+  --toggle-knob: #8d8d8a;
+  --toggle-on: var(--bone);
+  --toggle-on-knob: #141414;
+  --primary: var(--bone);
+  --primary-ink: #121212;
+  --primary-hover: #ffffff;
+  --primary-shadow: 0 1px 0 rgb(var(--fg) / 0.6) inset, 0 6px 16px -6px rgb(233 230 223 / 0.25);
+  --bar-fill: var(--bone);      /* competitors' bars */
+  --sel: 233 230 223;           /* selected block ring */
+  --lina-rgb: 132 205 242;      /* editing ring, focus */
+  --av-b-ink: #2a2620;
+  --logo-mid: #e9e6df;
+  --sh-composer: 0 18px 40px -18px rgb(0 0 0 / 0.8);
+  --sh-modal: 0 40px 80px -24px rgb(0 0 0 / 0.85);
+  --sh-drawer: 30px 0 60px -20px rgb(0 0 0 / 0.8);
+  --sh-thumb: 0 1px 2px rgb(0 0 0 / 0.4);
 
   --text: #ededeb;
   --text-2: #a3a3a0;
@@ -70,8 +99,75 @@
   --t-fast: 180ms;
   --t-mid: 260ms;
 
-  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.07), 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.35);
-  --focus: 0 0 0 2px var(--app), 0 0 0 4px rgb(132 205 242 / 0.75);
+  --shadow-pop: 0 0 0 1px rgb(var(--fg) / 0.07), 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.35);
+  --focus: 0 0 0 2px var(--app), 0 0 0 4px rgb(var(--lina-rgb) / 0.75);
+  color-scheme: dark;
+}
+
+/* ---------- Light theme ----------
+   Same structure, warm paper white. Orange stays "us", ink replaces bone
+   for the primary action and the competitors' bars. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --stage: #f1f0ec;
+  --app: #fafaf8;
+  --app-2: #f4f3f0;
+  --raised: #ffffff;
+  --sunken: #f1f0ec;
+  --fg: 24 24 22;
+  --line: rgb(var(--fg) / 0.085);
+  --line-2: rgb(var(--fg) / 0.13);
+  --line-3: rgb(var(--fg) / 0.22);
+  --hover: rgb(var(--fg) / 0.04);
+  --active: rgb(var(--fg) / 0.065);
+
+  --text: #181816;
+  --text-2: #4a4a46;
+  --text-3: #575752;
+  --text-4: #6b6b66;
+  --text-5: #a3a29c;
+
+  --ember: #e8590c;
+  --ember-2: #f07a3a;
+  --ember-dim: #fde3d3;
+  --bone: #e6e1d6;
+  --tick-off: #e3e2dc;
+
+  --lina: #8fd2f4;
+  --noah: #5fe3ad;
+  --live: #1faa5c;
+  --space-yellow: #e2b100;
+  --space-red: #e8445c;
+  --space-violet: #6e5ae6;
+  --danger: #c8402c;
+
+  --surface: #ffffff;
+  --surface-pop: #ffffff;
+  --surface-toast: #ffffff;
+  --surface-2: #ffffff;
+  --thumb: #ffffff;
+  --glass: rgb(250 250 248 / 0.85);
+  --fade: rgb(250 250 248 / 0);
+  --scrim: rgb(40 38 34 / 0.28);
+  --scrollbar: #d6d5cf;
+  --toggle-off: #e3e2dc;
+  --toggle-knob: #ffffff;
+  --toggle-on: #1b1b1a;
+  --toggle-on-knob: #ffffff;
+  --primary: #1b1b1a;
+  --primary-ink: #fafaf8;
+  --primary-hover: #000000;
+  --primary-shadow: 0 1px 0 rgb(var(--fg) / 0.12) inset, 0 6px 14px -6px rgb(0 0 0 / 0.35);
+  --bar-fill: #3b3b38;
+  --sel: 24 24 22;
+  --lina-rgb: 40 146 204;
+  --av-b-ink: #3a352c;
+  --logo-mid: #181816;
+  --sh-composer: 0 16px 36px -18px rgb(40 32 20 / 0.28), 0 1px 2px rgb(40 32 20 / 0.06);
+  --sh-modal: 0 40px 80px -24px rgb(40 32 20 / 0.35);
+  --sh-drawer: 30px 0 60px -20px rgb(40 32 20 / 0.25);
+  --sh-thumb: 0 1px 2px rgb(40 32 20 / 0.18), 0 0 0 1px rgb(40 32 20 / 0.04);
+  --shadow-pop: 0 0 0 1px rgb(var(--fg) / 0.08), 0 16px 40px -12px rgb(40 32 20 / 0.22), 0 2px 6px rgb(40 32 20 / 0.08);
 }
 
 /* Barre segmentée : graduations de 3 px, révélées par clip-path */
